@@ -94,6 +94,24 @@ def _unbatch(page_data: Dict | List[Dict]) -> Dict:
     return page_data[0] if isinstance(page_data, list) else page_data
 
 
+def _listing_data(captured_call: dict, listings: str) -> dict | list:
+    """read the JSON answer of a captured listing call, with a clear error when it is not the listings"""
+    response = captured_call["response"]
+    body = response.get("body") or ""
+    try:
+        page_data = json.loads(body)
+    except ValueError:
+        page_data = None
+    first = page_data[0] if isinstance(page_data, list) and page_data else page_data
+    # the site sometimes answers the page's listing request with an error such as 429 "Too Many Requests"
+    if response.get("status") != 200 or not isinstance(first, dict) or "data" not in first:
+        raise ValueError(
+            f"expedia.com answered the {listings} listings request with HTTP {response.get('status')}"
+            f" ({' '.join(body.split())[:120] or 'empty body'}) instead of the listings"
+        )
+    return page_data
+
+
 def build_next_page_config(
     captured_call: Dict,
     session: str,
@@ -282,7 +300,7 @@ async def scrape_hotel_search(
         # some search pages load the listings with a batched RemainderListings query instead
         captured_call = _find_graphql_call(xhr_calls, "RemainderListings")
 
-    page_data = _unbatch(json.loads(captured_call["response"]["body"]))
+    page_data = _unbatch(_listing_data(captured_call, "hotel"))
     hotels = parse_hotels(page_data, captured_at)
 
     page = 1
@@ -325,7 +343,7 @@ async def scrape_flight_search(
         search_response.scrape_result["browser_data"]["xhr_call"], "FlightsSearchResultsLoadedQuery"
     )
 
-    page_data = json.loads(captured_call["response"]["body"])
+    page_data = _listing_data(captured_call, "flight")
     flights = parse_flights(page_data, origin, destination, cabin_class, captured_at)
 
     page = 1
