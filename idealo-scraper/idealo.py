@@ -278,7 +278,10 @@ def parse_product(response: ScrapeApiResponse) -> IdealoProduct:
     """parse product data from idealo.de product pages"""
     sel = response.selector
     raw = sel.css('script[data-testid="Product"]::text').get()
-    data = json.loads(raw) if raw else {}
+    if not raw:
+        # the page sometimes comes back cut short, without the product data script
+        raise ValueError(f"idealo.de returned the product page without its product data: {response.context['url']}")
+    data = json.loads(raw)
 
     match = re.search(r"/OffersOfProduct/(\d+)", response.context["url"])
     images = data.get("image") or []
