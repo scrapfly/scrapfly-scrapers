@@ -12,7 +12,7 @@ from typing import Dict, List, Optional, TypedDict
 from urllib.parse import urlencode
 
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapflyError
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapflyError, ScrapflyScrapeError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -268,9 +268,15 @@ async def scrape_search(
     """Scrape Marriott city search for the property list."""
     url = _build_search_url(city, from_date, to_date, num_rooms, num_adults)
     log.info("scraping search {}", url)
-    response = await SCRAPFLY.async_scrape(
-        ScrapeConfig(url, **BASE_CONFIG, wait_for_selector=f"xhr:{_SEARCH_XHR}")
-    )
+    try:
+        response = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG, wait_for_selector=f"xhr:{_SEARCH_XHR}"))
+    except ScrapflyScrapeError as error:
+        # the wait for the search request can time out although the page made it:
+        # the error still carries the scraped page, so look for the request in it below
+        if error.code != "ERR::SCRAPE::DOM_SELECTOR_NOT_FOUND" or error.api_response is None:
+            raise
+        log.warning("the wait for the search request timed out, checking the requests the page made")
+        response = error.api_response
     _OPERATION_SIGNATURES.update(_parse_operation_signatures(response.content))
     xhr_calls = response.scrape_result.get("browser_data", {}).get("xhr_call", [])
     call = next((c for c in xhr_calls if _SEARCH_XHR in c.get("url", "")), None)
