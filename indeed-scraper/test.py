@@ -29,6 +29,8 @@ async def test_search_scraping():
     for item in result:
         if not validator.validate(item):
             raise Exception({"item": item, "errors": validator.errors})
+    # after the loop, so an empty result fails the test
+    assert len(result) >= 10
     if os.getenv("SAVE_TEST_RESULTS") == "true":
         result.sort(key=lambda x: x["jobkey"])
         (Path(__file__).parent / "results/search.json").write_text(

@@ -31,6 +31,8 @@ async def test_search_scraping():
     for item in result_search:
         if not validator.validate(item): 
             raise Exception({"item": item, "errors": validator.errors})
+    # after the loop, so an empty result fails the test
+    assert len(result_search) >= 40
 
 
 @pytest.mark.asyncio
