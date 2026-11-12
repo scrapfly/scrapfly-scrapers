@@ -3,25 +3,27 @@ from cerberus import Validator
 
 import dhl
 
+# every key must be present ("required"): without it an empty result ({}) passed the validation
 tracking_event_schema = {
-    "timestamp": {"type": "string", "nullable": True},
-    "status": {"type": "string", "nullable": True},
-    "description": {"type": "string", "nullable": True},
-    "location": {"type": "string", "nullable": True},
+    "timestamp": {"type": "string", "required": True, "minlength": 1},
+    "status": {"type": "string", "required": True, "nullable": True},
+    "description": {"type": "string", "required": True, "minlength": 1},
+    "location": {"type": "string", "required": True, "nullable": True},
 }
 
 tracking_result_schema = {
-    "classification": {"type": "string"},
-    "tracking_number": {"type": "string"},
-    "status": {"type": "string", "nullable": True},
+    "classification": {"type": "string", "required": True, "allowed": ["success"]},
+    "tracking_number": {"type": "string", "required": True, "minlength": 1},
+    "status": {"type": "string", "required": True, "nullable": True},
     "events": {
         "type": "list",
+        "required": True,
         "minlength": 1,
         "schema": {"type": "dict", "schema": tracking_event_schema},
     },
-    "estimated_delivery": {"type": "string", "nullable": True},
-    "origin": {"type": "string", "nullable": True},
-    "destination": {"type": "string", "nullable": True},
+    "estimated_delivery": {"type": "string", "required": True, "nullable": True},
+    "origin": {"type": "string", "required": True, "nullable": True},
+    "destination": {"type": "string", "required": True, "nullable": True},
 }
 
 
@@ -36,4 +38,6 @@ def _validate_or_raise(item, schema):
 async def test_scrape_tracking():
     result = await dhl.scrape_tracking("LBAA19526")
     _validate_or_raise(result, tracking_result_schema)
+    assert result["tracking_number"] == "LBAA19526"
+    assert len(result["events"]) >= 1
 
