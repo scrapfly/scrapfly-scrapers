@@ -140,6 +140,20 @@ def parse_reviews(xhr_calls: List[Dict]) -> List[ZoroReview]:
     return reviews
 
 
+def parse_review_summary(xhr_calls: list[dict]) -> dict:
+    """find the rating summary ("rollup") that the reviews widget receives with its first page of reviews"""
+    for xhr in xhr_calls:
+        if not xhr.get("url", "").startswith("https://display.powerreviews.com"):
+            continue
+        try:
+            results = json.loads((xhr.get("response") or {}).get("body") or "").get("results") or []
+        except (json.JSONDecodeError, AttributeError):
+            continue
+        if results and results[0].get("rollup"):
+            return results[0]["rollup"]
+    return {}
+
+
 def parse_product(response: ScrapeApiResponse) -> ZoroProduct:
     sel = response.selector
 
@@ -198,6 +212,12 @@ def parse_product(response: ScrapeApiResponse) -> ZoroProduct:
         browser_data = response.scrape_result["browser_data"]
         xhr_calls = browser_data.get("xhr_call", [])
         reviews = parse_reviews(xhr_calls)
+        # some page loads come without "aggregateRating" in the JSON-LD data: the reviews widget's
+        # own summary carries the same two numbers (average of all ratings, number of reviews)
+        summary = parse_review_summary(xhr_calls)
+        if rating is None and summary.get("review_count"):
+            rating = float(summary["average_rating"]) if summary.get("average_rating") is not None else None
+            review_count = int(summary["review_count"])
 
     return {
         "sku": sku,
