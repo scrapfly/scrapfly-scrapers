@@ -72,7 +72,12 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
             )
 
     nearby = []
-    for i in selector.xpath("//div[section[contains(@aria-label,'Travel')]]/section[3]//li/div"):
+    # the older markup had the stations and schools in the travel block (today it only matches an icon without text)
+    points_of_interest = selector.xpath("//div[section[contains(@aria-label,'Travel')]]/section[3]//li/div[.//p]")
+    if not points_of_interest:
+        # the stations and schools lists under the map; a page without them gives an empty list
+        points_of_interest = selector.xpath("//li[contains(@class, 'PointsOfInterest_pointsOfInterestListItem')]/div")
+    for i in points_of_interest:
         distance = i.xpath(".//p[2]/text()").get()
         nearby.append(
             {
@@ -170,7 +175,8 @@ def parse_search(response: ScrapeApiResponse):
         bedrooms = box.xpath(".//span[(contains(text(), 'bed'))]/text()").get()
         livingrooms = box.xpath(".//span[(contains(text(), 'reception'))]/text()").get()
         image = box.xpath(".//picture/source/@srcset").get()
-        agency = box.xpath("//img[contains(@src,'agent')]/@alt").get()
+        # the agency logo of this card (a relative path, "//img" would give every card the page's first agency)
+        agency = box.xpath(".//img[contains(@src,'agent')]/@alt").get()
         item = {
             "price": int(price.split(" ")[0].replace("£", "").replace(",", "")) if price else None,
             "priceCurrency": "Sterling pound £",
