@@ -157,7 +157,12 @@ async def scrape_sitemaps(url: str) -> List[str]:
 def parse_trending_data(response: ScrapeApiResponse) -> List[Dict]:
     """parse hidden trending JSON data from script tags"""
     selector = response.selector
-    json_data = json.loads(selector.xpath("//script[@id='dataset-json-ld']/text()").get())["mainEntity"]
+    script = selector.xpath("//script[@id='dataset-json-ld']/text()").get()
+    if not script:  # the page can come back without its data script (HTTP 200, empty body seen)
+        raise ValueError(
+            f"similarweb.com returned a top websites page without its data: {response.scrape_result['url']}"
+        )
+    json_data = json.loads(script)["mainEntity"]
     data = {}
     data["name"] = json_data["name"]
     data["url"] = response.scrape_result["url"]
