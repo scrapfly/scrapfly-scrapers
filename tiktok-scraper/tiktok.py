@@ -248,12 +248,21 @@ def parse_channel(response: ScrapeApiResponse):
     _xhr_calls = response.scrape_result["browser_data"]["xhr_call"]
     post_calls = [c for c in _xhr_calls if "/api/post/item_list/" in c["url"]]
     channel_data = []
+    failed_statuses = []
     for post_call in post_calls:
         try:
             data = json.loads(post_call["response"]["body"])["itemList"]
         except Exception:
-            raise Exception("Post data couldn't load")
+            # the page asks for the same posts again by itself when a post list request is not answered
+            # with posts (e.g. status 429 "ratelimit triggered"), so skip that call and read the others
+            failed_statuses.append(str((post_call["response"] or {}).get("status")))
+            continue
         channel_data.extend(data)
+    if failed_statuses and not channel_data:
+        raise ValueError(
+            f"tiktok.com answered the post list request with status {', '.join(failed_statuses)} "
+            f"instead of posts: {response.context['url']}"
+        )
     # parse all the data using jmespath
     parsed_data = []
     for post in channel_data:
