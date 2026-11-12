@@ -94,7 +94,13 @@ def parse_product(response: ScrapeApiResponse) -> Dict:
             if not product_data:
                 continue
 
-            if not data.get("product-info") and product_data.get("brand") and product_data.get("whatItIs"):
+            # the page embeds several partial copies of the product in varying order:
+            # keep the one with the most fields, which is the one with the name and the description
+            if (
+                product_data.get("brand")
+                and product_data.get("whatItIs")
+                and len(product_data) > len(data.get("product-info") or {})
+            ):
                 data["product-info"] = product_data
             if not data.get("product-features") and "features" in product_data:
                 data["product-features"] = product_data.get("features")
