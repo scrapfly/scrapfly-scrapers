@@ -8,7 +8,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 import os
 import re
 import math
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List, Literal
 from loguru import logger as log
 from urllib.parse import urljoin
@@ -235,6 +235,10 @@ async def scrape_reviews(url: str, max_review_pages: int = None) -> List[Dict]:
     remaining_urls = [url.rstrip("/") + f"_and_filters?page={page_number}" for page_number in range(2, total_pages + 1)]
     to_scrape = [ScrapeConfig(url, **{**BASE_CONFIG, "render_js": False}) for url in remaining_urls]
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+        # a failed request comes back as an error object: say so clearly and keep the pages that loaded
+        if isinstance(response, ScrapflyError):
+            log.error(f"failed to scrape a reviews page, its reviews are missing from the result: {response}")
+            continue
         try:
             data = parse_review_page(response)
             reviews_data.extend(data["reviews_data"])
