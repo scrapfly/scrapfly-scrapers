@@ -161,6 +161,15 @@ def _get_total_pages(response: ScrapeApiResponse) -> int:
     return int(match.group(1)) if match else 1
 
 
+def _is_error_page(response: ScrapeApiResponse) -> bool:
+    """True (and logged) when the site answered a page with an error status (e.g. 403): it has nothing to parse"""
+    status = getattr(response, "upstream_status_code", None)  # failed requests come back as error objects
+    if status is not None and status >= 400:
+        log.error(f"skipping {response.config['url']}: the site answered HTTP {status}")
+        return True
+    return False
+
+
 def _pages_to_scrape(total_pages: int, max_pages: int) -> int:
     if max_pages < 0:
         raise ValueError("max_pages must be 0 or greater")
@@ -189,6 +198,8 @@ async def scrape_category(category: str, max_pages: int) -> CategoryResult:
             for page in range(2, pages_to_scrape + 1)
         ]
         async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+            if _is_error_page(response):
+                continue
             try:
                 products.extend(parse_category_page(response))
             except Exception as exc:
@@ -310,6 +321,8 @@ async def scrape_reviews(url: str, max_review_pages: int) -> ReviewResult:
             for page in range(2, pages_to_scrape + 1)
         ]
         async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+            if _is_error_page(response):
+                continue
             try:
                 reviews.extend(parse_review_page(response))
             except Exception as exc:
