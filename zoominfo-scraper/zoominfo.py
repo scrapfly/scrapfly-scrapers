@@ -9,7 +9,7 @@ import os
 import json
 from typing import Dict, List
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyAspError
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyAspError, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -53,7 +53,13 @@ def parse_directory(response: ScrapeApiResponse) -> dict:
         results_per_page = len(companies_data) if companies_data else 10
         if results_per_page > 0 and total_results > 0:
             total_pages = (total_results + results_per_page - 1) // results_per_page
-            pagination = [f"{base_url}?pageNum={i}" for i in range(1, total_pages + 1)]
+            # the page's own pagination control can end before that count (the site lists a limited number
+            # of pages to visitors and answers 404 past its last one), so stop at the last page it shows
+            shown_pages = [int(i) for i in response.selector.css("a.page-link::text").re(r"^\s*(\d+)\s*$")]
+            if shown_pages:
+                total_pages = min(total_pages, max(shown_pages))
+            # this response is page 1, so the remaining pages start at 2
+            pagination = [f"{base_url}?pageNum={i}" for i in range(2, total_pages + 1)]
         else:
             pagination = []
     else:
@@ -107,7 +113,11 @@ async def scrape_directory(url: str, scrape_pagination=True) -> List[str]:
     # parse other pages of the results
     if scrape_pagination:
         for page_url in pagination:
-            companies.extend(await scrape_directory("https://www.zoominfo.com" + page_url, scrape_pagination=False))
+            try:
+                companies.extend(await scrape_directory("https://www.zoominfo.com" + page_url, scrape_pagination=False))
+            except ScrapflyError as e:
+                # a page that could not be scraped is skipped, the pages already scraped are kept
+                log.error(f"failed to scrape directory page {page_url}: {e.message}")
     log.success(f"scraped {len(companies)} company page URLs from directory pages")
     return companies
 
