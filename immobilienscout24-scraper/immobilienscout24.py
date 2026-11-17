@@ -192,11 +192,13 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
     """parse script tags for json search results """
     selector = response.selector
     script = selector.xpath("//script[contains(text(),'searchResponseModel')]/text()").get()
-    if script is None:  # the site sometimes answers with an incomplete page that has no search data script
+    # the site sometimes answers with an incomplete page: no search data script, or a script cut off mid-way
+    search_model = next((i for i in find_json_objects(script or "") if "searchResponseModel" in i), None)
+    if search_model is None:
         title = selector.xpath("//title/text()").get()
         url = response.context["url"]
         raise ValueError(f"immobilienscout24.de returned a search page without its search data: {url} ({title})")
-    json_data = [i for i in list(find_json_objects(script)) if "searchResponseModel" in i][0]["searchResponseModel"]["resultlist.resultlist"]
+    json_data = search_model["searchResponseModel"]["resultlist.resultlist"]
     search_data = json_data["resultlistEntries"][0]["resultlistEntry"]
     # since 2026-12-01 the entries no longer carry "@id" (nor the "@creation"/"@modification"/"@publishDate" dates):
     # rebuild "@id" from "realEstateId", in its old first place
