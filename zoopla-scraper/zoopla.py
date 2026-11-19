@@ -99,7 +99,11 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
             "amount": int(price.split(" ")[0].replace("£", "").replace(",", "")) if price else None,
             "currency": "£",
         },
-        "gallery": selector.xpath("//li[contains(@data-key,'gallery')]/picture/source[last()]/@srcset").getall(),
+        # srcset values read "<image link>:p 480w" (a link that answers 404): keep the link, as the search does
+        "gallery": [
+            src.split(":p")[0]
+            for src in selector.xpath("//li[contains(@data-key,'gallery')]/picture/source[last()]/@srcset").getall()
+        ],
         "epcRating": selector.xpath("//p[contains(text(),'EPC')]/text()").get(),
         # "1,023 sq. ft" (any text containing "ft", such as "after", matched before)
         "floorArea": selector.xpath("//p[contains(text(),'sq. ft')]/text()").get(),
