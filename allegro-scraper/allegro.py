@@ -222,6 +222,7 @@ def parse_product(result: ScrapeApiResponse) -> Dict:
     return_policy = return_elem.strip() if return_elem else None
 
     # final product data
+    smart_flag = re.search(r'"FreeboxOffer":\s*(true|false)', result.content)
     parsed_data = {
         "title": sel.xpath('//meta[@property="og:title"]/@content').get(""),
         "price": price_data,
@@ -239,7 +240,9 @@ def parse_product(result: ScrapeApiResponse) -> Dict:
             "url": seller_data.get("sellerListingUrl", None)
         },
         "reviews": reviews,
-        "allegro_smart_badge": bool(sel.xpath('//img[contains(@src, "smart")]').get())
+        # the offer's own Smart flag from the page data: the Smart logo is in the page header and the
+        # recommendations of every page, so looking for the logo said True for every offer
+        "allegro_smart_badge": smart_flag.group(1) == "true" if smart_flag else None,
     }
 
     return parsed_data
