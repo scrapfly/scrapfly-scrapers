@@ -50,9 +50,11 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
     if not url or "/details/" not in urlparse(url).path:
         raise ValueError("Zoopla returned a page without property details")
     price = selector.xpath("//p[contains(text(),'£')]/text()").get()
-    receptions = selector.xpath("//p[contains(text(),'reception')]/text()").get()
-    baths = selector.xpath("//p[contains(text(),'bath')]/text()").get()
-    beds = selector.xpath("//p[contains(text(),'bed')]/text()").get()
+    # only the "2 beds" / "1 bath" / "1 reception" lines: a studio has no beds line and the first text
+    # mentioning "bed" was then a description paragraph
+    receptions = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ receptions?$')]/text()").get()
+    baths = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ baths?$')]/text()").get()
+    beds = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ beds?$')]/text()").get()
     gmap_source = selector.xpath("(//section[@aria-labelledby='local-area']//picture/source/@srcset)[last()]").get()
     # the map image path is "/static/{longitude},{latitude},{zoom}/..."
     coordinates = gmap_source.split("/static/")[1].split("/")[0] if gmap_source else None
@@ -99,7 +101,8 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
         },
         "gallery": selector.xpath("//li[contains(@data-key,'gallery')]/picture/source[last()]/@srcset").getall(),
         "epcRating": selector.xpath("//p[contains(text(),'EPC')]/text()").get(),
-        "floorArea": selector.xpath("//p[contains(text(),'ft')]/text()").get(),
+        # "1,023 sq. ft" (any text containing "ft", such as "after", matched before)
+        "floorArea": selector.xpath("//p[contains(text(),'sq. ft')]/text()").get(),
         "numOfReceptions": int(receptions.split(" ")[0]) if receptions else None,
         "numOfBathrooms": int(baths.split(" ")[0]) if baths else None,
         "numOfBedrooms": int(beds.split(" ")[0]) if beds else None,
@@ -164,7 +167,8 @@ def parse_search(response: ScrapeApiResponse):
 
     for box in boxes:
         url = box.xpath(".//a/@href").get()
-        if not url:
+        # the results list also holds article cards (e.g. "/discover/buying/..."), not listings
+        if not url or "/details/" not in url:
             continue
         price = box.xpath(".//p[contains(@class, 'priceText')]/text()").get()
         sq_ft = box.xpath(".//span[contains(text(),'sq ft')]/text()").get()
