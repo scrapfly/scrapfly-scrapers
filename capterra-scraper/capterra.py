@@ -283,9 +283,9 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
             "likelihood_to_recommend": likelihood,
         }
 
-        review_body = card.xpath(
-            './/div[contains(@class,"!mt-4")]//p[1]'
-        ).xpath("string(.)").get()
+        # the overall comment is the paragraph of the "!mt-4" block; on the newer cards that block holds the
+        # pros and cons, and the free text answers "What problem is <product> solving and how is that benefiting you?"
+        review_body = card.xpath('.//div[contains(@class,"!mt-4")]/p[1]').xpath("string(.)").get()
 
         pros = cons = None
         for section in card.css(".space-y-2"):
@@ -294,6 +294,8 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
                 pros = section.css("p").xpath("string(.)").get()
             elif icon_title == "Negative icon":
                 cons = section.css("p").xpath("string(.)").get()
+            elif not review_body and "solving" in "".join(section.xpath(".//text()[not(ancestor::p)]").getall()):
+                review_body = section.css("p").xpath("string(.)").get()
 
         reviews.append(
             Review(
