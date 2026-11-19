@@ -131,6 +131,6 @@ async def test_alternative_scraping():
     assert len(alternatives_data) >= 5
     if os.getenv("SAVE_TEST_RESULTS") == "true":
         alternatives_data.sort(key=lambda x: x["link"])
-        (Path(__file__).parent / 'results/search.json').write_text(
+        (Path(__file__).parent / 'results/alternatives.json').write_text(
             json.dumps(alternatives_data, indent=2, ensure_ascii=False, default=str)
         )
