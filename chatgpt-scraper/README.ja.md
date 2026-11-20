@@ -18,7 +18,7 @@ ChatGPT.com の匿名の会話データを収集するサンプルスクレイ�
 
 ## 関数
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 関数は `async` です。`asyncio.run(...)` で実行するか、`await` してください。
 

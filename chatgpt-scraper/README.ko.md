@@ -18,7 +18,7 @@ ChatGPT.com의 익명 대화 데이터 수집용 예제 스크레이퍼로, [Scr
 
 ## 함수
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 이 함수들은 `async`입니다. `asyncio.run(...)`으로 실행하거나 `await`로 호출하세요.
 

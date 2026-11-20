@@ -77,7 +77,7 @@ Each entry: the folder, its scrape guide, its sample output and its public funct
   - `scrape_category(category, max_pages)`: Scrape category listings with pagination. Pass max_pages=0 to scrape all pages.
   - `scrape_reviews(url, max_review_pages)`: Scrape paginated product reviews. Pass max_review_pages=0 to scrape all pages.
 - **ChatGPT.com** (`chatgpt-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/chatgpt-scraper) | guide: [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt) | sample output: [Conversation](https://github.com/scrapfly/scrapfly-scrapers/blob/main/chatgpt-scraper/results/conversation.md)
-  - `scrape_conversation(prompt)`
+  - `scrape_conversation(prompt)`: ask ChatGPT a prompt and return its answer as markdown
 - **Crunchbase.com** (`crunchbase-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/crunchbase-scraper) | guide: [How to Scrape Crunchbase in 2025](https://scrapfly.io/blog/posts/how-to-scrape-crunchbase) | sample output: [Company pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/crunchbase-scraper/results/company.json), [Investor pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/crunchbase-scraper/results/person.json)
   - `scrape_company(url, _retries=0)`: scrape crunchbase company page for organization and employee data
   - `scrape_person(url, _retries=0)`

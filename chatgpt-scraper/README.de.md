@@ -18,7 +18,7 @@ Beispiel-Scraper für anonyme Konversationsdaten von ChatGPT.com, geschrieben in
 
 ## Funktionen
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 Die Funktionen sind `async`: Aufruf mit `asyncio.run(...)` oder per `await`.
 

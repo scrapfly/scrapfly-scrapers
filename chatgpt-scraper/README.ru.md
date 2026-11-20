@@ -18,7 +18,7 @@
 
 ## Функции
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 Функции объявлены как `async`: запускайте их через `asyncio.run(...)` или вызывайте с `await`.
 

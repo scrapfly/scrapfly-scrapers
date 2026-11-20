@@ -18,7 +18,7 @@
 
 ## 函数
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 这些函数是 `async` 函数：请使用 `asyncio.run(...)` 运行，或使用 `await` 调用。
 
