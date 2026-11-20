@@ -9,6 +9,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 import os
 import json
 import re
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlencode
 from loguru import logger as log
@@ -272,7 +273,8 @@ def parse_web_search(result: ScrapeApiResponse) -> dict[str, Any]:
             items = data.get("data", {}).get("state", {}).get("items", [])
             for item in items:
                 props = item if isinstance(item, dict) else {}
-                title = props.get("title", "").replace("<mark>", "").replace("</mark>", "")
+                # the title is HTML: drop the <mark> highlights and decode "&lt;", "&amp;"... like the page shows it
+                title = unescape(props.get("title", "").replace("<mark>", "").replace("</mark>", ""))
                 url = props.get("href", "")
 
                 if not title or not url:
