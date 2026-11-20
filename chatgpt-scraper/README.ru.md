@@ -10,7 +10,7 @@
 
 - **Руководство:** [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt)
 - **Код:** [`chatgpt.py`](chatgpt.py) · **Пример запуска:** [`run.py`](run.py) · **Тесты:** [`test.py`](test.py)
-- **Пример вывода:** [Conversations](results/conversations.json)
+- **Пример вывода:** [Conversation](results/conversation.md)
 
 ## Что собирает
 
@@ -39,12 +39,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-## Вывод
-
-Функции возвращают обычные словари и списки. Поля примера вывода (ключи верхнего уровня первого элемента):
-
-- [`results/conversations.json`](results/conversations.json): `conversation_id`, `messages`
 
 ## Настройки Scrapfly
 

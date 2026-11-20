@@ -10,7 +10,7 @@ ChatGPT.com の匿名の会話データを収集するサンプルスクレイ�
 
 - **ガイド:** [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt)
 - **コード:** [`chatgpt.py`](chatgpt.py) · **実行例:** [`run.py`](run.py) · **テスト:** [`test.py`](test.py)
-- **サンプル出力:** [Conversations](results/conversations.json)
+- **サンプル出力:** [Conversation](results/conversation.md)
 
 ## 取得できるデータ
 
@@ -39,12 +39,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-## 出力
-
-関数はプレーンな辞書とリストを返します。サンプル出力のフィールド（最初の項目のトップレベルのキー）：
-
-- [`results/conversations.json`](results/conversations.json): `conversation_id`, `messages`
 
 ## Scrapfly の設定
 
