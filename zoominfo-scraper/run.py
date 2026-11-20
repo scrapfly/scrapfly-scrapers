@@ -20,7 +20,7 @@ async def run():
 
     print("running Zoominfo scrape and saving results to ./results directory")
 
-    companies_data = await zoominfo.scrape_comapnies(
+    companies_data = await zoominfo.scrape_companies(
         urls=[
             "https://www.zoominfo.com/c/tesla-inc/104333869",
             "https://www.zoominfo.com/c/microsoft/24904409",
@@ -31,7 +31,7 @@ async def run():
         json.dump(companies_data, file, indent=2, ensure_ascii=False)
 
     directory_data = await zoominfo.scrape_directory(
-        # scrape company page URLs, you can later use these URLs with the scrape_comapnies function to scrape each company data
+        # scrape company page URLs, you can later use these URLs with the scrape_companies function to scrape each company data
         url="https://www.zoominfo.com/companies-search/location-usa--california--los-angeles-industry-software",
         scrape_pagination=True,
     )

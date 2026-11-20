@@ -19,7 +19,7 @@ Scraper d'exemple qui collecte les données d'entreprises de Zoominfo.com, écri
 
 ## Fonctions
 
-- `scrape_comapnies(urls)` → `List[Dict]`: scrape company data from zoominfo company pages
+- `scrape_companies(urls)` → `List[Dict]`: scrape company data from zoominfo company pages
 - `scrape_directory(url, scrape_pagination=True)` → `List[str]`: scrape zoominfo directory pages for company page URLs
 - `scrape_faqs(url)` → `List[Dict]`: scrape faqs from Zoominfo company pages
 
@@ -35,7 +35,7 @@ import zoominfo
 
 
 async def main():
-    comapnies = await zoominfo.scrape_comapnies(
+    companies = await zoominfo.scrape_companies(
         urls=[
             "https://www.zoominfo.com/c/tesla-inc/104333869",
             "https://www.zoominfo.com/c/microsoft/24904409",

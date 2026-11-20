@@ -325,7 +325,7 @@ Each entry: the folder, its scrape guide, its sample output and its public funct
   - `scrape_search(url, max_scrape_pages=None)`: base search function which is used by sale and rent search functions
   - `scrape_properties(urls)`: scrape zillow property pages for property data
 - **Zoominfo.com** (`zoominfo-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/zoominfo-scraper) | guide: [How to Scrape Zoominfo Company Data (2025 Update)](https://scrapfly.io/blog/posts/how-to-scrape-zoominfo) | sample output: [Company pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/zoominfo-scraper/results/companies.json), [Directory pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/zoominfo-scraper/results/directory.json), [FAQs data](https://github.com/scrapfly/scrapfly-scrapers/blob/main/zoominfo-scraper/results/faqs.json)
-  - `scrape_comapnies(urls)`: scrape company data from zoominfo company pages
+  - `scrape_companies(urls)`: scrape company data from zoominfo company pages
   - `scrape_directory(url, scrape_pagination=True)`: scrape zoominfo directory pages for company page URLs
   - `scrape_faqs(url)`: scrape faqs from Zoominfo company pages
 - **Zoopla.co.uk** (`zoopla-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/zoopla-scraper) | guide: [How to Scrape Zoopla Real Estate Property Data in Python](https://scrapfly.io/blog/posts/how-to-scrape-zoopla) | sample output: [Property pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/zoopla-scraper/results/properties.json), [Search pages](https://github.com/scrapfly/scrapfly-scrapers/blob/main/zoopla-scraper/results/search.json)
