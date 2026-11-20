@@ -10,7 +10,7 @@ import json
 from html import unescape
 import jmespath
 from typing import Dict, List
-from urllib.parse import urlencode, quote_plus, urlparse
+from urllib.parse import urlencode, urlparse
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -179,7 +179,7 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     def form_urls_params(keyword, location):
         """form the job search URL params"""
         params = {
-            "keywords": quote_plus(keyword),
+            "keywords": keyword,  # urlencode encodes it: quote_plus here sent "Python+Developer" literally
             "location": location,
         }
         return urlencode(params)
