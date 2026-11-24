@@ -85,6 +85,11 @@ def parse_job_page(result: ScrapeApiResponse):
     if not match:
         raise ValueError("could not find job data in page")
     root_props, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+    if not root_props.get("preloadedVJData"):
+        # the page sometimes comes without its job data (seen in a nightly run), report it instead of a TypeError
+        raise ValueError(
+            f"indeed.com answered {result.context['url']} without the job data (page url: {root_props.get('url')})"
+        )
     data = root_props["preloadedVJData"]["jobInfoWrapperModel"]["jobInfoModel"]
     return {
         "description": data["sanitizedJobDescription"],
