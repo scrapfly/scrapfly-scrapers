@@ -84,7 +84,10 @@ def parse_search(result: ScrapeApiResponse):
             {
                 "title": i.xpath(".//a[@data-testid='card-mfe-covering-link-testid']/@title").get(),
                 "url": i.xpath(".//a[@data-testid='card-mfe-covering-link-testid']/@href").get(),
-                "images": i.xpath(".//div[contains(@data-testid, 'cardmfe-picture')]//img/@src").getall(),
+                # the card shows its pictures in a carousel and again as thumbnails: keep each one once, in page order
+                "images": list(
+                    dict.fromkeys(i.xpath(".//div[contains(@data-testid, 'cardmfe-picture')]//img/@src").getall())
+                ),
                 "price": i.xpath(".//div[contains(@data-testid, 'cardmfe-price')]/@aria-label").get(),
                 "price_per_m2": price_per_m2,
                 "property_facts": i.xpath(
