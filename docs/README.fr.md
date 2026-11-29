@@ -176,18 +176,6 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
-    <td><a href="../capterra-scraper/">Capterra.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
-    <td>
-    <ul>
-        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
-        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../chatgpt-scraper/">ChatGPT.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-chatgpt">How to Scrape ChatGPT in 2026</a></td>
     <td>
@@ -696,6 +684,17 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
+    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
+    <td>
+    <ul>
+        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../pinterest-scraper/">Pinterest.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-pinterest">How to Scrape Pinterest in 2026</a></td>
     <td>
@@ -1072,14 +1071,15 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
-    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
+    <td><a href="../capterra-scraper/">Capterra.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
     <td>
     <ul>
-        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
+        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
+        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
   </tr>
 
 </table>
