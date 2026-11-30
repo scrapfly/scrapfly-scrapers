@@ -7,6 +7,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 
 import os
 import json
+from html import unescape
 import jmespath
 from typing import Dict, List
 from urllib.parse import urlencode, quote_plus
@@ -211,10 +212,19 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     return data
 
 
+def unescape_strings(data):
+    """decode the HTML entities the page's JSON-LD keeps in its text and links ("&quot;", "&#39;", "&amp;")"""
+    if isinstance(data, dict):
+        return {key: unescape_strings(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [unescape_strings(value) for value in data]
+    return unescape(data) if isinstance(data, str) else data
+
+
 def parse_job_page(response: ScrapeApiResponse):
     """parse individual job data from Linkedin job pages"""
     selector = response.selector
-    script_data = json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get())
+    script_data = unescape_strings(json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get()))
     description = []
     for element in selector.xpath("//div[contains(@class, 'show-more')]/ul/li/text()").getall():
         text = element.replace("\n", "").strip()
