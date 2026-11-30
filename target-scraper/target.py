@@ -324,7 +324,7 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
             None,
         )
         price_parts = price_block.css("span::text").getall() if price_block else []
-        products.append({
+        product = {
             "tcin": match.group(1),
             "url": "https://www.target.com" + link.split("#")[0],
             "title": (
@@ -345,7 +345,10 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
                 card.css('[data-test="comparison-price"] span ::text').get()
                 or (price_parts[2] if len(price_parts) > 2 and price_parts[1].strip() == "reg" else None)
             ),
-        })
+        }
+        # a sponsored card can repeat a product that is also listed on the same page: keep it once
+        if product not in products:
+            products.append(product)
     return products
 
 
