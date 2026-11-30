@@ -65,9 +65,11 @@ async def test_category_scraping():
     for item in category_data["products"]:
         validate_or_fail(item, validator)
     assert len(category_data["products"]) >= 10
-    if category_data["total_pages"] < 21:
+    # the category's page count changes with the site's listings (21 pages until 2026-11-28, 20 since);
+    # 10 still tells the last page link apart from the next page link (2)
+    if category_data["total_pages"] < 10:
         pytest.fail(
-            f"expected total_pages >= 21, got {category_data['total_pages']}"
+            f"expected total_pages >= 10, got {category_data['total_pages']}"
         )
 
 
