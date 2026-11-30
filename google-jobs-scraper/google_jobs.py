@@ -194,7 +194,8 @@ def _parse_job_card(card) -> Optional[JobResult]:
 def parse_job_cards(response: ScrapeApiResponse) -> List[JobResult]:
     jobs: List[JobResult] = []
     for card in response.selector.css(".EimVGf"):
-        if job := _parse_job_card(card):
+        # the scrolled list can show the same job card twice: keep the first one
+        if (job := _parse_job_card(card)) and job not in jobs:
             jobs.append(job)
     return jobs
 
