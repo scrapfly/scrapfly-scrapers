@@ -5,6 +5,7 @@ To run this scraper set env variable $SCRAPFLY_KEY with your scrapfly API key:
 $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 """
 import os
+import re
 import json
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
@@ -89,6 +90,9 @@ def parse_property_page(response: ScrapeApiResponse):
     if not basic_rent:  # the base rent box of the current page header
         rent_box = "//div[contains(@class, 'maincriteria-baserent')]/span[@class='is24-preis-value']/text()"
         basic_rent = strip_text(selector.xpath(rent_box).get())
+    if not basic_rent:  # the base rent box since 2026-11-30 (is24qa-maincriteria-baserent-label-main)
+        rent_box = "//div[contains(concat(' ', @class, ' '), ' is24qa-maincriteria-baserent-label-main ')]/span/text()"
+        basic_rent = strip_text(selector.xpath(rent_box).get())
     additional_costs = strip_text(selector.xpath("//dd[contains(@class, 'nebenkosten')]/text()").extract()[1].replace("\n", ""))
     heating_costs = strip_text(selector.xpath("//dd[contains(@class, 'heizkosten')]/text()").extract()[1].replace("\n", ""))
     total_rent = strip_text(selector.xpath("//dd[contains(@class, 'gesamtmiete')]/text()").get())
@@ -120,6 +124,11 @@ def parse_property_page(response: ScrapeApiResponse):
     video_available = video_available or '"galleryEntry":{"hasVideo":true' in response.content
     internet_speed = selector.xpath("//a[contains(@class, 'mediaavailcheck')]/text()").get()
     internet_available = bool(internet_speed)
+    # the "mediaavailcheck" link is the "Verfügbarkeit prüfen" (check availability) link, shown when internet is
+    # not confirmed; the page data says whether it is available ("obj_telekomInternetAvailable":"true")
+    telekom_internet = re.search(r'"obj_telekomInternetAvailable":"(\w+)"', response.content)
+    if telekom_internet:
+        internet_available = telekom_internet.group(1) == "true"
     agency_name = selector.xpath("//span[@data-qa='companyName']/text()").get()
     agency_address = ""
     for text in selector.xpath("//ul[li[span[@data-qa='companyName']]]/li[position() >= 3 and position() <= 4]/text()").getall():
