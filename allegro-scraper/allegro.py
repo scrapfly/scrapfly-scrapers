@@ -53,8 +53,8 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
         elements = listing_data.get("__listing_StoreState", {}).get("items", {}).get("elements", [])
         
         for item in elements:
-            # Skip promoted/sponsored items if needed  (Advertised product)
-            if item.get("context") == "PROMOTED":
+            # Skip promoted/sponsored items (advertised products; the page lists them again as regular results)
+            if item.get("context") in ("PROMOTED", "SPONSORED"):
                 continue
                 
             # Extract product data
