@@ -194,7 +194,8 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
 
     results = []
     for row in sel.css("tr.product-item"):
-        details = row.css(".product-item-details p::text").getall()
+        # a product with several part numbers lists them in <span>s inside the line, so read each line's whole text
+        details = ["".join(line.css("::text").getall()) for line in row.css(".product-item-details p")]
         mpn = rs_stock_number = None
         for detail in details:
             if "Manufacturer Part #:" in detail:
