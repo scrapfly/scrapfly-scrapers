@@ -10,6 +10,7 @@ import json
 import jmespath
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
 from typing import Dict, List
+from urllib.parse import urlparse, urlunparse
 from pathlib import Path
 from loguru import logger as log
 
@@ -101,6 +102,12 @@ async def scrape_properties(urls: List[str]) -> List[Dict]:
     return properties
 
 
+def page_url(url: str, page: int) -> str:
+    """the search URL of another page: the path ends in /list-<page>, the URL's query string is kept"""
+    parts = urlparse(url)
+    return urlunparse(parts._replace(path=parts.path.split("/list")[0] + f"/list-{page}"))
+
+
 async def scrape_search(url: str, max_scrape_pages: int = None):
     """scrape property listings from search pages"""
     first_page = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
@@ -121,7 +128,7 @@ async def scrape_search(url: str, max_scrape_pages: int = None):
     # add the remaining search pages in a scraping list
     other_pages = [
         ScrapeConfig(
-            str(first_page.context["url"]).split("/list")[0] + f"/list-{page}",
+            page_url(str(first_page.context["url"]), page),
             **BASE_CONFIG,
         )
         for page in range(2, max_scrape_pages + 1)
