@@ -218,7 +218,8 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
             continue
         property_urls.extend(parse_search(response))
 
-    max_properties = max_scrape_pages * 20 if max_scrape_pages else len(property_urls)
+    # a search page lists 30 properties (the page count above uses the same size)
+    max_properties = max_scrape_pages * 30 if max_scrape_pages else len(property_urls)
     if len(property_urls) > max_properties:
         property_urls = property_urls[:max_properties]
         log.info(f"limited to {max_properties} properties based on max_scrape_pages={max_scrape_pages}")
