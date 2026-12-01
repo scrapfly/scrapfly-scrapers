@@ -129,7 +129,8 @@ def parse_product(response: ScrapeApiResponse) -> RSProduct:
     specifications = {}
     for td in sel.css("td.col.data"):
         label = td.attrib.get("data-th")
-        value = (td.css("::text").get() or "").strip()
+        # some values are links (e.g. the "Series" cell), so read the whole cell
+        value = " ".join(text.strip() for text in td.css(" ::text").getall() if text.strip())
         if label and value:
             specifications[label] = value
 
