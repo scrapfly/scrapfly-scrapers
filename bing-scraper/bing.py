@@ -79,6 +79,7 @@ async def scrape_search(query: str, max_pages: int = None):
     if is_no_results_page(response):
         raise ValueError(f"bing.com answered 'There are no results' for the first search page: {url}")
     serp_data = parse_serps(response)
+    max_pages = max_pages or 1  # no page count given: the first page only
 
     log.info(f"scraping search pagination ({max_pages - 1} more pages)")
     total_results = (max_pages - 1) * 10  # each page contains 10 results
