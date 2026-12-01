@@ -124,6 +124,11 @@ def parse_category_page(response: ScrapeApiResponse) -> List[CategoryProduct]:
             if text and "features reviewers most value" not in text:
                 description = text.split("Learn more about")[0].strip()
                 break
+        if not description:
+            # another card layout keeps the description in the block around the "Learn more about" link
+            block = card.css('a[data-trk-label="text-link_learn-more"]').xpath("..")
+            text = " ".join(" ".join(block.xpath(".//text()").getall()).split())
+            description = text.split("Learn more about")[0].strip() or None
 
         features = [
             t.strip()
