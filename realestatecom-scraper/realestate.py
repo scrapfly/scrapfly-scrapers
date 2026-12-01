@@ -32,6 +32,7 @@ def parse_property_data(data: Dict) -> Dict:
     """refine property data from JSON"""
     if not data:
         return
+    # videos and floorplans moved under media (like images); the top-level keys are kept for older pages
     result = jmespath.search(
         """{
         id: id,
@@ -43,8 +44,8 @@ def parse_property_data(data: Dict) -> Dict:
         generalFeatures: generalFeatures,
         propertyFeatures: propertyFeatures[].{featureName: displayLabel, value: value},
         images: media.images[].templatedUrl,
-        videos: videos,
-        floorplans: floorplans,        
+        videos: videos || media.videos,
+        floorplans: floorplans || media.floorplans[].templatedUrl,
         listingCompany: listingCompany.{name: name, id: id, companyLink: _links.canonical.href, phoneNumber: businessPhone, address: address.display.fullAddress, ratingsReviews: ratingsReviews, description: description},
         listers: listers,
         auction: auction

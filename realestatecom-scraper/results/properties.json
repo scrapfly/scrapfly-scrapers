@@ -55,8 +55,10 @@
       "https://i2.au.reastatic.net/{size}/a82285a174ece7bde1484649e9d550433dd1b20e643b13d7a71ab2e407a73cd9/image.jpg",
       "https://i2.au.reastatic.net/{size}/55002ad84d2b57b9e3fdb30412054791991d220b4436d5e18d17997522190f9a/image.jpg"
     ],
-    "videos": null,
-    "floorplans": null,
+    "videos": [],
+    "floorplans": [
+      "https://i2.au.reastatic.net/{size}/74eb30f5da33863613a1010d76ca2d2f375d6190282bc5ef8e66760c235487c8/image.gif"
+    ],
     "listingCompany": {
       "name": "Nelson Alexander - Ascot Vale",
       "id": "XNXASD",
@@ -65,7 +67,7 @@
       "address": "216 Union Road, ASCOT VALE, VIC 3032",
       "ratingsReviews": {
         "avgRating": 5,
-        "totalReviews": 7922,
+        "totalReviews": 8020,
         "__typename": "AgencyRatingsReviews"
       },
       "description": null
@@ -210,8 +212,8 @@
       "https://i2.au.reastatic.net/{size}/3e450727afc5145f1a3076fea92125b07d2dd4ac8c36c4528436aa0b4940da82/image.jpg",
       "https://i2.au.reastatic.net/{size}/9cfb448ca55ef0cca7edf689dc53306654250ff256eb19b76a02a4ee2499d721/image.jpg"
     ],
-    "videos": null,
-    "floorplans": null,
+    "videos": [],
+    "floorplans": [],
     "listingCompany": {
       "name": "Jubilee Realty",
       "id": "DIIEYG",
@@ -349,8 +351,8 @@
       "https://i2.au.reastatic.net/{size}/1ac09b80fe468726a4bbe0ae3bdac36191cd597e9f36da23f711b29a1eca3465/image.jpg",
       "https://i2.au.reastatic.net/{size}/6163ca8511b8e9a5305f09d533c40d7ec48509bab41aaab8c11d8a454ff544a0/image.jpg"
     ],
-    "videos": null,
-    "floorplans": null,
+    "videos": [],
+    "floorplans": [],
     "listingCompany": {
       "name": "Ray White - Wollert",
       "id": "KULCNC",
@@ -359,7 +361,7 @@
       "address": "4-6 Matilda Ave, WOLLERT, VIC 3750",
       "ratingsReviews": {
         "avgRating": 5,
-        "totalReviews": 625,
+        "totalReviews": 637,
         "__typename": "AgencyRatingsReviews"
       },
       "description": null
