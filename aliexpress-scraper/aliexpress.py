@@ -99,8 +99,11 @@ def _parse_count(text):
     if not text:
         return 0
     multiplier = 1
+    if text[-1] in "KM":  # "3K+ sold" -> 3000
+        multiplier = {"K": 1000, "M": 1000000}[text[-1]]
+        text = text[:-1]
     try:
-        return int(float(text) * multiplier)
+        return round(float(text) * multiplier)
     except (ValueError, TypeError):
         return 0
     
