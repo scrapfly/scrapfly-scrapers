@@ -340,8 +340,8 @@ def parse_flights(data: Dict) -> List[Flight]:
 
     return flights
 
-def parse_listing_call(response: ScrapeApiResponse):
-    """extract the listing API call captured by the browser"""
+def listing_calls(response: ScrapeApiResponse) -> List[Dict]:
+    """the listing API calls captured by the browser, in page order"""
     calls = [
         call
         for call in response.scrape_result["browser_data"]["xhr_call"]
@@ -349,8 +349,12 @@ def parse_listing_call(response: ScrapeApiResponse):
     ]
     if not calls:
         raise RuntimeError("hotel listing API call not found in captured browser data")
+    return calls
 
-    call = calls[-1]
+
+def parse_listing_call(response: ScrapeApiResponse):
+    """extract the last listing API call captured by the browser (pagination continues after it)"""
+    call = listing_calls(response)[-1]
     data = json.loads(call["response"]["body"])["response"]
     payload = json.loads(call["body"]) if call.get("body") else None
     return call, data, payload
@@ -456,14 +460,20 @@ async def scrape_hotel_search(
                 url, rendering_wait=10000, wait_for_selector=f"xhr:{LISTING_API}", session=session, **BASE_CONFIG
             )
         )
-        return (session, *parse_listing_call(page))
+        # the page can load several listing pages while it scrolls: keep the hotels of all of them, in order
+        loaded = [json.loads(call["response"]["body"])["response"] for call in listing_calls(page)]
+        return (session, *parse_listing_call(page), loaded)
 
-    session, call, data, payload = await _with_attempts(first_page)
+    session, call, data, payload, loaded = await _with_attempts(first_page)
     headers = call["headers"]
     api_url = call["url"]
 
-    hotels = parse_hotels(data)
-    seen = {h["id"] for h in hotels}
+    hotels, seen = [], set()
+    for page_data in loaded:
+        for hotel in parse_hotels(page_data):
+            if hotel["id"] not in seen:
+                seen.add(hotel["id"])
+                hotels.append(hotel)
     log.info(f"page 1: {len(hotels)} hotels")
 
     cursor = _listing_cursor(data)
