@@ -210,13 +210,11 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
 
         rating_count = None
         if rating:
-            count_match = re.search(r'\(([\d.]+)K?\)', rating)
+            # "(1.2K)" or "(1M)"; round so "(32.3K)" gives 32300, not 32299
+            count_match = re.search(r'\(([\d.]+)([KM]?)\)', rating)
             if count_match:
-                count_str = count_match.group(1)
-                if 'K)' in count_match.group(0):
-                    rating_count = int(float(count_str) * 1000)
-                else:
-                    rating_count = int(count_str)
+                count_str, suffix = count_match.groups()
+                rating_count = round(float(count_str) * {"K": 1000, "M": 1000000}.get(suffix, 1))
         
         item = {
             "url": url.split("?")[0] if url else None,
