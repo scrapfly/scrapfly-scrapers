@@ -10,6 +10,7 @@ import json
 from html import unescape
 from pathlib import Path
 from typing import Dict, List, Optional, TypedDict
+from urllib.parse import quote_plus
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -284,7 +285,8 @@ async def scrape_category(url: str, max_pages: int = 3) -> List[RSSearchResult]:
 
 
 async def scrape_search(query: str, max_pages: int = 3) -> List[RSSearchResult]:
-    base_url = f"https://us.rs-online.com/catalogsearch/result/?q={query}"
+    # encode the query so spaces, "&" or "#" stay part of it
+    base_url = f"https://us.rs-online.com/catalogsearch/result/?q={quote_plus(query)}"
 
     first_page = await SCRAPFLY.async_scrape(ScrapeConfig(base_url, **BASE_CONFIG, render_js=True, wait_for_selector="[data-testid='pagination']"))
     data = parse_search(first_page)
