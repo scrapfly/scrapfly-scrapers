@@ -188,8 +188,13 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
 
     # parse all the data using jmespath
     parsed_search = []
+    seen_ids = set()
     for item in search_data:
         if item["type"] == 1:  # get the item if it was item only
+            # the same results can be loaded twice while the page scrolls: keep each video once
+            if item["item"].get("id") in seen_ids:
+                continue
+            seen_ids.add(item["item"].get("id"))
             result = jmespath.search(
                 """{
                 id: id,
@@ -265,7 +270,12 @@ def parse_channel(response: ScrapeApiResponse):
         )
     # parse all the data using jmespath
     parsed_data = []
+    seen_ids = set()
     for post in channel_data:
+        # the same posts can be loaded twice (the page asks again after a refused request): keep each post once
+        if post.get("id") in seen_ids:
+            continue
+        seen_ids.add(post.get("id"))
         result = jmespath.search(
             """{
             createTime: createTime,
