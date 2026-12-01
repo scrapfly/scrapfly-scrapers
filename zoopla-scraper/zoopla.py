@@ -199,6 +199,9 @@ def parse_search(response: ScrapeApiResponse):
             "justAdded": bool(box.xpath(".//div[text()='Just added']/text()").get()),
             "agency": agency
         }
+        # a featured listing can be shown again further down the same page: keep it once
+        if any(listed["url"] == item["url"] for listed in data):
+            continue
         data.append(item)
     return {"search_data": data, "total_pages": total_pages}
 
