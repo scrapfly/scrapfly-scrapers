@@ -51,7 +51,7 @@ asyncio.run(main())
 The functions return plain dictionaries and lists. Fields of the sample output (top-level keys of the first item):
 
 - [`results/products.json`](results/products.json): `product`, `reviews`
-- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `usItemId`, `isBadSplit`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `brand`, `type`, `shortDescription`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `itemBeacon`, `catalogProductType`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, `buyNowEligible`, `classType`, `averageRating`, `numberOfReviews`, `esrb`, `mediaRating`, `salesUnitType`, `sellerId`, `sellerName`, `sellerType`, … (80 more)
+- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `isDE`, `showDrawCTA`, `usItemId`, `isBadSplit`, `catalogSellerId`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `productBrand`, `brand`, `showLikeButton`, `type`, `shortDescription`, `averageWeight`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `availabilityType`, `startDate`, `itemBeacon`, `catalogProductType`, `collectibles`, `gradingTypeCode`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, … (101 more)
 
 ## Scrapfly settings
 
