@@ -194,6 +194,9 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
     script = selector.xpath("//script[contains(text(),'searchResponseModel')]/text()").get()
     json_data = [i for i in list(find_json_objects(script)) if "searchResponseModel" in i][0]["searchResponseModel"]["resultlist.resultlist"]
     search_data = json_data["resultlistEntries"][0]["resultlistEntry"]
+    # since 2026-12-01 the entries no longer carry "@id" (nor the "@creation"/"@modification"/"@publishDate" dates):
+    # rebuild "@id" from "realEstateId", in its old first place
+    search_data = [entry if "@id" in entry else {"@id": str(entry["realEstateId"]), **entry} for entry in search_data]
     max_pages = json_data["paging"]["numberOfPages"]
     return {"search_data": search_data, "max_pages": max_pages}
 
