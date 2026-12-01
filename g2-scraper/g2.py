@@ -154,7 +154,8 @@ def parse_review_page(response: ScrapeApiResponse):
 
         # Author details have a new, less structured format
         author_details = author_container.xpath(".//div[contains(@class, 'elv-text-subtle')]/text()").getall()
-        author_position = author_details[0] if author_details and len(author_details) > 0 else None
+        # anonymous reviewers have no position: their only detail is the company size ("... emp.")
+        author_position = author_details[0] if author_details and "emp." not in author_details[0] else None
         author_company_size = next((detail for detail in author_details if "emp." in detail), None)
 
         # selector for review tags
