@@ -156,7 +156,7 @@ async def scrape_properties(urls: List[str]) -> List[PropertyResult]:
 
 async def find_locations(query: str) -> List[str]:
     """use rightmove's typeahead api to find location IDs. Returns list of location IDs in most likely order"""
-    url = f"https://los.rightmove.co.uk/typeahead?query={query}&limit=10&exclude=STREET"
+    url = "https://los.rightmove.co.uk/typeahead?" + urlencode({"query": query, "limit": 10, "exclude": "STREET"})
     result = await SCRAPFLY.async_scrape(
         ScrapeConfig(url, **BASE_CONFIG, headers={"Accept": "application/json"})
     )
