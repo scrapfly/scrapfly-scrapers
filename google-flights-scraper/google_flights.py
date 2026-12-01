@@ -380,8 +380,9 @@ def parse_flights(
             "span[aria-label^='Arrival time']::text"
         ).get()
 
-        # null when the card says "Total price is unavailable" (not a price of 0)
-        price = _find(r"From (\d[\d,]*) \w+ dollars", label)
+        # null when the card says "Total price is unavailable" (not a price of 0);
+        # any currency word after the number ("US dollars", "euros", "British pounds")
+        price = _find(r"From (\d[\d,]*) ", label)
         duration_label = (
             card.css("div[aria-label^='Total duration']::attr(aria-label)").get() or ""
         )
