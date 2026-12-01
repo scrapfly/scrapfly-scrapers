@@ -175,11 +175,15 @@ def parse_keywords(response: ScrapeApiResponse) -> List[str]:
     selector = response.selector
     related_search = []
 
-    for suggestion in selector.xpath("//div[.//span[contains(text(), 'search for')]]/following-sibling::div//a[contains(@href, '/search')]"):
-            text = "".join(suggestion.xpath(".//text()").getall())
-            text = "".join(suggestion.xpath(".//text()").getall()).strip()
-            if len(text.split()) > 2:
-                related_search.append(text)
+    # the related searches are links to other searches; the pagination links ("2", "Next") carry start=
+    xpath = (
+        "//div[.//span[contains(text(), 'search for')]]/following-sibling::div"
+        "//a[contains(@href, '/search') and not(contains(@href, 'start='))]"
+    )
+    for suggestion in selector.xpath(xpath):
+        text = "".join(suggestion.xpath(".//text()").getall()).strip()
+        if text:
+            related_search.append(text)
 
 
     if not related_search:
