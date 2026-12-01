@@ -10,7 +10,7 @@ import json
 from html import unescape
 import jmespath
 from typing import Dict, List
-from urllib.parse import urlencode, quote_plus
+from urllib.parse import urlencode, quote_plus, urlparse
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -135,7 +135,8 @@ async def scrape_company(urls: List[str]) -> List[Dict]:
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
         try:
             # create the life page URL from the overiew page response
-            company_id = str(response.context["url"]).split("/")[-1]
+            # the last path part, so a query string or a trailing "/" in the final URL is not taken
+            company_id = urlparse(str(response.context["url"])).path.rstrip("/").split("/")[-1]
             company_life_url = f"https://linkedin.com/company/{company_id}/life"
             # request the company life page
             life_page_response = await SCRAPFLY.async_scrape(ScrapeConfig(company_life_url, **BASE_CONFIG))
@@ -189,7 +190,8 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     total_results = parse_job_search(first_page)["total_results"]
     # the first page lists up to 60 jobs and the pagination API answers 10 jobs from the given offset,
     # so the next pages start where the first page ends (start=25 returned jobs of the first page again)
-    offsets = range(len(data), total_results, 10)
+    # without a job count on the page, keep the first page's jobs only
+    offsets = range(len(data), total_results or len(data), 10)
     if max_pages:
         offsets = offsets[: max_pages - 1]
 
