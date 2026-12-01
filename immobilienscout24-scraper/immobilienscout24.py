@@ -63,6 +63,14 @@ def strip_text(text):
     return text
 
 
+def rooms_number(text: str):
+    """room count as an int ("3"), or a float for half rooms ("2,5" -> 2.5), which int() could not read"""
+    if text is None:
+        return None
+    number = float(text.replace(",", "."))
+    return int(number) if number.is_integer() else number
+
+
 def parse_property_page(response: ScrapeApiResponse):
     """parse property listing data from property pages"""
     selector = response.selector
@@ -155,7 +163,7 @@ def parse_property_page(response: ScrapeApiResponse):
             "livingSpace": living_space,
             "livingSpaceUnit": "Square Meter",
             "vacantFrom": vacant_from,
-            "numberOfRooms": int(number_of_rooms) if number_of_rooms is not None else None,
+            "numberOfRooms": rooms_number(number_of_rooms),
             "Garage/parking space": garage,
             "additionalSpecs": additional_sepcs,
             "internetAvailable": internet_available,
