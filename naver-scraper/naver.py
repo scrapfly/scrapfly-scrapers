@@ -556,9 +556,11 @@ async def scrape_image_search(
 
             scraped_pages += 1
             page += 1
-            if current_displayed_results == -1 or scraped_pages == 20: # safely check max 20 page 
+            if current_displayed_results == -1:  # no more results
                 break
             results.extend(page_data["results"])
+            if scraped_pages == 20:  # safely stop after 20 pages (keeping the 20th page's results)
+                break
     else:
         # scrape up to max_pages
         if max_pages > 1:
@@ -577,11 +579,11 @@ async def scrape_image_search(
                 scraped_pages += 1
                 page_data = parse_image_api(result)
                 current_displayed_results = page_data["num_of_displayed_results"]
-                if (
-                    current_displayed_results == -1 or scraped_pages == 20
-                ):  # safely check max 20 page
+                if current_displayed_results == -1:  # no more results
                     break
                 results.extend(page_data["results"])
+                if scraped_pages == 20:  # safely stop after 20 pages (keeping the 20th page's results)
+                    break
 
     log.success(f"Scraped {len(results)} image results from Naver")
     return {"results": results}
