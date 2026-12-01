@@ -8,6 +8,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 import os
 import json
 from typing import Dict, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 from pathlib import Path
 from loguru import logger as log
 import re
@@ -113,6 +114,13 @@ def extract_product_from_card(card_selector) -> Dict:
     return result
 
 
+def page_url(url: str, page: int) -> str:
+    """url with its page parameter set to page, the other parameters kept"""
+    parsed = urlparse(url)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "page"]
+    return urlunparse(parsed._replace(query=urlencode(query + [("page", page)])))
+
+
 async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     # Scrape first page
     result_first_page = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG, wait_for_selector='.fp-algolia-product-card'))
@@ -152,12 +160,10 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     if total_pages > 1:
         log.info(f"scraping pagination ({total_pages-1} more pages)")
         
-        # Build URLs for remaining pages
-        base_url = url.split('?')[0]
+        # Build URLs for remaining pages (the search's own filters and sort kept)
         to_scrape = []
         for page in range(2, total_pages + 1):
-            page_url = f"{base_url}?page={page}"
-            to_scrape.append(ScrapeConfig(page_url, **BASE_CONFIG))
+            to_scrape.append(ScrapeConfig(page_url(url, page), **BASE_CONFIG))
         
         # Scrape concurrently
         async for result in SCRAPFLY.concurrent_scrape(to_scrape):
