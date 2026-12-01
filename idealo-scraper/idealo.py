@@ -255,6 +255,12 @@ def _parse_offers(sel) -> List[IdealoOffer]:
             price = _parse_price(li.css(".productOffers-listItemOfferPrice::text").get())
 
         delivery = li.css(".productOffers-listItemOfferDeliveryStatusDatesRange::text").get()
+        if not delivery:
+            # offers without a date range show only their delivery status ("Auf Lager", ...), once per layout;
+            # drop the soft hyphens and zero-width spaces inside its words
+            status = li.css(".productOffers-listItemOfferDeliveryStatus")
+            text = " ".join(status[0].css("::text").getall()) if status else ""
+            delivery = " ".join(text.replace("\xad", "").replace("\u200b", "").split()) or None
         merchant = li.css(".productOffers-listItemOfferShopV2MarketPlaceMerchantName a::text").get()
         rating_count = li.css(".productOffers-listItemOfferShopV2NORatings--numberOfRatings::text").get()
 
