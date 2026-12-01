@@ -60,15 +60,13 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
     if total_results > max_results:
         total_results = max_results
 
-    remaining_pages = (total_results - 10) / 10
-    if not remaining_pages:
-        return results
-
+    # pages of 10 start at 10, 20, ... below total_results (start=total_results would be past the end)
     other_pages = [
-        ScrapeConfig(_add_url_parameter(url, start=offset), **BASE_CONFIG)
-        for offset in range(10, total_results + 10, 10)
+        ScrapeConfig(_add_url_parameter(url, start=offset), **BASE_CONFIG) for offset in range(10, total_results, 10)
     ]
-    log.info(f"scraping remaining {remaining_pages} pages")
+    if not other_pages:
+        return results
+    log.info(f"scraping remaining {len(other_pages)} pages")
 
     async for result in SCRAPFLY.concurrent_scrape(other_pages):
         if not isinstance(result, ScrapflyError):
