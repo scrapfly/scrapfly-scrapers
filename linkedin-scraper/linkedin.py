@@ -12,7 +12,7 @@ import jmespath
 from typing import Dict, List
 from urllib.parse import urlencode, quote_plus
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -245,6 +245,9 @@ async def scrape_jobs(urls: List[str]) -> List[Dict]:
     data = []
     # scrape the URLs concurrently
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+        if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
+            log.error(f"skipping a job page that could not be scraped: {response}")
+            continue
         try:
             job_data = parse_job_page(response)
             if job_data is None:
