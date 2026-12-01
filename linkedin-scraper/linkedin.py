@@ -226,8 +226,12 @@ def parse_job_page(response: ScrapeApiResponse):
     selector = response.selector
     script_data = unescape_strings(json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get()))
     description = []
-    for element in selector.xpath("//div[contains(@class, 'show-more')]/ul/li/text()").getall():
-        text = element.replace("\n", "").strip()
+    # the description box holds text lines (split by <br>) and lists: one line per text line and per list item,
+    # with the text of the bold parts and links inside them
+    box = selector.xpath("//div[contains(@class, 'show-more-less-html__markup')]")
+    for part in box.xpath(".//li | .//text()[not(ancestor::li)]"):
+        text = " ".join(part.xpath(".//text()").getall()) if part.xpath("self::li") else part.get()
+        text = " ".join(text.split())
         if len(text) != 0:
             description.append(text)
     script_data["jobDescription"] = description
@@ -256,7 +260,12 @@ def parse_article_page(response: ScrapeApiResponse) -> Dict:
     """parse individual article data from Linkedin article pages"""
     selector = response.selector
     script_data = json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get())
-    script_data["articleBody"] = "".join(selector.xpath("//article/div[@data-test-id='article-content-blocks']/div/p/span/text()").getall())
+    # one line per paragraph or heading, with the text of the links and bold parts inside them
+    blocks = selector.xpath(
+        "//article/div[@data-test-id='article-content-blocks']/div/*[self::p or self::h2 or self::h3]"
+    )
+    lines = ["".join(text for text in block.xpath(".//text()").getall() if text.strip()).strip() for block in blocks]
+    script_data["articleBody"] = "\n".join(line for line in lines if line)
     return script_data
 
 
