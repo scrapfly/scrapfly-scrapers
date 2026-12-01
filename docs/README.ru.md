@@ -176,6 +176,18 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
+    <td><a href="../capterra-scraper/">Capterra.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
+    <td>
+    <ul>
+        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
+        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../chatgpt-scraper/">ChatGPT.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-chatgpt">How to Scrape ChatGPT in 2026</a></td>
     <td>
@@ -321,20 +333,6 @@ poetry run pytest test.py                 # тесты скрапера
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../glassdoor-scraper/">Glassdoor.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-glassdoor">How to Scrape Glassdoor (2025 update)</a></td>
-    <td>
-    <ul>
-        <li><a href="../glassdoor-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="../glassdoor-scraper/results/reviews.json">Review pages</a></li>
-        <li><a href="../glassdoor-scraper/results/salaries.json">Salary pages</a></li>
-        <li><a href="../glassdoor-scraper/results/companies.json">Companies</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/glassdoor-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/glassdoor-scraper.svg" alt="glassdoor-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1071,15 +1069,17 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
-    <td><a href="../capterra-scraper/">Capterra.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
+    <td><a href="../glassdoor-scraper/">Glassdoor.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-glassdoor">How to Scrape Glassdoor (2025 update)</a></td>
     <td>
     <ul>
-        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
-        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
+        <li><a href="../glassdoor-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="../glassdoor-scraper/results/reviews.json">Review pages</a></li>
+        <li><a href="../glassdoor-scraper/results/salaries.json">Salary pages</a></li>
+        <li><a href="../glassdoor-scraper/results/companies.json">Companies</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/glassdoor-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/glassdoor-scraper.svg" alt="glassdoor-scraper-status"></a></td>
   </tr>
 
 </table>
