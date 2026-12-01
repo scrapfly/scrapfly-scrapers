@@ -43,7 +43,7 @@ def parse_count(text: Optional[str]) -> Optional[int]:
     if not match:
         return None
     mult = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}.get((match.group(2) or "").upper(), 1)
-    return int(float(match.group(1)) * mult)
+    return round(float(match.group(1)) * mult)  # round: int() made "128.2K" 128199
 
 
 def inline_icons(html: str) -> str:
