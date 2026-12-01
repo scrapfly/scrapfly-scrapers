@@ -153,6 +153,12 @@ def parse_review_page(response: ScrapeApiResponse):
         review_tags = review.xpath(
             ".//div[contains(@class, 'gap-3') and contains(@class, 'flex-wrap')]//label/text()"
         ).getall()
+        if not review_tags:
+            # since 2026-11-30 the tags are status badges; the review date is a badge too, right after its meta tag
+            review_tags = review.xpath(
+                ".//span[contains(@class, 'elv-status-badge') and not(preceding-sibling::meta)]"
+                "//span[contains(@class, 'elv-status-badge__label')]/text()"
+            ).getall()
 
         review_date = review.xpath(".//span[contains(@class, 'elv-status-badge')]/preceding-sibling::meta[1]/@content").get()
         if not review_date:
