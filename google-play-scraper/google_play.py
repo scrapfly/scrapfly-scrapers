@@ -184,6 +184,30 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
         return []
 
     results = []
+    # an exact match is shown first in its own section, with the app page layout: add it as the first result
+    top = _nested_get(sections, [0, 23, 16, 2])
+    top_link = _nested_get(sections, [0, 23, 17, 0, 0, 4, 2]) or ""
+    if top and "id=" in top_link:
+        price = _nested_get(top, [57, 0, 0, 0, 0, 1, 0, 0]) or 0
+        description = _nested_get(top, [72, 0, 1]) or _nested_get(top, [12, 0, 0, 1])
+        screenshots = _nested_get(top, [78, 0]) or []
+        results.append({
+            "appId": parse_qs(urlparse(top_link).query).get("id", [None])[0],
+            "icon": _nested_get(top, [95, 0, 3, 2]),
+            "screenshots": [item[3][2] for item in screenshots],
+            "title": _nested_get(top, [0, 0]),
+            "score": _nested_get(top, [51, 0, 1]),
+            "genre": _nested_get(top, [79, 0, 0, 0]),
+            "price": (price / 1_000_000) or 0,
+            "free": price == 0,
+            "currency": _nested_get(top, [57, 0, 0, 0, 0, 1, 0, 1]),
+            "video": _nested_get(top, [100, 0, 0, 3, 2]),
+            "videoImage": _nested_get(top, [100, 1, 0, 3, 2]),
+            "description": _unescape_text(description),
+            "descriptionHTML": description,
+            "developer": _nested_get(top, [68, 0]),
+            "installs": _nested_get(top, [13, 0]),
+        })
     for entry in cards:
         card = entry[0] if entry else None
         if not card:
@@ -191,6 +215,8 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
         price = _nested_get(card, [8, 1, 0, 0]) or 0
         description = _nested_get(card, [13, 1])
         screenshots = _nested_get(card, [2]) or []
+        if results and card[0][0] == results[0]["appId"]:
+            continue  # already added as the top result
         results.append({
             "appId": card[0][0],
             "icon": _nested_get(card, [1, 3, 2]),
