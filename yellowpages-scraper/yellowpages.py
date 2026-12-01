@@ -80,7 +80,8 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
 
     return {
         "name": first("h1.business-name::text"),
-        "categories": many(".categories>a::text"),
+        # the page lists the categories in two blocks: keep each category once, in page order
+        "categories": list(dict.fromkeys(many(".categories>a::text"))),
         "rating": first(".ratings div::attr(class)").split(" ", 1)[-1],
         "ratingCount": first(".ratings .count::text").strip("()"),
         "phone": first(".phone::attr(href)").replace("(", "").replace(")", ""),
