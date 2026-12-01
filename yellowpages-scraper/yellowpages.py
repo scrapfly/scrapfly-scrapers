@@ -49,7 +49,6 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     sel = response.selector
     first = lambda css: sel.css(css).get("").strip()
     many = lambda css: [value.strip() for value in sel.css(css).getall()]
-    together = lambda css, sep=" ": sep.join(sel.css(css).getall())
 
     # to parse working hours we need to do a bit of complex string parsing
     def _parse_datetime(values: List[str]):
@@ -86,7 +85,8 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
         "ratingCount": first(".ratings .count::text").strip("()"),
         "phone": first(".phone::attr(href)").replace("(", "").replace(")", ""),
         "website": first(".website-link::attr(href)"),
-        "address": together(".address::text"),
+        # the street sits in a <span> inside the address, the city line after it
+        "address": " ".join(text.strip() for text in sel.css(".address ::text").getall() if text.strip()),
         "workingHours": _parse_datetime(many(".open-details tr time::attr(datetime)")),
     }
 
