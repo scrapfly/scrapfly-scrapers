@@ -103,7 +103,8 @@ async def scrape_search(
             "geo_location_terms": location,
             "page": page,
         }
-        return base_url + urlencode(parameters)
+        # leave out a parameter that was not given (location=None would send "None")
+        return base_url + urlencode({k: v for k, v in parameters.items() if v is not None})
 
     log.info(f'scraping "{query}" in "{location}"')
     first_page = await SCRAPFLY.async_scrape(
