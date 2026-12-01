@@ -534,9 +534,10 @@ async def scrape_hotel_reviews(url: str, max_pages: Optional[int] = None) -> Lis
             **BASE_CONFIG,
         )
     )
-    total_review_count = int(
-        json.loads(count_response.content)["data"]["reviewListFrontend"]["reviewsCount"]
-    )
+    count_data = json.loads(count_response.content)["data"]["reviewListFrontend"]
+    total_review_count = int(count_data["reviewsCount"])
+    # the count request is also the first reviews page (skip=0): keep its reviews instead of asking for it again
+    reviews_data.extend(count_data["reviewCard"])
     total_review_pages = math.ceil(total_review_count / 10)
 
     if max_pages is None or max_pages > total_review_pages:
@@ -553,7 +554,7 @@ async def scrape_hotel_reviews(url: str, max_pages: Optional[int] = None) -> Lis
             headers=gql_headers,
             **BASE_CONFIG,
         )
-        for offset in range(0, max_pages * 10, 10)
+        for offset in range(10, max_pages * 10, 10)
     ]
 
     async for response in SCRAPFLY.concurrent_scrape(remaining_pages):
