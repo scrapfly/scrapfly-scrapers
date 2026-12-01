@@ -236,7 +236,8 @@ def parse_post_comments(response: ScrapeApiResponse) -> List[Dict]:
             "commentId": thing_id,
             "link": absolute_url(node.xpath("./@permalink").get()),
             "publishingDate": node.xpath("./@created").get(),
-            "commentBody": comment_text(node),
+            # comments are nested: read this comment's own body, not the text of the replies below it
+            "commentBody": comment_text(node.xpath(f".//div[@id='{thing_id}-comment-rtjson-content']/..")),
             "upvotes": parse_score(node),
         }
         parent_ids[thing_id] = node.xpath("./@parentid").get()
