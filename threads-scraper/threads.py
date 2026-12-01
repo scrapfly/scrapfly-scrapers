@@ -53,6 +53,11 @@ def parse_thread(data: Dict) -> Dict:
         data,
     )
     result["videos"] = list(set(result["videos"] or []))
+    if not result["images"] and not result["videos"]:
+        # a post with a single image has no carousel: its picture is the post's own image
+        candidates = jmespath.search("post.image_versions2.candidates", data) or []
+        if candidates:
+            result["images"] = [candidates[min(1, len(candidates) - 1)]["url"]]
     result["url"] = f"https://www.threads.net/@{result['username']}/post/{result['code']}"
     result['image_count'] = len(result.get('images') or "")  # backwards compatibility with old dataset
     for key in ("id", "pk", "user_pk", "user_id"):  # ids can come back as ints
