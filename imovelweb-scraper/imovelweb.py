@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 from loguru import logger as log
 from typing import List, Dict, Optional
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -115,6 +115,9 @@ async def scrape_properties(urls: List[str]) -> List[Dict]:
     log.info(f"Scraping {len(urls)} property pages")
     properties = []
     async for result in SCRAPFLY.concurrent_scrape([ScrapeConfig(url, **BASE_CONFIG) for url in urls]):
+        if isinstance(result, ScrapflyError):  # a failed request comes back as the error object, not raised
+            log.error(f"skipping a page that could not be scraped: {result}")
+            continue
         try:
             properties.append(parse_property(result))
         except Exception as e:
