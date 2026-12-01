@@ -94,7 +94,8 @@ async def scrape_paginated(
     data = parse(response)
     next_url = next_profile_page_url(response.selector)
 
-    while next_url and (max_pages is None or max_pages > 0):
+    # the first page counts toward max_pages
+    while next_url and (max_pages is None or max_pages > 1):
         response = await SCRAPFLY.async_scrape(ScrapeConfig(next_url, **BASE_CONFIG))
         data.extend(parse(response))
         next_url = next_profile_page_url(response.selector)
@@ -178,7 +179,8 @@ async def scrape_subreddit(subreddit_id: str, max_pages: int = None) -> Dict:
     subreddit_data = {"info": data["info"], "posts": data["post_data"]}
     cursor = data["cursor"]
 
-    while cursor and (max_pages is None or max_pages > 0):
+    # the first page counts toward max_pages
+    while cursor and (max_pages is None or max_pages > 1):
         page_url = (
             f"{REDDIT_URL}/svc/shreddit/community-more-posts/hot/"
             f"?after={cursor}%3D%3D&t=DAY&name={subreddit_id}&feedLength=3"
