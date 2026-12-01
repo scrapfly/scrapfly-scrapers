@@ -248,7 +248,7 @@ async def find_aliexpress_products(url: str, max_pages: int) -> List[Dict]:
     log.info('found {} pages, but only scraping {} pages'.format(total_pages, max_pages))
 
     remaining_pages = [
-        ScrapeConfig(url + f"?page={page}", **BASE_CONFIG)
+        ScrapeConfig(add_or_replace_url_parameters(url, page=page), **BASE_CONFIG)
         for page in range(2, max_pages + 1)
     ]
 
