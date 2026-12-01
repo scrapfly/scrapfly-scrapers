@@ -54,7 +54,7 @@ asyncio.run(main())
 As funções retornam dicionários e listas simples. Campos da saída de exemplo (chaves de primeiro nível do primeiro item):
 
 - [`results/properties.json`](results/properties.json): `brand`, `id`, `sections`, `contactSections`, `tags`
-- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`
+- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `farbwelt`, `cps`
 
 ## Configurações do Scrapfly
 

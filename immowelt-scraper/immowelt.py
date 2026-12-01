@@ -119,6 +119,8 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
         if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {response}")
             continue
-        search_data.extend(parse_search_pages(response)["search_data"])
+        # a later page can list properties that an earlier page already had: keep each property once
+        seen = {item.get("id") for item in search_data}
+        search_data.extend(item for item in parse_search_pages(response)["search_data"] if item.get("id") not in seen)
     log.success(f"scraped {len(search_data)} properties from search")
     return search_data

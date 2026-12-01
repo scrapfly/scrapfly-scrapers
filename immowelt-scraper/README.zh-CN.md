@@ -54,7 +54,7 @@ asyncio.run(main())
 这些函数返回普通的字典和列表。示例输出的字段（第一项的顶层键）：
 
 - [`results/properties.json`](results/properties.json): `brand`, `id`, `sections`, `contactSections`, `tags`
-- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`
+- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `farbwelt`, `cps`
 
 ## Scrapfly 设置
 
