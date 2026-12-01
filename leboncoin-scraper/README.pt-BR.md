@@ -49,7 +49,7 @@ asyncio.run(main())
 As funções retornam dicionários e listas simples. Campos da saída de exemplo (chaves de primeiro nível do primeiro item):
 
 - [`results/ads.json`](results/ads.json): `list_id`, `first_publication_date`, `expiration_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_listing`, `similar`, `counters`
-- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `similar`, `counters`
+- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_adview_positive`, `is_boosted`, `similar`, `entitlements`, `counters`
 
 ## Configurações do Scrapfly
 

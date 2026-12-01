@@ -72,7 +72,9 @@ async def scrape_search(
             log.error(f"skipping a page that could not be scraped: {result}")
             continue
         ads_data = parse_search(result)
-        search_data.extend(ads_data)
+        # later pages can list ads that an earlier page already had: keep each ad once
+        seen = {ad.get("list_id") for ad in search_data}
+        search_data.extend(ad for ad in ads_data if ad.get("list_id") not in seen)
     log.info("scraped {} ads from {}", len(search_data), url)
     return search_data
 

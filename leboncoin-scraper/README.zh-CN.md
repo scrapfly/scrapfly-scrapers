@@ -49,7 +49,7 @@ asyncio.run(main())
 这些函数返回普通的字典和列表。示例输出的字段（第一项的顶层键）：
 
 - [`results/ads.json`](results/ads.json): `list_id`, `first_publication_date`, `expiration_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_listing`, `similar`, `counters`
-- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `similar`, `counters`
+- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_adview_positive`, `is_boosted`, `similar`, `entitlements`, `counters`
 
 ## Scrapfly 设置
 
