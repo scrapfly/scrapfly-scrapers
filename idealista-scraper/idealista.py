@@ -143,6 +143,8 @@ def parse_search_data(response: ScrapeApiResponse) -> List[Dict]:
         company_url = box.xpath(".//picture[@class='logo-branding']/a/@href").get()
         # the listing's own link; on agency cards the first link of the card is the agency page ("Marketed by")
         link = box.xpath(".//a[contains(@class, 'item-link')]/@href").get() or box.xpath(".//div/a/@href").get()
+        # the line breaks separate sentences: keep a space there
+        description = box.xpath(".//div[contains(@class, 'item-description')]/p/text()").get()
         search_data.append({
             "title": box.xpath(".//div/a/@title").get(),
             "link": "https://www.idealista.com" + link,
@@ -151,7 +153,7 @@ def parse_search_data(response: ScrapeApiResponse) -> List[Dict]:
             "currency": box.xpath(".//span[contains(@class, 'item-price')]/span/text()").get(),
             "parking_included": True if parking else False,
             "details": box.xpath(".//div[contains(@class, 'item-detail-char')]/span[not(contains(text(), 'Parking'))]/text()").getall(),
-            "description": box.xpath(".//div[contains(@class, 'item-description')]/p/text()").get().replace('\n', ''),
+            "description": description.replace("\n", " ").strip(),
             "tags": box.xpath(".//div[@class='listing-tags-container']/span/text()").getall(),
             "listing_company": box.xpath(".//picture[@class='logo-branding']/a/@title").get(),
             "listing_company_url": "https://www.idealista.com" + company_url if company_url else None
