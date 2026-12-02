@@ -48,6 +48,8 @@ def _plain_text(html: Optional[str]) -> Optional[str]:
     """flatten a Goodreads review body, which arrives as an HTML fragment, into plain text"""
     if not html:
         return None
+    # string() drops <br> line breaks and glues the lines together ("Very GoodNotes:"), so they become spaces
+    html = re.sub(r"<br\b[^>]*>", " ", html, flags=re.IGNORECASE)
     return " ".join(Selector(text=html).xpath("string()").get("").split()) or None
 
 
