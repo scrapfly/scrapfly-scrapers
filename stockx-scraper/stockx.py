@@ -94,7 +94,8 @@ async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
     if max_pages < total_pages:
         total_pages = max_pages
 
-    product_previews = [edge["node"] for edge in _first_page_results["edges"]]
+    # sponsored tiles (isAd) are ads in another shape, not search results: leave them out
+    product_previews = [edge["node"] for edge in _first_page_results["edges"] if not edge.get("isAd")]
 
     # then scrape other pages concurrently:
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
@@ -108,6 +109,6 @@ async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
             continue
         data = parse_nextjs(result)
         _page_results = nested_lookup("results", data)[0]
-        product_previews.extend([edge["node"] for edge in _page_results["edges"]])
+        product_previews.extend([edge["node"] for edge in _page_results["edges"] if not edge.get("isAd")])
     log.info("scraped {} products from {}", len(product_previews), url)
     return product_previews
