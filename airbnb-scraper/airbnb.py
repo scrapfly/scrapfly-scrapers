@@ -132,12 +132,14 @@ def parse_search(response: ScrapeApiResponse) -> List[AirbnbSearchResult]:
                 review_count = int(m.group(2))
 
             price = item.get("structuredDisplayPrice", {}).get("primaryLine", {}).get("accessibilityLabel")
+            # the listing name moved to nameLocalized, subtitle is now a highlight line
+            name = (item.get("nameLocalized") or {}).get("localizedStringWithTranslationPreference")
             results.append(
                 {
                     "id": listing_id,
                     "url": f"https://www.airbnb.com/rooms/{listing_id}",
                     "title": item.get("title"),
-                    "room_type": item.get("subtitle"),
+                    "room_type": name or item.get("subtitle"),
                     "rating": rating,
                     "review_count": review_count,
                     "price_total": price,
