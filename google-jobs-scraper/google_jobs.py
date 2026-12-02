@@ -159,10 +159,14 @@ def _extract_qualifications(card) -> List[str]:
 
 
 def _extract_description(card) -> Optional[str]:
-    text_parts = (
-        card.css("span.OOyDTc::text").getall()
-        + card.css("span.ejCXj::text").getall()
-    )
+    visible = card.css("span.OOyDTc::text").getall()
+    hidden = card.css("span.ejCXj::text").getall()
+    # the hidden part continues the last visible line (often mid-word): join them without a separator,
+    # unless the visible part ends with a line break
+    ends_with_text = card.xpath("(.//span[contains(@class, 'OOyDTc')])[last()]/node()[last()][self::text()]")
+    if visible and hidden and ends_with_text:
+        visible[-1] += hidden.pop(0)
+    text_parts = visible + hidden
     lines = [part.strip() for part in text_parts if part.strip()]
     return "\n".join(lines) if lines else None
 
