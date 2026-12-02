@@ -170,8 +170,9 @@ def parse_product(response: ScrapeApiResponse) -> ZoroProduct:
     name = data.get("name", "")
     brand = data.get("brand", {}).get("name", "") if data.get("brand") else ""
     description_html = data.get("description", "")
-    # the JSON-LD text keeps HTML entities ("ISO 13485 &amp; ASTM"), decode them after removing the tags
-    description = unescape(re.sub(r"<[^>]+>", "", description_html)).strip()
+    # the JSON-LD text keeps HTML entities ("ISO 13485 &amp; ASTM"), decode them after removing the tags;
+    # a tag becomes one space so paragraphs and list items do not run together
+    description = unescape(re.sub(r"\s*(?:<[^>]+>\s*)+", " ", description_html)).strip()
 
     # Extract pricing and availability from JSON-LD data
     offers = data.get("offers", {})
