@@ -10,6 +10,7 @@ import json
 import os
 from typing import List, Optional, TypedDict
 import re
+from urllib.parse import quote_plus
 from scrapfly import ScrapeApiResponse, ScrapeConfig, ScrapflyClient
 
 scrapfly_client = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
@@ -81,11 +82,9 @@ def build_search_url(
     date_filter: Optional[str] = None,
 ) -> str:
     """Build a Google Jobs search URL using the udm=8 vertical tab."""
-    url = (
-        f"https://www.google.com/search?"
-        f"q={query.replace(' ', '+')}+job+near+{location.replace(' ', '+')}"
-        f"&udm=8&hl={hl}&gl={gl}"
-    )
+    # encode the search text so "&", "#" or "+" (e.g. "C++", "R&D") stay part of it; "," is kept as is
+    q = quote_plus(f"{query} job near {location}", safe=",")
+    url = f"https://www.google.com/search?q={q}&udm=8&hl={hl}&gl={gl}"
     if date_filter:
         url += f"&tbs={date_filter}"
     return url
@@ -194,7 +193,8 @@ def _parse_job_card(card) -> Optional[JobResult]:
 def parse_job_cards(response: ScrapeApiResponse) -> List[JobResult]:
     jobs: List[JobResult] = []
     for card in response.selector.css(".EimVGf"):
-        if job := _parse_job_card(card):
+        # the scrolled list can show the same job card twice: keep the first one
+        if (job := _parse_job_card(card)) and job not in jobs:
             jobs.append(job)
     return jobs
 
