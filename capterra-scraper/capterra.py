@@ -130,9 +130,12 @@ def parse_category_page(response: ScrapeApiResponse) -> List[CategoryProduct]:
             text = " ".join(" ".join(block.xpath(".//text()").getall()).split())
             description = text.split("Learn more about")[0].strip() or None
 
+        # the card lists every category feature; the ones the product lacks carry an "x" icon instead of a check
         features = [
             t.strip()
-            for t in card.css('[data-testid="product-card-category-features"] .flex.items-center::text').getall()
+            for t in card.css('[data-testid="product-card-category-features"] .flex.items-center')
+            .xpath("self::*[i[@aria-label='check']]/text()")
+            .getall()
             if t.strip()
         ]
 
