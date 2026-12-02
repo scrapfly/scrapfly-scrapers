@@ -206,6 +206,10 @@ def parse_post_info(response: ScrapeApiResponse) -> Dict:
     selector = response.selector
     author = selector.xpath("//shreddit-post/@author").get()
     label = selector.xpath("//faceplate-tracker[@source='post']/a/span/div/text()").get()
+    if not label:  # the post's flair sits in <shreddit-post-flair> now
+        label = selector.xpath(
+            "//shreddit-post//shreddit-post-flair//div[contains(@class, 'flair-content')]/text()"
+        ).get()
     subreddit = selector.xpath("//shreddit-post/@subreddit-prefixed-name").get()
     return {
         "authorId": selector.xpath("//shreddit-post/@author-id").get(),
