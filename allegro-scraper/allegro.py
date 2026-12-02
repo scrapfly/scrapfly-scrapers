@@ -53,8 +53,11 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
         elements = listing_data.get("__listing_StoreState", {}).get("items", {}).get("elements", [])
         
         for item in elements:
-            # Skip promoted/sponsored items if needed  (Advertised product)
-            if item.get("context") == "PROMOTED":
+            # Skip promoted/sponsored items (advertised products; the page lists them again as regular results)
+            if item.get("context") in ("PROMOTED", "SPONSORED"):
+                continue
+            # banners in the results list (best price guarantee, assistant) are not offers
+            if not item.get("eventData", {}).get("offer_id"):
                 continue
                 
             # Extract product data
@@ -109,7 +112,7 @@ async def scrape_search(query: str, max_pages: int = 3, scrape_all_pages: bool =
         pages_to_scrape = min(max_pages, total_pages)
 
     log.info(f"Scraping {pages_to_scrape - 1} additional pages (total: {pages_to_scrape})")
-    scraped_pages = 0
+    scraped_pages = 1  # the first page
     if pages_to_scrape > 1:
         other_pages = [
             ScrapeConfig(f"{base_url}&p={page}", **BASE_CONFIG)
