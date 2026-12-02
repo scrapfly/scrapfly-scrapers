@@ -104,6 +104,10 @@ def parse_product(response: ScrapeApiResponse) -> LowesProduct:
         for u in [e.get("value") for e in product.get("imageUrls") or []]
         if u
     ]
+    # the gallery's other pictures (seq order), as shown on the page
+    for extra in sorted((product.get("epc") or {}).get("additionalImages") or [], key=lambda e: e.get("seq") or 0):
+        if extra.get("baseUrl") and extra["baseUrl"] not in images:
+            images.append(extra["baseUrl"])
 
     store = location.get("storeNumber") or (state.get("storeDetails") or {}).get("id")
     return {
