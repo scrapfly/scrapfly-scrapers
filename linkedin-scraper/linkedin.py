@@ -7,11 +7,12 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 
 import os
 import json
+from html import unescape
 import jmespath
 from typing import Dict, List
-from urllib.parse import urlencode, quote_plus
+from urllib.parse import urlencode, quote_plus, urlparse
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -134,7 +135,8 @@ async def scrape_company(urls: List[str]) -> List[Dict]:
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
         try:
             # create the life page URL from the overiew page response
-            company_id = str(response.context["url"]).split("/")[-1]
+            # the last path part, so a query string or a trailing "/" in the final URL is not taken
+            company_id = urlparse(str(response.context["url"])).path.rstrip("/").split("/")[-1]
             company_life_url = f"https://linkedin.com/company/{company_id}/life"
             # request the company life page
             life_page_response = await SCRAPFLY.async_scrape(ScrapeConfig(company_life_url, **BASE_CONFIG))
@@ -188,7 +190,8 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     total_results = parse_job_search(first_page)["total_results"]
     # the first page lists up to 60 jobs and the pagination API answers 10 jobs from the given offset,
     # so the next pages start where the first page ends (start=25 returned jobs of the first page again)
-    offsets = range(len(data), total_results, 10)
+    # without a job count on the page, keep the first page's jobs only
+    offsets = range(len(data), total_results or len(data), 10)
     if max_pages:
         offsets = offsets[: max_pages - 1]
 
@@ -211,13 +214,26 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
     return data
 
 
+def unescape_strings(data):
+    """decode the HTML entities the page's JSON-LD keeps in its text and links ("&quot;", "&#39;", "&amp;")"""
+    if isinstance(data, dict):
+        return {key: unescape_strings(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [unescape_strings(value) for value in data]
+    return unescape(data) if isinstance(data, str) else data
+
+
 def parse_job_page(response: ScrapeApiResponse):
     """parse individual job data from Linkedin job pages"""
     selector = response.selector
-    script_data = json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get())
+    script_data = unescape_strings(json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get()))
     description = []
-    for element in selector.xpath("//div[contains(@class, 'show-more')]/ul/li/text()").getall():
-        text = element.replace("\n", "").strip()
+    # the description box holds text lines (split by <br>) and lists: one line per text line and per list item,
+    # with the text of the bold parts and links inside them
+    box = selector.xpath("//div[contains(@class, 'show-more-less-html__markup')]")
+    for part in box.xpath(".//li | .//text()[not(ancestor::li)]"):
+        text = " ".join(part.xpath(".//text()").getall()) if part.xpath("self::li") else part.get()
+        text = " ".join(text.split())
         if len(text) != 0:
             description.append(text)
     script_data["jobDescription"] = description
@@ -231,6 +247,9 @@ async def scrape_jobs(urls: List[str]) -> List[Dict]:
     data = []
     # scrape the URLs concurrently
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+        if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
+            log.error(f"skipping a job page that could not be scraped: {response}")
+            continue
         try:
             job_data = parse_job_page(response)
             if job_data is None:
@@ -246,7 +265,12 @@ def parse_article_page(response: ScrapeApiResponse) -> Dict:
     """parse individual article data from Linkedin article pages"""
     selector = response.selector
     script_data = json.loads(selector.xpath("//script[@type='application/ld+json']/text()").get())
-    script_data["articleBody"] = "".join(selector.xpath("//article/div[@data-test-id='article-content-blocks']/div/p/span/text()").getall())
+    # one line per paragraph or heading, with the text of the links and bold parts inside them
+    blocks = selector.xpath(
+        "//article/div[@data-test-id='article-content-blocks']/div/*[self::p or self::h2 or self::h3]"
+    )
+    lines = ["".join(text for text in block.xpath(".//text()").getall() if text.strip()).strip() for block in blocks]
+    script_data["articleBody"] = "\n".join(line for line in lines if line)
     return script_data
 
 
