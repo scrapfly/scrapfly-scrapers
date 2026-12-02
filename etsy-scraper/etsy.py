@@ -8,6 +8,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 import os
 import math
 import json
+from html import unescape
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
 from loguru import logger as log
@@ -78,6 +79,15 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
     return {"search_data": data, "total_pages": total_pages}
 
 
+def unescape_strings(data):
+    """decode the HTML entities the page's JSON-LD keeps in its text and links ("&quot;", "&#39;", "&amp;")"""
+    if isinstance(data, dict):
+        return {key: unescape_strings(value) for key, value in data.items()}
+    if isinstance(data, list):
+        return [unescape_strings(value) for value in data]
+    return unescape(data) if isinstance(data, str) else data
+
+
 def parse_product_page(response: ScrapeApiResponse) -> Dict:
     """parse hidden product data from product pages"""
     selector = response.selector
@@ -85,7 +95,7 @@ def parse_product_page(response: ScrapeApiResponse) -> Dict:
     if not script:
         log.warning(f"Could not find product data script on {response.context['url']}")
         return {}
-    data = json.loads(script)
+    data = unescape_strings(json.loads(script))
     return data
 
 
