@@ -168,7 +168,10 @@ def parse_product(result: ScrapeApiResponse):
     features = {}
     for dt in feature_table.css("dt.ux-labels-values__labels"):
         label = "".join(dt.css("::text").getall()).strip(":\n ")
-        value = "".join(dt.xpath("following-sibling::dd[1]//text()").getall()).strip(":\n ")
+        dd = dt.xpath("following-sibling::dd[1]")
+        # a long value (the condition) is shown cut with a "Read more" button; its full text sits in a hidden block
+        full_text = dd.css(".ux-expandable-textual-display-block-inline.hide > span > .ux-textspans::text").getall()
+        value = "".join(full_text or dd.xpath(".//text()").getall()).strip(":\n ")
         if label:
             features[label] = value
     item["features"] = features
