@@ -6,6 +6,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 """
 import re
 import os
+import base64
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
 from urllib.parse import urlencode, urlparse, parse_qs
@@ -30,6 +31,21 @@ def is_no_results_page(response: ScrapeApiResponse) -> bool:
     return bool(selector.xpath("//li[@class='b_no']")) and not selector.xpath("//li[@class='b_algo']")
 
 
+def decode_bing_redirect(url: str) -> str:
+    """bing links results through https://www.bing.com/ck/a?...&u=a1<base64 url>, return the target url"""
+    if not url or not url.startswith("https://www.bing.com/ck/a"):
+        return url
+    target = parse_qs(urlparse(url).query).get("u", [""])[0]
+    if not target.startswith("a1"):
+        return url
+    try:
+        encoded = target[2:]
+        decoded = base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)).decode("utf-8")
+    except ValueError:
+        return url
+    return decoded if decoded.startswith("http") else url
+
+
 def parse_serps(response: ScrapeApiResponse) -> List[Dict]:
     """parse SERPs from bing search pages"""
     selector = response.selector
@@ -37,8 +53,11 @@ def parse_serps(response: ScrapeApiResponse) -> List[Dict]:
     # the "first" URL parameter is the result offset; bing can add more parameters after it
     position = int(parse_qs(urlparse(response.context["url"]).query).get("first", ["0"])[0])
     for result in selector.xpath("//li[@class='b_algo']"):
-        url = result.xpath(".//h2/a/@href").get()
-        description = result.xpath("normalize-space(.//div/p)").extract_first()
+        url = decode_bing_redirect(result.xpath(".//h2/a/@href").get())
+        # the first paragraph's text without its "Read more" link, whitespace collapsed like normalize-space
+        paragraph = result.xpath(".//div/p")[:1]
+        text = "".join(paragraph.xpath(".//text()[not(ancestor::a[contains(@class, 'b_algoReadMore')])]").getall())
+        description = re.sub(r"[ \t\r\n]+", " ", text).strip(" ")
         date = result.xpath(".//span[@class='news_dt']/text()").get()
         if data is not None and date is not None and len(date) > 12:
             date_pattern = re.compile(r"\b\d{2}-\d{2}-\d{4}\b")
