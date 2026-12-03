@@ -250,7 +250,8 @@ def _parse_layovers(panel) -> List[Layover]:
     layovers: List[Layover] = []
     for el in panel.css("div.tvtJdb"):
         text = " ".join(el.css("::text").getall())
-        code = re.search(r"\(([A-Z]{3})\)", text)
+        # a layover with an airport change names no "(XXX)" but "Transfer from LHR to LGW": take the first airport
+        code = re.search(r"\(([A-Z]{3})\)", text) or re.search(r"from ([A-Z]{3}) to [A-Z]{3}", text)
         if code:
             layovers.append(Layover(airport=code.group(1), duration=text))
     return layovers
