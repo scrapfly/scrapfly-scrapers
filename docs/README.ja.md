@@ -100,6 +100,19 @@ poetry run pytest test.py                 # スクレイパーのテスト
   </tr>
 
   <tr>
+    <td><a href="../amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../app-store-scraper/">App Store</a></td>
     <td>-</td>
     <td>
@@ -479,6 +492,18 @@ poetry run pytest test.py                 # スクレイパーのテスト
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imdb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/imdb-scraper.svg" alt="imdb-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
+        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1055,31 +1080,6 @@ poetry run pytest test.py                 # スクレイパーのテスト
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/zoro-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/zoro-scraper.svg" alt="zoro-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
-    <td>
-    <ul>
-        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
-        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
   </tr>
 
 </table>
