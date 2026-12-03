@@ -45,7 +45,14 @@
       },
       "__typename": "GeneralFeatures"
     },
-    "propertyFeatures": null,
+    "propertyFeatures": [
+      {
+        "featureName": "Garage spaces",
+        "value": {
+          "displayValue": "1"
+        }
+      }
+    ],
     "images": [
       "https://i2.au.reastatic.net/{size}/1945aeceb8b011111966e6753ff44c40d1b43c8b1b50b80ba01cab855738cf0f/image.jpg",
       "https://i2.au.reastatic.net/{size}/9279b4276eaeabed3cae491217df6f9b50169a7e24a97b8bc20951a7322a6eaa/image.jpg",
@@ -67,7 +74,7 @@
       "address": "216 Union Road, ASCOT VALE, VIC 3032",
       "ratingsReviews": {
         "avgRating": 5,
-        "totalReviews": 8020,
+        "totalReviews": 8032,
         "__typename": "AgencyRatingsReviews"
       },
       "description": null
@@ -195,7 +202,110 @@
       },
       "__typename": "GeneralFeatures"
     },
-    "propertyFeatures": null,
+    "propertyFeatures": [
+      {
+        "featureName": "Building size",
+        "value": {
+          "displayValue": "365",
+          "sizeUnit": {
+            "displayValue": "m²"
+          }
+        }
+      },
+      {
+        "featureName": "Land size",
+        "value": {
+          "displayValue": "446",
+          "sizeUnit": {
+            "displayValue": "m²"
+          }
+        }
+      },
+      {
+        "featureName": "Built-in wardrobes",
+        "value": null
+      },
+      {
+        "featureName": "Ensuites",
+        "value": {
+          "displayValue": "3"
+        }
+      },
+      {
+        "featureName": "Toilets",
+        "value": {
+          "displayValue": "5"
+        }
+      },
+      {
+        "featureName": "Garage spaces",
+        "value": {
+          "displayValue": "2"
+        }
+      },
+      {
+        "featureName": "Open car spaces",
+        "value": {
+          "displayValue": "2"
+        }
+      },
+      {
+        "featureName": "Remote garage",
+        "value": null
+      },
+      {
+        "featureName": "Secure parking",
+        "value": null
+      },
+      {
+        "featureName": "Ducted cooling",
+        "value": null
+      },
+      {
+        "featureName": "Ducted heating",
+        "value": null
+      },
+      {
+        "featureName": "Alarm system",
+        "value": null
+      },
+      {
+        "featureName": "Broadband",
+        "value": null
+      },
+      {
+        "featureName": "Dishwasher",
+        "value": null
+      },
+      {
+        "featureName": "Floorboards",
+        "value": null
+      },
+      {
+        "featureName": "Rumpus room",
+        "value": null
+      },
+      {
+        "featureName": "Study",
+        "value": null
+      },
+      {
+        "featureName": "Balcony",
+        "value": null
+      },
+      {
+        "featureName": "Courtyard",
+        "value": null
+      },
+      {
+        "featureName": "Fully fenced",
+        "value": null
+      },
+      {
+        "featureName": "Outdoor entertaining area",
+        "value": null
+      }
+    ],
     "images": [
       "https://i2.au.reastatic.net/{size}/89ad310d6835c982980388064c4685bc475cbd3ca6bd16246949a12f45db25ef/image.jpg",
       "https://i2.au.reastatic.net/{size}/2c2df334a13cf28240cef2b66fe755d9acf042877df9f82cb1a9dc10b06be855/image.jpg",
@@ -343,7 +453,29 @@
       },
       "__typename": "GeneralFeatures"
     },
-    "propertyFeatures": null,
+    "propertyFeatures": [
+      {
+        "featureName": "Garage spaces",
+        "value": {
+          "displayValue": "2"
+        }
+      },
+      {
+        "featureName": "Land size",
+        "value": {
+          "displayValue": "55.85",
+          "sizeUnit": {
+            "displayValue": "ha"
+          }
+        }
+      },
+      {
+        "featureName": "Toilets",
+        "value": {
+          "displayValue": "2"
+        }
+      }
+    ],
     "images": [
       "https://i2.au.reastatic.net/{size}/7b64196ba594cc21f4647b8c33a0f62282eabd6d6ecfe167077cae6e2de12a8d/image.jpg",
       "https://i2.au.reastatic.net/{size}/58992c93037050cbd0c41cdc75aaa69a639a6fe5c8c206e123f3c3b196894ea5/image.jpg",
@@ -361,7 +493,7 @@
       "address": "4-6 Matilda Ave, WOLLERT, VIC 3750",
       "ratingsReviews": {
         "avgRating": 5,
-        "totalReviews": 637,
+        "totalReviews": 622,
         "__typename": "AgencyRatingsReviews"
       },
       "description": null
