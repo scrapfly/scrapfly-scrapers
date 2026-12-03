@@ -1,1296 +1,1296 @@
 {
- "run": 46777259079,
- "date": "2026-12-02",
+ "run": 47002018763,
+ "date": "2026-12-03",
  "tests": [
   {
    "dir": "airbnb-scraper",
    "test": "test_property_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953512"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006755"
   },
   {
    "dir": "airbnb-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953710"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006744"
   },
   {
    "dir": "airfrance-scraper",
    "test": "test_scrape_flights",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953476"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006846"
   },
   {
    "dir": "aliexpress-scraper",
    "test": "test_category_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953679"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006805"
   },
   {
    "dir": "aliexpress-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953762"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006807"
   },
   {
    "dir": "aliexpress-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953694"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006781"
   },
   {
    "dir": "aliexpress-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953709"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006711"
   },
   {
    "dir": "allegro-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953661"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006840"
   },
   {
    "dir": "allegro-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953733"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006833"
   },
   {
    "dir": "amazon-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953607"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006888"
   },
   {
    "dir": "amazon-scraper",
    "test": "test_review_scraping",
-   "conclusion": "failure",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953589"
+   "conclusion": "success",
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006800"
   },
   {
    "dir": "amazon-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953760"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006894"
   },
   {
    "dir": "app-store-scraper",
    "test": "test_app_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953584"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006915"
   },
   {
    "dir": "app-store-scraper",
    "test": "test_reviews_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105953797"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897006743"
   },
   {
    "dir": "autoscout24-scraper",
    "test": "test_car_details_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956696"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009283"
   },
   {
    "dir": "autoscout24-scraper",
    "test": "test_listings_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956439"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009209"
   },
   {
    "dir": "autoscout24-scraper",
    "test": "test_page_url",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956495"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009087"
   },
   {
    "dir": "bestbuy-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956580"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009184"
   },
   {
    "dir": "bestbuy-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956600"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009210"
   },
   {
    "dir": "bestbuy-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956744"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009200"
   },
   {
    "dir": "bestbuy-scraper",
    "test": "test_sitemap_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956803"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009336"
   },
   {
    "dir": "bing-scraper",
    "test": "test_keyword_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956944"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009826"
   },
   {
    "dir": "bing-scraper",
    "test": "test_serp_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956675"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009248"
   },
   {
    "dir": "bookingcom-scraper",
    "test": "test_hotel_reviews_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959316"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011514"
   },
   {
    "dir": "bookingcom-scraper",
    "test": "test_hotel_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959237"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011419"
   },
   {
    "dir": "bookingcom-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105956786"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897009452"
   },
   {
    "dir": "capterra-scraper",
    "test": "test_category_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959302"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011349"
   },
   {
    "dir": "capterra-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959779"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011497"
   },
   {
    "dir": "chatgpt-scraper",
    "test": "test_scrape_conversation",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959454"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011372"
   },
   {
    "dir": "crunchbase-scraper",
    "test": "test_company_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959402"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011646"
   },
   {
    "dir": "crunchbase-scraper",
    "test": "test_person_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959717"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011687"
   },
   {
    "dir": "dhl-scraper",
    "test": "test_scrape_tracking",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959716"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011813"
   },
   {
    "dir": "digikey-scraper",
    "test": "test_category_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959690"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897012779"
   },
   {
    "dir": "digikey-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105959602"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897011789"
   },
   {
    "dir": "digikey-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962156"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013332"
   },
   {
    "dir": "domaincom-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962094"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013644"
   },
   {
    "dir": "domaincom-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962250"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013710"
   },
   {
    "dir": "ebay-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962342"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013609"
   },
   {
    "dir": "ebay-scraper",
    "test": "test_product_variants_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962244"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013895"
   },
   {
    "dir": "ebay-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962478"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013740"
   },
   {
    "dir": "emirates-scraper",
    "test": "test_scrape_flights",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962346"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897014077"
   },
   {
    "dir": "etsy-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105962623"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897013969"
   },
   {
    "dir": "etsy-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105963441"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897015479"
   },
   {
    "dir": "etsy-scraper",
    "test": "test_shop_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105963152"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897014203"
   },
   {
    "dir": "expedia-scraper",
    "test": "test_scrape_flight_search",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105964982"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016391"
   },
   {
    "dir": "expedia-scraper",
    "test": "test_scrape_hotel_search",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105965189"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897015767"
   },
   {
    "dir": "facebook-scraper",
    "test": "test_events_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105965233"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016561"
   },
   {
    "dir": "facebook-scraper",
    "test": "test_group_posts_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105965380"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016734"
   },
   {
    "dir": "facebook-scraper",
    "test": "test_marketplace_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105964986"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016451"
   },
   {
    "dir": "facebook-scraper",
    "test": "test_page_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105964963"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016325"
   },
   {
    "dir": "fashionphile-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105965473"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897016888"
   },
   {
    "dir": "fashionphile-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105965696"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897017290"
   },
   {
    "dir": "g2-scraper",
    "test": "test_alternative_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105967785"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897018254"
   },
   {
    "dir": "g2-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105966041"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897018052"
   },
   {
    "dir": "g2-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105966140"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897017998"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_find_companies",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105967943"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019322"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_glassdoor_url",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105967742"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019180"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_job_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105968155"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019363"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105968314"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019513"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_salary_range_parsing",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105967885"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019203"
   },
   {
    "dir": "glassdoor-scraper",
    "test": "test_salary_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105968218"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897019390"
   },
   {
    "dir": "goat-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105968543"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897020046"
   },
   {
    "dir": "goat-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105968907"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897020498"
   },
   {
    "dir": "goibibo-scraper",
    "test": "test_flight_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970771"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897020569"
   },
   {
    "dir": "goibibo-scraper",
    "test": "test_hotel_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105969250"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897020415"
   },
   {
    "dir": "goodreads-scraper",
    "test": "test_book_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970677"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897021540"
   },
   {
    "dir": "goodreads-scraper",
    "test": "test_list_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970897"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897021914"
   },
   {
    "dir": "goodreads-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970756"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897021715"
   },
   {
    "dir": "goodreads-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970812"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897021626"
   },
   {
    "dir": "google-flights-scraper",
    "test": "test_scrape_flights",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105970910"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897021980"
   },
   {
    "dir": "google-flights-scraper",
    "test": "test_scrape_price_insights",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105971221"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897022304"
   },
   {
    "dir": "google-jobs-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105971299"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897022457"
   },
   {
    "dir": "google-play-scraper",
    "test": "test_app_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105971842"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897022542"
   },
   {
    "dir": "google-play-scraper",
    "test": "test_reviews_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105972145"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897022793"
   },
   {
    "dir": "google-play-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973095"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897023077"
   },
   {
    "dir": "google-scraper",
    "test": "test_ai_mode_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973632"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897024831"
   },
   {
    "dir": "google-scraper",
    "test": "test_keyword_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973356"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897024080"
   },
   {
    "dir": "google-scraper",
    "test": "test_place_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973561"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897024676"
   },
   {
    "dir": "google-scraper",
    "test": "test_place_url_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973414"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897024507"
   },
   {
    "dir": "google-scraper",
    "test": "test_serp_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973262"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897024256"
   },
   {
    "dir": "homegate-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973692"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897025057"
   },
   {
    "dir": "homegate-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105973763"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897025386"
   },
   {
    "dir": "idealista-scraper",
    "test": "test_idealista_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105974518"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897025849"
   },
   {
    "dir": "idealista-scraper",
    "test": "test_provinces_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105974696"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897025823"
   },
   {
    "dir": "idealista-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105975651"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897026813"
   },
   {
    "dir": "idealo-scraper",
    "test": "test_manufacturer_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105975728"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027438"
   },
   {
    "dir": "idealo-scraper",
    "test": "test_price_history_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105975897"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027448"
   },
   {
    "dir": "idealo-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105975517"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027053"
   },
   {
    "dir": "idealo-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105975626"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027143"
   },
   {
    "dir": "imdb-scraper",
    "test": "test_chart_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105976920"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897028880"
   },
   {
    "dir": "imdb-scraper",
    "test": "test_person_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105977289"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897028525"
   },
   {
    "dir": "imdb-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105976289"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027581"
   },
   {
    "dir": "imdb-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105976752"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897028450"
   },
   {
    "dir": "imdb-scraper",
    "test": "test_title_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105976125"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897027442"
   },
   {
    "dir": "immobilienscout24-scraper",
    "test": "test_properties_scraping",
-   "conclusion": "failure",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105978465"
+   "conclusion": "success",
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897029421"
   },
   {
    "dir": "immobilienscout24-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105978572"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897029459"
   },
   {
    "dir": "immoscout24-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105978488"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897029630"
   },
   {
    "dir": "immoscout24-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105978710"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897029578"
   },
   {
    "dir": "immowelt-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105978994"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897030007"
   },
   {
    "dir": "immowelt-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105979467"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897030060"
   },
   {
    "dir": "imovelweb-scraper",
    "test": "test_property_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105979717"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897030858"
   },
   {
    "dir": "imovelweb-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105979606"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897029994"
   },
   {
    "dir": "indeed-scraper",
    "test": "test_job_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105980893"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897031553"
   },
   {
    "dir": "indeed-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105980553"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897030913"
   },
   {
    "dir": "instagram-scraper",
    "test": "test_post_comments_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105981532"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897032366"
   },
   {
    "dir": "instagram-scraper",
    "test": "test_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105981024"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897031956"
   },
   {
    "dir": "instagram-scraper",
    "test": "test_user_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105981316"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897031960"
   },
   {
    "dir": "instagram-scraper",
    "test": "test_user_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105981127"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897031670"
   },
   {
    "dir": "kayak-scraper",
    "test": "test_scrape_roundtrip",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105981481"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897032497"
   },
   {
    "dir": "leboncoin-scraper",
    "test": "test_ad_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105982858"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897032728"
   },
   {
    "dir": "leboncoin-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105982463"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897032599"
   },
   {
    "dir": "linkedin-scraper",
    "test": "test_article_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983788"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897034544"
   },
   {
    "dir": "linkedin-scraper",
    "test": "test_company_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983300"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897033821"
   },
   {
    "dir": "linkedin-scraper",
    "test": "test_job_page_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983612"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897034594"
   },
   {
    "dir": "linkedin-scraper",
    "test": "test_job_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983572"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897034419"
   },
   {
    "dir": "linkedin-scraper",
    "test": "test_profile_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983413"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897033096"
   },
   {
    "dir": "loopnet-scraper",
    "test": "test_listing_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105983851"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897035032"
   },
   {
    "dir": "loopnet-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105984063"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897034980"
   },
   {
    "dir": "lowes-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105984527"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897035189"
   },
   {
    "dir": "lowes-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105985090"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897035559"
   },
   {
    "dir": "lowes-scraper",
    "test": "test_store_locations_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105985375"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897035617"
   },
   {
    "dir": "maersk-scraper",
    "test": "test_scrape_schedule_search",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986238"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897036780"
   },
   {
    "dir": "maersk-scraper",
    "test": "test_scrape_tracking",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986147"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897036066"
   },
   {
    "dir": "marriott-scraper",
    "test": "test_hotel_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986477"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037530"
   },
   {
    "dir": "marriott-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986673"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037566"
   },
   {
    "dir": "mouser-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986493"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037721"
   },
   {
    "dir": "mouser-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986586"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037670"
   },
   {
    "dir": "naver-scraper",
    "test": "test_blog_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105987941"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897038269"
   },
   {
    "dir": "naver-scraper",
    "test": "test_image_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105987675"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037903"
   },
   {
    "dir": "naver-scraper",
    "test": "test_news_article_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105988173"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897038308"
   },
   {
    "dir": "naver-scraper",
    "test": "test_web_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105986555"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897037905"
   },
   {
    "dir": "nordstorm-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105988574"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897038475"
   },
   {
    "dir": "nordstorm-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105988844"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897039158"
   },
   {
    "dir": "perplexity-scraper",
    "test": "test_scrape_answer",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105988936"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040016"
   },
   {
    "dir": "pinterest-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105989037"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897039917"
   },
   {
    "dir": "realestatecom-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105988985"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040220"
   },
   {
    "dir": "realestatecom-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105989188"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040182"
   },
   {
    "dir": "realtorcom-scraper",
    "test": "test_feed_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105990806"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040818"
   },
   {
    "dir": "realtorcom-scraper",
    "test": "test_property_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105989313"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040567"
   },
   {
    "dir": "realtorcom-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105990307"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897040614"
   },
   {
    "dir": "reddit-scraper",
    "test": "test_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105991111"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042599"
   },
   {
    "dir": "reddit-scraper",
    "test": "test_subreddit_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105990867"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897041091"
   },
   {
    "dir": "reddit-scraper",
    "test": "test_user_comment_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105991418"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042741"
   },
   {
    "dir": "reddit-scraper",
    "test": "test_user_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105991391"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042729"
   },
   {
    "dir": "redfin-scraper",
    "test": "test_properties_for_rent_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105991661"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042910"
   },
   {
    "dir": "redfin-scraper",
    "test": "test_properties_for_sale_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105992044"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042906"
   },
   {
    "dir": "redfin-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105991714"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897043051"
   },
   {
    "dir": "rightmove-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993042"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042998"
   },
   {
    "dir": "rightmove-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105992277"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897042995"
   },
   {
    "dir": "rs-online-scraper",
    "test": "test_category_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993537"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897043901"
   },
   {
    "dir": "rs-online-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993397"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897043692"
   },
   {
    "dir": "rs-online-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993607"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045176"
   },
   {
    "dir": "seloger-scraper",
    "test": "test_property_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993944"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045301"
   },
   {
    "dir": "seloger-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105993809"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045306"
   },
   {
    "dir": "shopify-scraper",
    "test": "test_catalog_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105994551"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045591"
   },
   {
    "dir": "shopify-scraper",
    "test": "test_collection_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105994928"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045626"
   },
   {
    "dir": "shopify-scraper",
    "test": "test_preflight_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105994323"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045475"
   },
   {
    "dir": "shopify-scraper",
    "test": "test_product_page_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105995516"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045694"
   },
   {
    "dir": "shopify-scraper",
    "test": "test_product_urls_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105995893"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897045797"
   },
   {
    "dir": "similarweb-scraper",
    "test": "test_sitemap_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105996418"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897047886"
   },
   {
    "dir": "similarweb-scraper",
    "test": "test_trend_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105996372"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897047737"
   },
   {
    "dir": "similarweb-scraper",
    "test": "test_website_compare_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105996239"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897046651"
   },
   {
    "dir": "similarweb-scraper",
    "test": "test_website_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105996131"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897046433"
   },
   {
    "dir": "skyscanner-scraper",
    "test": "test_scrape_flights_oneway",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105996963"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897047763"
   },
   {
    "dir": "stockx-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998064"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897047893"
   },
   {
    "dir": "stockx-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105997362"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897048110"
   },
   {
    "dir": "target-scraper",
    "test": "test_availability_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998440"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897048412"
   },
   {
    "dir": "target-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998096"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897048241"
   },
   {
    "dir": "target-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105997978"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897048302"
   },
   {
    "dir": "target-scraper",
    "test": "test_store_locations",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998937"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897049209"
   },
   {
    "dir": "target-scraper",
    "test": "test_store_locations_sitemap",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998481"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897048808"
   },
   {
    "dir": "threads-scraper",
    "test": "test_thread_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998703"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050602"
   },
   {
    "dir": "threads-scraper",
    "test": "test_user_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105998988"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050420"
   },
   {
    "dir": "ticketmaster-scraper",
    "test": "test_artist_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143105999960"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050422"
   },
   {
    "dir": "ticketmaster-scraper",
    "test": "test_discovery_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106000191"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050384"
   },
   {
    "dir": "tiktok-scraper",
    "test": "test_channel_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106001109"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897051468"
   },
   {
    "dir": "tiktok-scraper",
    "test": "test_comment_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106000275"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050688"
   },
   {
    "dir": "tiktok-scraper",
    "test": "test_post_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106000646"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897050682"
   },
   {
    "dir": "tiktok-scraper",
    "test": "test_profile_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106000960"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897051077"
   },
   {
    "dir": "tiktok-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106001016"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897051393"
   },
   {
    "dir": "tripadvisor-scraper",
    "test": "test_hotel_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106001072"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897052066"
   },
   {
    "dir": "tripadvisor-scraper",
    "test": "test_location_data_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106001390"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897052726"
   },
   {
    "dir": "tripadvisor-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106001776"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053210"
   },
   {
    "dir": "trustpilot-scraper",
    "test": "test_company_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106002837"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053167"
   },
   {
    "dir": "trustpilot-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106003212"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053409"
   },
   {
    "dir": "trustpilot-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106003078"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053237"
   },
   {
    "dir": "twitter-scraper",
    "test": "test_tweet_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106003529"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053586"
   },
   {
    "dir": "twitter-scraper",
    "test": "test_user_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106003782"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897053667"
   },
   {
    "dir": "vestiairecollective-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106003986"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897054040"
   },
   {
    "dir": "vestiairecollective-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106004194"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897054768"
   },
   {
    "dir": "walmart-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106004092"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897055485"
   },
   {
    "dir": "walmart-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106004091"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897055641"
   },
   {
    "dir": "wellfound-scraper",
    "test": "test_company_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106004928"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897055871"
   },
   {
    "dir": "wellfound-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106005880"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056062"
   },
   {
    "dir": "yellowpages-scraper",
    "test": "test_page_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106005935"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056047"
   },
   {
    "dir": "yellowpages-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106006365"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056355"
   },
   {
    "dir": "yelp-scraper",
    "test": "test_page_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106006451"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056378"
   },
   {
    "dir": "yelp-scraper",
    "test": "test_review_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106006419"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056327"
   },
   {
    "dir": "yelp-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106007006"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897056475"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_channel_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106006873"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058081"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_channel_videos_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106007329"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058136"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_comment_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106007779"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897057782"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106008615"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058286"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_shorts_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106008982"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058289"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_transcript_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106008891"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058704"
   },
   {
    "dir": "youtube-scraper",
    "test": "test_video_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106006518"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897057389"
   },
   {
    "dir": "zillow-scraper",
    "test": "test_property_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106009315"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058887"
   },
   {
    "dir": "zillow-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106008988"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058803"
   },
   {
    "dir": "zoominfo-scraper",
    "test": "test_company_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106009397"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897058861"
   },
   {
    "dir": "zoominfo-scraper",
    "test": "test_directory_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106009336"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897059921"
   },
   {
    "dir": "zoominfo-scraper",
    "test": "test_faq_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106009871"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897060239"
   },
   {
    "dir": "zoopla-scraper",
    "test": "test_properties_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106010810"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897062053"
   },
   {
    "dir": "zoopla-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106010202"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897062020"
   },
   {
    "dir": "zoro-scraper",
    "test": "test_product_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106011146"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897062089"
   },
   {
    "dir": "zoro-scraper",
    "test": "test_search_scraping",
    "conclusion": "success",
-   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/46777259079/job/143106011039"
+   "url": "https://github.com/scrapfly/scrapfly-scrapers/actions/runs/47002018763/job/143897062221"
   }
  ]
 }
