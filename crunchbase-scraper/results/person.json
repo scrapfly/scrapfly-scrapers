@@ -1,26 +1,24 @@
 {
   "name": "Elon Musk",
-  "title": "Elon Musk - CEO @ Tesla",
-  "description": "Elon Musk has co-founded numerous companies including space exploration company SpaceX, brain-implant startup Neuralink, and tunneling start...",
+  "title": "Elon Musk - Chief Executive Officer @ SpaceX",
+  "description": "Elon Musk is based out of Austin, Texas, and is the Co-Founder and CEO of Tesla and also an Advisory Board Member of Tsinghua University School of Economics and Management has been growing fast along with the reform, and development of the Chinese economy. Elon previously worked at OpenAI as a Co-founder. Elon Musk attended the University of Pennsylvania. Elon Musk has received the 2026 Global Recognition Award.",
   "type": "investor",
   "gender": "male",
   "location_groups": [
-    "Greater Los Angeles Area",
-    "West Coast",
-    "Western US"
+    "Southern US"
   ],
   "location": [
-    "Los Angeles",
-    "California",
+    "Austin",
+    "Texas",
     "United States",
     "North America"
   ],
-  "current_jobs": 7,
-  "past_jobs": 5,
+  "current_jobs": 8,
+  "past_jobs": 4,
   "education": [
     {
       "school": "University of Pennsylvania",
-      "type": "BA"
+      "type": "B.A."
     },
     {
       "school": "Wharton School of the University of Pennsylvania",
@@ -28,18 +26,38 @@
     }
   ],
   "timeline": [
-    "SpaceX IPO At $1.5T Valuation Would Be 10x Larger Than Biggest VC-Backed Listing Of All Time",
+    "The Art of The Terrible Startup Name",
+    "Why Elon Musk Should Look Toward Biosphere 2 to Unlock Life on Mars",
+    "Bitcoin, Bio Cures and Space: Tim Draper on the Next Wave",
+    "Most Venture Capital Is Going To Companies That Are Founded Or Led By Billionaires",
     "The Crunchbase Tech Layoffs Tracker",
-    "What Is XChat, Musk’s New Social App With Bitcoin-Like Privacy?",
-    "What Is XChat, Musk’s New Social App With Bitcoin-Like Privacy?",
-    "Hackers Threaten to Leak 1B Salesforce Records",
-    "The MVPs Of The Startup World Are Still Getting More Valuable",
-    "Biotech Share Of US Funding Hits Lowest Point In Crunchbase History",
-    "These Are The Speediest Companies To Go From Series A To Series C",
-    "Exclusive: Cache Raises $12.5M For Exchange Fund To Help Tech Workers Diversify Company Stock Without Tax Pain",
-    "July’s Most-Active US Investors: Andreessen, Insight And Y Combinator Top Busy Month"
+    "Post-IPO Equity - Skydance",
+    "Harvey, $550M, legal AI: San Francisco-based Harvey raised a $550 million Series H",
+    "Crunchbase Data: Q2 Brought The Most Billion-Dollar Startup Exits Since 2021",
+    "SpaceX Acquires AI Coding Tool Cursor For $60B In Year’s Largest Startup M&A Deal",
+    "Silicon Is Back: Playground Global’s Decade-Long Bet On Hardware, Energy And Deep Tech Looks Prescient"
   ],
   "investments": [
+    {
+      "identifier": {
+        "uuid": "20e67b48-fe61-48ea-abd2-5d150a89e9d8",
+        "value": "Elon Musk investment in Post-IPO Equity - Skydance",
+        "permalink": "elon-musk-invested-in-skydance-media-post-ipo-equity--2b2dd9cc--20e67b48",
+        "entity_def_id": "investment"
+      },
+      "organization_identifier": {
+        "uuid": "ff66d76f-1c81-e0b0-3b73-44a99725d37e",
+        "value": "Skydance",
+        "permalink": "skydance-media",
+        "entity_def_id": "organization"
+      },
+      "funding_round_identifier": {
+        "uuid": "2b2dd9cc-88d6-4901-a5fc-23e8ba5b3d00",
+        "value": "Post-IPO Equity - Skydance",
+        "permalink": "skydance-media-post-ipo-equity--2b2dd9cc",
+        "entity_def_id": "funding_round"
+      }
+    },
     {
       "identifier": {
         "uuid": "b0f10d18-c1d5-4620-9609-1a356606cba9",
@@ -57,6 +75,26 @@
         "uuid": "636b0eaa-400c-4214-aeb4-14f0eb905c6a",
         "value": "Venture Round - X (formerly Twitter)",
         "permalink": "twitter-series-unknown--636b0eaa",
+        "entity_def_id": "funding_round"
+      }
+    },
+    {
+      "identifier": {
+        "uuid": "9e7c5824-5110-4b1d-976a-1ba4b1105129",
+        "value": "Elon Musk investment in Corporate Round - OpenAI",
+        "permalink": "elon-musk-invested-in-openai-corporate-round--96600b97--9e7c5824",
+        "entity_def_id": "investment"
+      },
+      "organization_identifier": {
+        "uuid": "cf2c678c-b81a-80c3-10d1-9c5e76448e51",
+        "value": "OpenAI",
+        "permalink": "openai",
+        "entity_def_id": "organization"
+      },
+      "funding_round_identifier": {
+        "uuid": "96600b97-83f2-42a6-a307-c7c7dce826c6",
+        "value": "Corporate Round - OpenAI",
+        "permalink": "openai-corporate-round--96600b97",
         "entity_def_id": "funding_round"
       }
     },
@@ -122,6 +160,26 @@
     },
     {
       "identifier": {
+        "uuid": "cefa0922-da95-44f3-9c1e-e381fc10996d",
+        "value": "Elon Musk investment in Series A - Tesla",
+        "permalink": "elon-musk-invested-in-tesla-motors-series-a--3509cccd--cefa0922",
+        "entity_def_id": "investment"
+      },
+      "organization_identifier": {
+        "uuid": "a367b036-5952-5435-7541-ad7ee8869e24",
+        "value": "Tesla",
+        "permalink": "tesla-motors",
+        "entity_def_id": "organization"
+      },
+      "funding_round_identifier": {
+        "uuid": "3509cccd-e657-80f0-3840-2c23df4132c3",
+        "value": "Series A - Tesla",
+        "permalink": "tesla-motors-series-a--3509cccd",
+        "entity_def_id": "funding_round"
+      }
+    },
+    {
+      "identifier": {
         "uuid": "cb1393ba-2cbc-49f1-b48b-31406e9b9a73",
         "value": "Elon Musk investment in Series C - PayPal",
         "permalink": "elon-musk-invested-in-paypal-series-c--004c4de3--cb1393ba",
@@ -147,6 +205,14 @@
       "short_description": "X is a social networking platform that allows its users to send and read microblogs."
     },
     {
+      "name": "Tesla",
+      "short_description": "Tesla is an electric vehicle and clean energy company that provides electric cars, solar, and renewable energy solutions."
+    },
+    {
+      "name": "Skydance",
+      "short_description": "Skydance is a media company that creates elevated, event-level entertainment for global audiences."
+    },
+    {
       "name": "PayPal",
       "short_description": "PayPal is a financial service company that provides online payment solutions to its users worldwide."
     },
@@ -156,21 +222,21 @@
     }
   ],
   "investing_overview": {
-    "num_current_advisor_jobs": 8,
-    "num_founded_organizations": 7,
+    "num_current_advisor_jobs": 9,
+    "num_founded_organizations": 9,
     "preview_properties": {
       "num_exits": {
         "is_present": true
       }
     },
-    "num_portfolio_organizations": 4,
-    "rank_principal_investor": 24962
+    "num_portfolio_organizations": 7,
+    "rank_principal_investor": 22741
   },
-  "linkedin": "https://www.linkedin.com/in/elon-m-346799137",
+  "linkedin": null,
   "twitter": "https://x.com/elonmusk",
   "facebook": null,
-  "current_advisor_jobs": 8,
-  "founded_orgs": 7,
-  "portfolio_orgs": 4,
-  "rank_principal_investor": 24962
+  "current_advisor_jobs": 9,
+  "founded_orgs": 9,
+  "portfolio_orgs": 7,
+  "rank_principal_investor": 22741
 }

@@ -265,12 +265,16 @@ def _reduce_employee_dataset(data: Dict) -> List[Dict]:
 
 
 def _reduce_person_dataset(dataset: dict) -> Dict:
-    """Reduce person dataset to a smaller subset of the most important fields"""
+    """Reduce person dataset to a smaller subset of the most important fields
+
+    The description is the full text of the overview card, as for companies: the short description is cut with "...".
+    not_null() takes the first of its values that is not null, so the short one is kept for a page without the card.
+    """
     parsed = jmespath.search(
         """{
         name: properties.identifier.value,
         title: properties.title,
-        description: properties.short_description,
+        description: not_null(cards.overview_description.description, properties.short_description),
         type: properties.layout_id,
         
         gender: cards.overview_fields.gender,
