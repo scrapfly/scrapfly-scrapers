@@ -91,12 +91,18 @@ def parse_job_page(result: ScrapeApiResponse):
             f"indeed.com answered {result.context['url']} without the job data (page url: {root_props.get('url')})"
         )
     data = root_props["preloadedVJData"]["jobInfoWrapperModel"]["jobInfoModel"]
-    return {
+    job = {
         "description": data["sanitizedJobDescription"],
         **data["jobMetadataHeaderModel"],
         **(data["jobTagModel"] or {}),
         **data["jobInfoHeaderModel"],
     }
+    # the header model leaves the salary empty: the pay the page shows is in its salaryInfoModel
+    salary = root_props["preloadedVJData"].get("salaryInfoModel") or {}
+    for key in ("salaryMin", "salaryMax", "salaryCurrency", "salaryType"):
+        if job.get(key) is None and salary.get(key) is not None:
+            job[key] = salary[key]
+    return job
 
 
 async def scrape_jobs(job_keys: List[str]):
