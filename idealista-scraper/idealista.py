@@ -9,7 +9,7 @@ import os
 import json
 import re
 import math
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError, UpstreamHttpClientError
 from typing import Dict, List, TypedDict
 from collections import defaultdict
 from urllib.parse import urljoin, urlparse, urlunparse
@@ -203,7 +203,9 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
     :param scrape_all_pages: Whether to scrape all pages found in search result:
     :param max_scrape_pages: Number of max pages to scrape
     """
-    first_page = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
+    first_page = await _scrape_first_search_page(url)
+    if first_page is None:
+        return []
     property_urls = parse_search(first_page)
     total_results = first_page.selector.css("h1#h1-container").re(": (.+) houses")[0]
     total_pages = math.ceil(int(total_results.replace(",", "")) / 30)
@@ -239,9 +241,23 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
     return properties
 
 
+async def _scrape_first_search_page(url: str) -> ScrapeApiResponse | None:
+    """scrape the first page of a search, None when the search has no results"""
+    try:
+        return await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
+    except UpstreamHttpClientError as error:
+        # a search without results gets the site's "We've searched everywhere" page, answered with HTTP 404
+        if error.api_response is not None and 'id="zero-results-container"' in (error.api_response.content or ""):
+            log.warning(f"idealista.com found no results for {url}")
+            return None
+        raise
+
+
 async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     """scrape Idealista search results"""
-    first_page = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
+    first_page = await _scrape_first_search_page(url)
+    if first_page is None:
+        return []
     data = parse_search_data(first_page)
     search_data = data["search_data"]
     max_pages = data["max_pages"]
