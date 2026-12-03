@@ -192,6 +192,8 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
     amenities = []
     for group in pdp["amenities"]["seeAllAmenitiesGroups"]:
         for amenity in group["amenities"]:
+            if amenity.get("available") is False:  # the "Not included" group lists what the place does not have
+                continue
             amenities.append(amenity["title"])
 
     images = []
