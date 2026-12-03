@@ -86,6 +86,10 @@ async def scrape_search(url: str, max_pages: Optional[int] = None) -> List[Produ
     results = parse_search(first_result)
     _paging_meta = first_result.selector.xpath(RESULT_INFO_XPATH).get()
     if not _paging_meta:
+        # a search without matches has an empty result count line and fills the page with sponsored products
+        if re.search(r'"totalResultCount":\s*0\b', first_result.content):
+            log.warning(f"{url}: amazon.com found no results")
+            return []
         # amazon sometimes answers with a short page without search results (e.g. a notice) instead of the search
         raise ValueError(
             f"amazon.com returned {_page_summary(first_result, 'search results')} instead of the search page {url}"
