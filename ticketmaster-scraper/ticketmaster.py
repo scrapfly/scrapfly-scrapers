@@ -246,6 +246,13 @@ def parse_discovery_response(result: ScrapeApiResponse) -> TicketmasterSearch:
                     start_date = event_data.get("startDate", "")
                     date = start_date.split("T")[0] if start_date else ""
                     time = start_date.split("T")[1] if "T" in start_date else None
+                    if time is None:
+                        # partner events (e.g. ticketweb) can have a date-only startDate; the card and the
+                        # description still show the time: "Turnover | Tuesday, Dec 1, 2026, 7:30 PM | Fete Music Hall"
+                        match = re.search(r"\d{4}, (\d{1,2}):(\d{2}) ([AP]M)\b", event_data.get("description") or "")
+                        if match:
+                            hour = int(match.group(1)) % 12 + (12 if match.group(3) == "PM" else 0)
+                            time = f"{hour:02d}:{match.group(2)}:00"
 
                     location = event_data.get("location", {})
                     venue_name = location.get("name", "") if isinstance(location, dict) else ""
