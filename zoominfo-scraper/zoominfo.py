@@ -121,6 +121,12 @@ def parse_faqs(response: ScrapeApiResponse) -> List[Dict]:
         # the whole answer text: names, industries and competitors are links inside the answer
         # ("Tesla top competitors include: <a>Aptiv</a>, ..."), so the first text node alone stopped before them
         answer = "".join(faq.css("span.answer ::text").getall()).strip() or None
+        # a long answer shows its first 350 characters and "... ", then the rest in a hidden span and a "Read More"
+        # button: join the two parts without the dots and the button text (the site drops a space it cuts at)
+        hidden = "".join(faq.css("span.answer span[style*='display:none'] ::text").getall()).rstrip()
+        if answer and hidden:
+            shown = answer[: answer.index(hidden)].strip().removesuffix("...")
+            answer = shown + (" " if len(shown) == 349 else "") + hidden
         faqs.append({"question": question.strip() if question else None, "answer": answer})
     return faqs
 
