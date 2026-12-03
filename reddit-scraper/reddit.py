@@ -57,9 +57,14 @@ def profile_url(author: Optional[str]) -> Optional[str]:
 
 
 def comment_text(node) -> Optional[str]:
-    """join paragraph text from a shreddit comment body"""
-    parts = node.xpath(".//div[contains(@id, 'rtjson-content')]//p//text()").getall()
-    text = "".join(parts).strip()
+    """join paragraph text from a shreddit comment body, one line per paragraph and per line break"""
+    lines = []
+    for paragraph in node.xpath(".//div[contains(@id, 'rtjson-content')]//p"):
+        # a <br> starts a new line, the page's own indentation is not part of the text
+        parts = paragraph.xpath(".//text() | .//br")
+        text = "".join(re.sub(r"\s+", " ", part.get()) if isinstance(part.root, str) else "\n" for part in parts)
+        lines += [line.strip() for line in text.split("\n")]
+    text = "\n".join(line for line in lines if line)
     return text or None
 
 
