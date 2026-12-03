@@ -248,7 +248,8 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
         likelihood = int(likelihood_raw) if likelihood_raw else None
 
         ratings: ReviewRatings = {
-            "overall": _parse_rating_value(card, "Overall Rating-rating"),
+            # the newer review cards show only the overall rating, under data-testid="rating"
+            "overall": _parse_rating_value(card, "Overall Rating-rating") or _parse_rating_value(card, "rating"),
             "ease_of_use": _parse_rating_value(card, "Ease of Use-rating"),
             "features": _parse_rating_value(card, "Features-rating"),
             "value_for_money": _parse_rating_value(card, "Value for Money-rating"),
