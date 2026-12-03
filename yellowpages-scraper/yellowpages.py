@@ -11,7 +11,7 @@ import math
 from typing import Dict, List, Optional
 from urllib.parse import urlencode
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError, UpstreamHttpClientError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -107,9 +107,16 @@ async def scrape_search(
         return base_url + urlencode({k: v for k, v in parameters.items() if v is not None})
 
     log.info(f'scraping "{query}" in "{location}"')
-    first_page = await SCRAPFLY.async_scrape(
-        ScrapeConfig(make_search_url(1), **BASE_CONFIG)
-    )
+    try:
+        first_page = await SCRAPFLY.async_scrape(
+            ScrapeConfig(make_search_url(1), **BASE_CONFIG)
+        )
+    except UpstreamHttpClientError as error:
+        # a search without results gets the site's "No results found" page, answered with HTTP 404
+        if error.api_response is not None and 'id="no-results"' in (error.api_response.content or ""):
+            log.warning(f'yellowpages.com found no results for "{query}" in "{location}"')
+            return []
+        raise
     result = parse_search(first_page)
     search_data = result["data"]
 
