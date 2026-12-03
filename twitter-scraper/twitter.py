@@ -142,6 +142,13 @@ def main_tweet_html(html: str, tweet_id: str) -> str:
     return html
 
 
+def without_quoted_tweet(tweet_html: str) -> str:
+    """drop a quoted tweet (an <article> inside the tweet's own <article>): its pictures are not the tweet's media"""
+    if not tweet_html.startswith("<article"):
+        return tweet_html
+    return "<article" + re.sub(r"<article\b.*?</article>", "", tweet_html[len("<article") :], flags=re.DOTALL)
+
+
 def author_name(title: Optional[str]) -> Optional[str]:
     match = re.match(r"^(.+?)\s*\(@", title or "")
     return match.group(1) if match else None
@@ -182,7 +189,7 @@ def parse_tweet(response: ScrapeApiResponse) -> Dict:
     html = main_tweet_html(html, tweet_id) if tweet_id else html
     text = unescape(meta(sel, prop="og:description") or "") or None
     name = author_name(meta(sel, prop="og:title"))
-    media = unique(r'src="(https://pbs\.twimg\.com/media/[^"]+)"', html)
+    media = unique(r'src="(https://pbs\.twimg\.com/media/[^"]+)"', without_quoted_tweet(html))
     views = views_count(html, tweet_id) if tweet_id else None
 
     return {
