@@ -63,6 +63,10 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
             # Extract product data
             price_info = item.get("price", {})
             main_price = price_info.get("mainPrice", {}) if price_info else {}
+            url = f"https://allegro.pl/oferta/{item.get('eventData', {}).get('offer_id', '')}"
+            # Allegro Lokalnie offers are listed too, but they live on allegrolokalnie.pl: keep the page's own link
+            if item.get("vendor") == "allegro_lokalnie" and item.get("url"):
+                url = item["url"]
 
             products.append({
                 "product_id": item.get("id", ""),
@@ -70,7 +74,7 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
                 "title": item.get("alt", ""),
                 "price": main_price.get("amount", ""),
                 "currency": main_price.get("currency", "PLN"),
-                "url": f"https://allegro.pl/oferta/{item.get('eventData', {}).get('offer_id', '')}",
+                "url": url,
                 "image": item.get("mainThumbnail", ""),
                 "seller": item.get("seller", {}).get("login", ""),
                 "delivery_info": item.get("deliveryInfo", {}).get("text", "")

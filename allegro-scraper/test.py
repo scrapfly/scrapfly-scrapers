@@ -125,7 +125,8 @@ search_product_schema = {
     "title": {"type": "string"},
     "price": {"type": "string", "nullable": True, "min_presence": 0.9},
     "currency": {"type": "string"},
-    "url": {"type": "string", "regex": "https://allegro.pl/oferta/.*"},
+    # Allegro Lokalnie offers link to allegrolokalnie.pl
+    "url": {"type": "string", "regex": "https://(allegro|allegrolokalnie).pl/oferta/.*"},
     "image": {"type": "string"},
     "seller": {"type": "string", "nullable": True, "min_presence": 0.7},
     "delivery_info": {"type": "string", "nullable": True, "min_presence": 0.7},
