@@ -161,13 +161,14 @@ def parse_review_page(response: ScrapeApiResponse):
             ).getall()
 
         review_date = review.xpath(".//span[contains(@class, 'elv-status-badge')]/preceding-sibling::meta[1]/@content").get()
-        if not review_date:
+        date_block = review.xpath(".//div[div[contains(text(), 'Originally submitted')]]")
+        if date_block:
             # updated reviews show "Updated <date>" and "Originally submitted <date>" in the header, with two meta tags
             # (update date, then original date): keep the original date, and the update date as a tag like before
-            date_block = review.xpath(".//div[div[contains(text(), 'Originally submitted')]]")
+            # (the "Updated <date>" text is a label until 2026-11-29, a status badge since 2026-11-30)
             review_date = date_block.xpath("./meta[last()]/@content").get()
-            labels = date_block.xpath(".//label/text()").getall()
-            review_tags = [label.replace("Updated", "", 1).strip() for label in labels] + review_tags
+            labels = date_block.xpath(".//label/text() | .//span[contains(@class, 'elv-status-badge__label')]/text()")
+            review_tags = [label.replace("Updated", "", 1).strip() for label in labels.getall()] + review_tags
         # selector for review rate using the star rating widget
         raw_review_rate = review.xpath(".//span[contains(@class, 'elv-star-wrapper__desc__rating')]/text()").get()
         review_rate = raw_review_rate.split("/")[0] if raw_review_rate else None
