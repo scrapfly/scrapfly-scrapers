@@ -162,6 +162,10 @@ async def scrape_listings(urls: List[str]) -> List[LoopnetListing]:
         if isinstance(result, ScrapflyError):
             log.error("scrape failed, skipping")
             continue
+        # a listing id loopnet does not know is sent to its "listing not found" page
+        if "/listingnotfound/" in result.scrape_result["url"]:
+            log.error(f"skipping {result.config['url']}: loopnet.com answered with its listing not found page")
+            continue
         try:
             log.info("parsing listing {}", result.context["url"])
             listings.append(parse_listing(result))
