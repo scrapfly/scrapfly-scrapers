@@ -27,7 +27,11 @@ def parse_post(response: ScrapeApiResponse) -> Dict:
     """parse hidden post data from HTML"""
     selector = response.selector
     data = selector.xpath("//script[@id='__UNIVERSAL_DATA_FOR_REHYDRATION__']/text()").get()
-    post_data = json.loads(data)["__DEFAULT_SCOPE__"]["webapp.video-detail"]["itemInfo"]["itemStruct"]
+    video_detail = json.loads(data)["__DEFAULT_SCOPE__"]["webapp.video-detail"]
+    if "itemInfo" not in video_detail:
+        # an unknown video id has only a status, e.g. {"statusCode": 10204, "statusMsg": "item doesn't exist"}
+        raise ValueError(f"tiktok.com has no post data for {response.context['url']}: {video_detail.get('statusMsg')}")
+    post_data = video_detail["itemInfo"]["itemStruct"]
     parsed_post_data = jmespath.search(
         """{
         id: id,
@@ -54,7 +58,11 @@ async def scrape_posts(urls: List[str]) -> List[Dict]:
         if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {response}")
             continue
-        post_data = parse_post(response)
+        try:
+            post_data = parse_post(response)
+        except ValueError as e:  # e.g. a video id tiktok does not know
+            log.error(f"skipping a post: {e}")
+            continue
         data.append(post_data)
     log.success(f"scraped {len(data)} posts from post pages")
     return data
