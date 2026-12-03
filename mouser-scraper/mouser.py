@@ -111,10 +111,14 @@ def parse_product(result: ScrapeApiResponse) -> MouserProduct:
         label = row.xpath('.//td[@class="attr-col"]//label/text()').get()
         if not label:
             label = row.xpath('.//td[@class="attr-col"]/text()').get()
+        if not (label or "").strip():
+            # the label can be the text of a button (Factory Pack Quantity)
+            label = row.xpath('.//td[@class="attr-col"]//text()[normalize-space()]').get()
 
         value = row.xpath('.//td[@class="attr-value-col"]/text()').get()
-        if not value:
-            value = row.xpath('normalize-space(.//td[@class="attr-value-col"])').get()
+        if not (value or "").strip():
+            # the value can be the text of a link (Series, Tradename); the RoHS row has only a "Details" button there
+            value = row.xpath('normalize-space(.//td[@class="attr-value-col"]//a)').get()
 
         if label and value:
             label = label.strip().rstrip(':')
