@@ -138,6 +138,8 @@ def _reduce_organization_dataset(data: Dict) -> Dict:
 
     Note that Crunchbase dataset is huge and contains a lot of different fields.
     This example is using jmespath to select most commonly requested fields.
+    Some counts are no longer in the overview card but in their own cards (acquisitions, people, financials):
+    not_null() takes the first of its values that is not null, so the old place is read first.
     """
     return jmespath.search(
         """{
@@ -175,20 +177,32 @@ def _reduce_organization_dataset(data: Dict) -> Dict:
 
         investments: cards.company_overview_highlights.num_investments,
         investors: cards.company_overview_highlights.num_investors,
-        acquisitions: cards.company_overview_highlights.num_acquisitions,
-        contacts: cards.company_overview_highlights.num_contacts,
+        acquisitions: not_null(
+            cards.company_overview_highlights.num_acquisitions,
+            cards.acquisitions_summary.num_acquisitions
+        ),
+        contacts: not_null(cards.company_overview_highlights.num_contacts, cards.people_highlights.num_contacts),
         funding_total_usd: cards.company_overview_highlights.funding_total.value_usd,
-        stock_symbol: cards.company_overview_highlights.listed_stock_symbol,
+        stock_symbol: not_null(
+            cards.company_overview_highlights.listed_stock_symbol,
+            cards.company_financials_highlights.listed_stock_symbol
+        ),
         exits: cards.company_overview_highlights.num_exits,
         similar_orgs: cards.company_overview_highlights.num_org_similarities,
-        current_positions: cards.company_overview_highlights.num_current_positions,
+        current_positions: not_null(
+            cards.company_overview_highlights.num_current_positions,
+            cards.people_highlights.num_current_positions
+        ),
         
         investors_lead: cards.company_financials_highlights.num_lead_investors,
         investments_lead: cards.company_financials_highlights.num_lead_investments,
         funding_rounds: cards.company_financials_highlights.num_funding_rounds,
 
         event_appearances: cards.event_appearances_headline.num_event_appearances,
-        advisors: cards.advisors_headline.num_current_advisor_positions,
+        advisors: not_null(
+            cards.advisors_headline.num_current_advisor_positions,
+            cards.people_highlights.num_current_advisor_positions
+        ),
         buildwith_tech_used: cards.builtwith_summary.builtwith_num_technologies_used,
         
         similar: cards.org_similarity_list[].{
