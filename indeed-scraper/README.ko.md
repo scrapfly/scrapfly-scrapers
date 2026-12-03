@@ -35,7 +35,7 @@ import indeed
 
 async def main():
     search = await indeed.scrape_search("https://www.indeed.com/jobs?q=python&l=Texas", max_results=10)
-    jobs = await indeed.scrape_jobs(["3b22219beccc75fb", "67ac05ed425cf599"])
+    jobs = await indeed.scrape_jobs(["9a6f26a96a3360fb", "1624e14920c50682"])
 
 
 asyncio.run(main())
@@ -45,7 +45,7 @@ asyncio.run(main())
 
 함수는 일반 딕셔너리와 리스트를 반환합니다. 샘플 출력의 필드(첫 번째 항목의 최상위 키)는 다음과 같습니다.
 
-- [`results/jobs.json`](results/jobs.json): `description`, `jobType`, `companyImagesModel`, `companyName`, `companyOverviewLink`, `companyReviewLink`, `companyReviewModel`, `employerActivity`, `employerProvidedOccupations`, `employerResponsiveCardModel`, `encryptedFccCompanyId`, `formattedLocation`, `hideRating`, `isCondensedRating`, `isDesktopApplyButtonSticky`, `isSimpleVjImproveActive`, `isSimplifiedHeader`, `jobNormTitle`, `jobTitle`, `jobTypes`, `location`, `openCompanyLinksInNewTab`, `parentCompanyName`, `preciseLocationModel`, `ratingsModel`, `recentSearch`, `remoteLocation`, `remoteWorkModel`, `salaryCurrency`, `salaryMax`, `salaryMin`, `salaryType`, `subtitle`, `tagModels`, `taxonomyAttributes`, `viewJobDisplay`
+- [`results/jobs.json`](results/jobs.json): `description`, `jobType`, `companyImagesModel`, `companyName`, `companyOverviewLink`, `companyReviewLink`, `companyReviewModel`, `employerActivity`, `employerResponsiveCardModel`, `encryptedFccCompanyId`, `formattedLocation`, `hideRating`, `isCondensedRating`, `isDesktopApplyButtonSticky`, `isSimpleVjImproveActive`, `isSimplifiedHeader`, `jobFlairLabelModel`, `jobNormTitle`, `jobTitle`, `jobTypes`, `location`, `openCompanyLinksInNewTab`, `parentCompanyName`, `ratingsModel`, `recentSearch`, `remoteLocation`, `remoteWorkModel`, `salaryCurrency`, `salaryMax`, `salaryMin`, `salaryType`, `subtitle`, `tagModels`, `taxonomyAttributes`, `viewJobDisplay`
 - [`results/search.json`](results/search.json): `adBlob`, `adId`, `advn`, `appliedOrGreater`, `applyCount`, `assistedApply`, `autoSourcerJob`, `bidPosition`, `blobKey`, `clickLoggingUrl`, `company`, `companyBrandingAttributes`, `companyIdEncrypted`, `companyRating`, `companyReviewCount`, `createDate`, `d2iEnabled`, `displayTitle`, `dradisJob`, `employerAssistEnabled`, `employerResponsive`, `encryptedFccompanyId`, `encryptedResultData`, `enhancedAttributesModel`, `enticers`, `expired`, `extractTrackingUrls`, `extractedSalary`, `fccompanyId`, `featuredCompanyAttributes`, `featuredEmployer`, `featuredEmployerCandidate`, `feedId`, `formattedLocation`, `formattedRelativeTime`, `gatedVjp`, `hideMetaData`, `highVolumeHiringModel`, `hiringEventJob`, `hiringMultipleCandidatesModel`, … (70 개 더)
 
 ## Scrapfly 설정
