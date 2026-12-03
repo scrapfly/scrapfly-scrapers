@@ -100,6 +100,15 @@ def find_hidden_data(result: ScrapeApiResponse) -> dict:
     return data
 
 
+def search_products(results: dict) -> list[dict]:
+    """the products of a search page, without the sponsored tiles (ads) that the page data also holds"""
+    organic = (results["query"].get("productStyleIds") or {}).get("organic")
+    if organic is None:
+        return list(results["productsById"].values())
+    organic = {str(product_id) for product_id in organic}
+    return [product for product_id, product in results["productsById"].items() if product_id in organic]
+
+
 async def scrape_products(urls: List[str]):
     """scrape nordstorm product pages for product data"""
     to_scrape = [ScrapeConfig(url, **BASE_CONFIG) for url in urls]
@@ -122,7 +131,7 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
     # parse first page for product search data and total amount of pages:
     data = find_hidden_data(first_page)
     _first_page_results = nested_lookup("productResults", data)[0]
-    products = list(_first_page_results["productsById"].values())
+    products = search_products(_first_page_results)
     paging_info = _first_page_results["query"]
     total_pages = paging_info["pageCount"]
 
@@ -140,6 +149,6 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
             continue
         data = find_hidden_data(result)
         data = nested_lookup("productResults", data)[0]
-        products.extend(list(data["productsById"].values()))
+        products.extend(search_products(data))
     log.success(f"scraped {len(products)} product listings from search pages")
     return products
