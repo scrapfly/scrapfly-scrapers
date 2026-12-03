@@ -155,7 +155,8 @@ def parse_product(response: ScrapeApiResponse) -> DigikeyProduct:
     category = categories[-1].get("label") if categories else None
 
     if quantity_table:
-        price = str(quantity_table[0]["unitPrice"])
+        # the site lists the price breaks from the largest quantity down: take the price of the smallest one
+        price = str(min(quantity_table, key=lambda tier: tier["breakQty"])["unitPrice"])
     elif offers.get("price") is not None:
         price = str(offers["price"])
     else:
