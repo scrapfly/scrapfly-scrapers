@@ -163,7 +163,10 @@ async def scrape_search(url: str, max_pages: int = 10) -> List[Dict]:
         # Build URLs for remaining pages (the search's own filters and sort kept)
         to_scrape = []
         for page in range(2, total_pages + 1):
-            to_scrape.append(ScrapeConfig(page_url(url, page), **BASE_CONFIG))
+            # wait for the product cards like on the first page: without it a page is sometimes captured
+            # while it still shows loading placeholders, and gives no products
+            config = ScrapeConfig(page_url(url, page), **BASE_CONFIG, wait_for_selector=".fp-algolia-product-card")
+            to_scrape.append(config)
         
         # Scrape concurrently
         async for result in SCRAPFLY.concurrent_scrape(to_scrape):
