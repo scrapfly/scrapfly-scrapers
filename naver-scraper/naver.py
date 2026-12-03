@@ -288,11 +288,16 @@ def parse_web_search(result: ScrapeApiResponse) -> dict[str, Any]:
                 click_log = props.get("clickLog", {})
                 rank = click_log.get("title", {}).get("r") or click_log.get("profile", {}).get("r") or len(results) + 1
 
+                snippet = props.get("bodyText", "")
+                if not snippet:
+                    # some results show a bullet list under the title instead of a body text
+                    snippet = " ".join(line.get("text", "") for line in (props.get("list") or {}).get("contents", []))
+
                 results.append(
                     {
                         "title": title,
                         "url": url,
-                        "snippet": props.get("bodyText", "").replace("<mark>", "").replace("</mark>", ""),
+                        "snippet": snippet.replace("<mark>", "").replace("</mark>", ""),
                         "source": source,
                         "rank": rank,
                     }
