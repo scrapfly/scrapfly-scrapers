@@ -27,7 +27,10 @@ def parse_search(result: ScrapeApiResponse):
     # select the __NEXT_DATA__ script from the HTML
     next_data = result.selector.css("script[id='__NEXT_DATA__']::text").get()
     # extract ads listing data from the search page
-    ads_data = json.loads(next_data)["props"]["pageProps"]["searchData"]["ads"]
+    search_data = json.loads(next_data)["props"]["pageProps"]["searchData"]
+    if search_data.get("total") == 0:  # a search without results has no ads list
+        return []
+    ads_data = search_data["ads"]
     return ads_data
 
 
