@@ -54,7 +54,7 @@ asyncio.run(main())
 Die Funktionen geben einfache Dictionaries und Listen zurück. Felder der Beispielausgabe (Schlüssel der obersten Ebene des ersten Eintrags):
 
 - [`results/properties.json`](results/properties.json): `brand`, `id`, `sections`, `contactSections`, `tags`
-- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `farbwelt`, `cps`
+- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `newBuild`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `cps`
 
 ## Scrapfly-Einstellungen
 

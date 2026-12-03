@@ -94,7 +94,10 @@ def parse_search_pages(response: ScrapeApiResponse) -> Dict:
     decompressed_string = lz.decompressFromBase64(compressed_data)
     data = json.loads(decompressed_string)
     classifieds_data = data["pageProps"]["classifiedsData"]
-    search_data = list(classifieds_data.values())
+    # "classifiedsData" also holds the sponsored listings from nearby places ("suggestedClassifieds"),
+    # keep only the search results ("classifieds"), in page order
+    result_ids = data["pageProps"].get("classifieds") or list(classifieds_data)
+    search_data = [classifieds_data[key] for key in result_ids if key in classifieds_data]
     total_count = data["pageProps"]["totalCount"]
     max_pages = math.ceil(total_count / len(search_data)) if search_data else 1
     return {"search_data": search_data, "max_pages": max_pages}
