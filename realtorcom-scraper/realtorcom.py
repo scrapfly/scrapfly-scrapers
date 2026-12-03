@@ -195,8 +195,9 @@ def parse_search(result: ScrapeApiResponse) -> Dict:
         permalink_match = re.search(r"/realestateandhomes-detail/([^?#]+)", url)
         permalink = permalink_match.group(1) if permalink_match else ""
 
-        pid_match = re.search(r"_M(\d+)-(\d+)$", permalink)
-        property_id = (pid_match.group(1) + pid_match.group(2)) if pid_match else ""
+        # "_M<a>-<b>" listings, or "_P<id>" new construction homes
+        pid_match = re.search(r"_M(\d+)-(\d+)$", permalink) or re.search(r"_P(\d+)$", permalink)
+        property_id = "".join(pid_match.groups()) if pid_match else ""
 
         price_str = item.get("offers", {}).get("price", "")
         try:
