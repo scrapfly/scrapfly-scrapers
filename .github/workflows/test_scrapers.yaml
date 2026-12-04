@@ -60,7 +60,26 @@ jobs:
       run: |
         cd ${{ matrix.project_dir }}
         set -o pipefail  # the step fails with pytest, not with tee
-        poetry run pytest test.py -k ${{ matrix.test }} 2>&1 | tee pytest.log
+        CAPTURE_PAGES=captured PYTHONPATH="$GITHUB_WORKSPACE/.github/scripts" poetry run pytest test.py -k ${{ matrix.test }} -p page_capture 2>&1 | tee pytest.log
+
+    - name: Check the captured pages for the key
+      id: key_check
+      continue-on-error: true
+      env:
+        SCRAPFLY_KEY: ${{ secrets.SCRAPFLY_KEY }}
+      run: |
+        if grep -rqF "$SCRAPFLY_KEY" ${{ matrix.project_dir }}/captured; then
+          echo "::error::the captured pages contain the Scrapfly key, so they are not uploaded"
+          exit 1
+        fi
+
+    - name: Keep the pages of this passing test
+      if: steps.key_check.outcome == 'success'
+      uses: actions/upload-artifact@v7
+      with:
+        name: pages-${{ matrix.project_dir }}-${{ matrix.test }}
+        path: ${{ matrix.project_dir }}/captured
+        retention-days: 30
 
     - name: Compose the Slack message
       # "Scraper Tests" linked to the run, the scraper linked to this job's log at the failure, the test linked to its
