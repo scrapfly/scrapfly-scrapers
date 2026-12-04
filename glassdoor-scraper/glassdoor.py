@@ -96,6 +96,19 @@ def parse_reviews_api_metadata(result: ScrapeApiResponse) -> Dict:
     }
 
 
+def parse_reviews_api_response(result: ScrapeApiResponse) -> dict:
+    """parse a reviews API answer, with a clear error when the site sent a page instead of JSON"""
+    try:
+        return json.loads(result.content)
+    except json.JSONDecodeError:
+        # e.g. HTTP 403 with an HTML page titled "Security | Glassdoor"
+        title = re.search(r"<title[^>]*>(.*?)</title>", result.content or "", re.DOTALL)
+        raise ValueError(
+            f"glassdoor.com answered the reviews request with status {result.upstream_status_code} and a non-JSON body"
+            f" (page title: {title.group(1).strip() if title else None}): {result.context['url']}"
+        )
+
+
 async def scrape_reviews(url: str, max_pages: Optional[int] = None) -> List[Dict]:
     """Scrape Glassdoor reviews listings from reviews page (with pagination)"""
 
@@ -149,7 +162,7 @@ async def scrape_reviews(url: str, max_pages: Optional[int] = None) -> List[Dict
     first_api_page = await SCRAPFLY.async_scrape(
         generate_api_request_config(employer_metadata['employer_id'], employer_metadata['dynamic_profile_id'], 1)
     )
-    first_page_data = json.loads(first_api_page.content)
+    first_page_data = parse_reviews_api_response(first_api_page)
     first_page_reviews = first_page_data['data']['employerReviews']
     review_data.extend(first_page_reviews['reviews'])
     # the API dropped the numberOfPages field, the page count comes from the filtered review count
@@ -168,7 +181,12 @@ async def scrape_reviews(url: str, max_pages: Optional[int] = None) -> List[Dict
         if isinstance(result, ScrapflyError):
             log.error(f"failed to scrape a reviews API page, got: {result.message}")
             continue
-        page_data = json.loads(result.content)
+        try:
+            page_data = parse_reviews_api_response(result)
+        except ValueError as e:
+            # a page answered with something else than JSON is skipped like a failed one
+            log.error(f"failed to scrape a reviews API page, got: {e}")
+            continue
         review_data.extend(page_data['data']['employerReviews']['reviews'])
 
     log.info("scraped {} reviews from {} in {} pages", len(review_data), url, total_pages)
