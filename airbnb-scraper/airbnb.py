@@ -174,7 +174,8 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
     node = pdp_data["data"]["node"]
     pdp = node["pdpPresentation"]
     sections = pdp_data["data"]["presentation"]["stayProductDetailPage"]["sections"]
-    sharing = sections["metadata"]["sharingConfig"]
+    # some pages leave the sharing data out of the page metadata; the listing's own copy has the same property type
+    sharing = sections["metadata"].get("sharingConfig") or pdp["sharingConfig"]
 
     # homes carry {"content": {"localizedString": ...}}, hotel listings a plain {"text": ...}
     title = pdp["title"]["content"]["localizedString"] if "content" in pdp["title"] else pdp["title"]["text"]
@@ -356,6 +357,24 @@ async def scrape_listings(
     return results
 
 
+async def _scrape_property_page(url: str, full_url: str) -> ScrapeApiResponse:
+    """scrape a property page and wait for its reviews request; a page without one is scraped again without the wait"""
+    try:
+        return await SCRAPFLY.async_scrape(
+            ScrapeConfig(
+                full_url,
+                **BASE_CONFIG,
+                rendering_wait=15000,
+                wait_for_selector="xhr:StaysPdpReviewsQuery",
+            )
+        )
+    except ScrapflyScrapeError as e:
+        if e.code != "ERR::SCRAPE::DOM_SELECTOR_NOT_FOUND":
+            raise
+        log.warning(f"no reviews XHR on {url}, scraping without reviews")
+        return await SCRAPFLY.async_scrape(ScrapeConfig(full_url, **BASE_CONFIG, rendering_wait=15000))
+
+
 async def scrape_properties(
     urls: List[str],
     check_in: Optional[str] = None,
@@ -377,19 +396,12 @@ async def scrape_properties(
         full_url = url + ("&" if "?" in url else "?") + urlencode(params)
         log.info(f"scraping property page: {full_url}")
         try:
-            response = await SCRAPFLY.async_scrape(
-                ScrapeConfig(
-                    full_url,
-                    **BASE_CONFIG,
-                    rendering_wait=15000,
-                    wait_for_selector="xhr:StaysPdpReviewsQuery",
-                )
-            )
-        except ScrapflyScrapeError as e:
-            if e.code != "ERR::SCRAPE::DOM_SELECTOR_NOT_FOUND":
-                raise
-            log.warning(f"no reviews XHR on {url}, scraping without reviews")
-            response = await SCRAPFLY.async_scrape(ScrapeConfig(full_url, **BASE_CONFIG, rendering_wait=15000))
+            response = await _scrape_property_page(url, full_url)
+        except ScrapflyError as e:
+            # a page that could not be scraped (e.g. a room id the site answers with 404) is skipped
+            # instead of losing the properties already scraped
+            log.error(f"skipping {url}: {e}")
+            continue
 
         results.append(parse_property(response))
     return results
