@@ -82,15 +82,29 @@ class IMDbPerson(TypedDict):
     filmography: Optional[List[Dict]]
 
 
-def _parse_next_data(sel) -> Dict:
-    """parse full __NEXT_DATA__ JSON from a page selector"""
+def _parse_next_data(sel, page_html: str | None = None) -> Dict:
+    """parse full __NEXT_DATA__ JSON from a page selector (or from the raw page html)"""
     raw = sel.css("script#__NEXT_DATA__::text").get()
+    if not raw and page_html:
+        # rendered pages carry the documents of their ad frames, and a broken one (e.g. the browser's own error page)
+        # can stop the HTML parser before the __NEXT_DATA__ script, so it is also looked up in the raw page
+        match = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page_html, re.DOTALL)
+        raw = match.group(1) if match else None
     if not raw:
         return {}
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
         return {}
+
+
+def _parse_page_data(response: ScrapeApiResponse) -> dict:
+    """parse the page props of __NEXT_DATA__ and fail clearly when the page came back without it"""
+    data = _parse_next_data(response.selector, response.content)
+    if not data:
+        # imdb sometimes answers 200 with an empty page shell: nothing to parse there
+        raise ValueError(f"imdb.com returned {response.context['url']} without its page data")
+    return data.get("props", {}).get("pageProps", {})
 
 
 def _parse_ld_json(sel, types: Optional[tuple] = None) -> Dict:
@@ -116,7 +130,7 @@ def parse_title(response: ScrapeApiResponse) -> IMDbTitle:
     """parse title metadata from ld+json (box office from __NEXT_DATA__)"""
     sel = response.selector
     ld = _parse_ld_json(sel, ("Movie", "TVSeries", "TVEpisode", "TVMovie", "TVMiniSeries", "VideoGame"))
-    page = _parse_next_data(sel).get("props", {}).get("pageProps", {})
+    page = _parse_next_data(sel, response.content).get("props", {}).get("pageProps", {})
     main = page.get("mainColumnData") or {}
     rating = ld.get("aggregateRating") or {}
     runtime = ((page.get("aboveTheFoldData") or {}).get("runtime") or {}).get("seconds")
@@ -161,7 +175,7 @@ async def scrape_titles(urls: List[str]) -> List[IMDbTitle]:
 
 def parse_reviews(response: ScrapeApiResponse) -> List[IMDbReview]:
     """parse user reviews from the reviews page __NEXT_DATA__"""
-    page = _parse_next_data(response.selector).get("props", {}).get("pageProps", {})
+    page = _parse_page_data(response)
     items = ((page.get("contentData") or {}).get("reviews")) or []
     reviews = []
     for item in items:
@@ -196,7 +210,7 @@ async def scrape_reviews(title_id: str) -> List[IMDbReview]:
 
 def parse_search(response: ScrapeApiResponse) -> List[IMDbSearchResult]:
     """parse IMDb title search results from __NEXT_DATA__"""
-    page = _parse_next_data(response.selector).get("props", {}).get("pageProps", {})
+    page = _parse_page_data(response)
     results = []
     for entry in (page.get("titleResults") or {}).get("results", []):
         item = entry.get("listItem") or {}
@@ -230,7 +244,7 @@ async def scrape_search(query: str) -> List[IMDbSearchResult]:
 
 def parse_chart(response: ScrapeApiResponse) -> List[IMDbChartEntry]:
     """parse IMDb chart entries from __NEXT_DATA__"""
-    page = _parse_next_data(response.selector).get("props", {}).get("pageProps", {})
+    page = _parse_page_data(response)
     edges = ((page.get("pageData") or {}).get("chartTitles") or {}).get("edges") or []
     entries = []
     for edge in edges:
@@ -266,7 +280,7 @@ async def scrape_chart(chart_type: str = "top") -> List[IMDbChartEntry]:
 
 def parse_person(response: ScrapeApiResponse) -> IMDbPerson:
     """parse IMDb person biography and filmography from __NEXT_DATA__"""
-    page = _parse_next_data(response.selector).get("props", {}).get("pageProps", {})
+    page = _parse_page_data(response)
     above = page.get("aboveTheFold") or {}
     main = page.get("mainColumnData") or {}
 
