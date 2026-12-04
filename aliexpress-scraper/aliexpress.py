@@ -99,8 +99,11 @@ def _parse_count(text):
     if not text:
         return 0
     multiplier = 1
+    if text[-1] in "KM":  # "3K+ sold" -> 3000
+        multiplier = {"K": 1000, "M": 1000000}[text[-1]]
+        text = text[:-1]
     try:
-        return int(float(text) * multiplier)
+        return round(float(text) * multiplier)
     except (ValueError, TypeError):
         return 0
     
@@ -114,6 +117,9 @@ def parse_product(result: ScrapeApiResponse) -> Product:
     reviews = selector.xpath("//a[contains(@class,'reviewer--reviews')]/text()").get()
     rate = selector.xpath("//div[contains(@class,'rating--wrap')]/div").getall()
     sold_count = selector.xpath("//a[contains(@class, 'reviewer--sliderItem')]//span[contains(text(), 'sold')]/text()").get()
+    if not sold_count:
+        # current markup: <span class="reviewer--sold--...">47 sold</span>
+        sold_count = selector.xpath("//span[contains(@class,'reviewer--sold')][contains(text(), 'sold')]/text()").get()
     available_count = selector.xpath("//div[contains(@class,'quantity--info')]/div/span/text()").get()
     
     info = {
@@ -130,7 +136,9 @@ def parse_product(result: ScrapeApiResponse) -> Product:
     price = selector.xpath("//span[contains(@class,'price-default--current')]/text()").get()
     original_price = selector.xpath("//span[contains(@class,'price-default--original')]//text()").get()
     discount = selector.xpath("//span[contains(@class,'price--discount')]/text()").get()
-    discount = selector.xpath("//span[contains(@class,'price--discount')]/text()").get()
+    if not discount:
+        # current markup: <span class="price-default--discount--...">20% off</span>
+        discount = selector.xpath("//span[contains(@class,'price-default--discount')]//text()").get()
     pricing = {
         "priceCurrency": "USD $",        
         "price": float(price.split("$")[-1]) if price else None, # for US localization
@@ -148,7 +156,9 @@ def parse_product(result: ScrapeApiResponse) -> Product:
     for i in selector.xpath("//div[@class='ask-list']/ul/li"):
         faqs.append({
             "question": i.xpath(".//p[@class='ask-content']/span/text()").get(),
+            # the answer text now sits in a span inside the paragraph, the old place is kept as first choice
             "answer": i.xpath(".//ul[@class='answer-box']/li/p/text()").get()
+            or i.xpath(".//ul[@class='answer-box']/li/p[@class='answers-content']/span/text()").get(),
         })
 
     return {
