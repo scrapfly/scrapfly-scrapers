@@ -68,18 +68,26 @@ jobs:
       env:
         SCRAPFLY_KEY: ${{ secrets.SCRAPFLY_KEY }}
       run: |
-        if grep -rqF "$SCRAPFLY_KEY" ${{ matrix.project_dir }}/captured; then
+        found=0
+        grep -rqF -- "$SCRAPFLY_KEY" ${{ matrix.project_dir }}/captured || found=$?
+        if [ "$found" -eq 0 ]; then
           echo "::error::the captured pages contain the Scrapfly key, so they are not uploaded"
+          exit 1
+        fi
+        if [ "$found" -gt 1 ]; then
+          echo "::error::the captured pages could not be checked for the key, so they are not uploaded"
           exit 1
         fi
 
     - name: Keep the pages of this passing test
       if: steps.key_check.outcome == 'success'
+      continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
         name: pages-${{ matrix.project_dir }}-${{ matrix.test }}
         path: ${{ matrix.project_dir }}/captured
         retention-days: 30
+        overwrite: true
 
     - name: Compose the Slack message
       # "Scraper Tests" linked to the run, the scraper linked to this job's log at the failure, the test linked to its
