@@ -155,7 +155,16 @@ async def _get_operation_signature(operation: str) -> str:
         response = await SCRAPFLY.async_scrape(
             ScrapeConfig(url, unblocker=True, country="US", proxy_pool="public_residential_pool")
         )
-        _OPERATION_SIGNATURES.update(_parse_operation_signatures(response.content))
+        signatures = _parse_operation_signatures(response.content)
+        if not signatures:
+            # the site sometimes answers with another page that has no page data: say what came back
+            title = re.search(r"<title[^>]*>([^<]*)", response.content)
+            raise ValueError(
+                "marriott.com returned a page without the operation signatures instead of the search page "
+                f"(HTTP {response.upstream_status_code}, {len(response.content)} characters, "
+                f"title {title.group(1).strip() if title else None!r}): {response.scrape_result['url']}"
+            )
+        _OPERATION_SIGNATURES.update(signatures)
 
     if operation not in _OPERATION_SIGNATURES:
         raise RuntimeError(f"operation signature for '{operation}' not found in page data")
