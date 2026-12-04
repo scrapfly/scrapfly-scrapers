@@ -1,0 +1,303 @@
+name: Autofix
+on:
+  workflow_dispatch:
+    inputs:
+      scraper:
+        description: "Scraper folder, e.g. rs-online-scraper"
+        required: true
+      test:
+        description: "Failing test function, e.g. test_product_scraping"
+        required: true
+
+concurrency: autofix-${{ inputs.scraper }}
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+    env:
+      DIR: ${{ inputs.scraper }}
+      TEST: ${{ inputs.test }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        persist-credentials: false
+
+    - name: Check the inputs
+      id: inputs
+      run: |
+        python3 .github/scripts/test_matrix.py --list | grep -qxF "$DIR $TEST" || { echo "::error::$DIR has no test $TEST"; exit 1; }
+        module=$(cd .github/scripts && python3 -c 'import sys, docs; print(docs.module_file(docs.ROOT / sys.argv[1]).name)' "$DIR")
+        git fetch -q --depth 1 origin ci-status
+        others=$(git show FETCH_HEAD:status.json | jq -r --arg dir "$DIR" --arg test "$TEST" \
+          '[.tests[] | select(.dir == $dir and .test != $test and .conclusion == "success") | .test] | join(" ")')
+        work="$RUNNER_TEMP/autofix"
+        mkdir -p .autofix "$work"
+        printf '%s\n' .autofix/ '*-scraper/poetry.lock' >> .git/info/exclude
+        {
+          echo "MODULE=$module"
+          echo "BASE=$(git rev-parse HEAD)"
+          echo "OTHERS=$others"
+          echo "WORK=$work"
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/.github/scripts"
+        } >> "$GITHUB_ENV"
+
+    - name: Look for an open autofix PR of this scraper
+      id: open_pr
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        number=$(gh pr list --state open --label autofix --limit 100 --json number,headRefName \
+          | jq -r --arg prefix "autofix/$DIR-" 'map(select(.headRefName | startswith($prefix)))[0].number // empty')
+        if [ -n "$number" ]; then
+          gh pr comment "$number" --body "\`$TEST\` failed again, so no new fix was tried: $RUN_URL"
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Set up Python
+      if: steps.open_pr.outputs.skip != 'true'
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+
+    - name: Install Poetry
+      if: steps.open_pr.outputs.skip != 'true'
+      run: |
+        curl -sSL https://install.python-poetry.org | python3 - --version 2.1.3
+        echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+    - name: Install dependencies
+      if: steps.open_pr.outputs.skip != 'true'
+      run: cd "$DIR" && poetry install --no-root
+
+    - name: Run the test 3 times without cache or reruns
+      id: triage
+      if: steps.open_pr.outputs.skip != 'true'
+      env:
+        SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
+        SCRAPFLY_CACHE: "false"
+        CAPTURE_NO_CACHE: "true"
+      run: |
+        cd "$DIR"
+        fails=0
+        first=""
+        for i in 1 2 3; do
+          if CAPTURE_PAGES="$WORK/triage-$i" poetry run pytest "test.py::$TEST" -p page_capture -p no:rerunfailures > "$WORK/triage-$i.log" 2>&1; then
+            echo "run $i: passed"
+          else
+            echo "run $i: failed"
+            fails=$((fails + 1))
+            first=${first:-$i}
+          fi
+        done
+        echo "first=$first" >> "$GITHUB_OUTPUT"
+        if [ "$fails" -eq 3 ]; then echo "result=broken"; else echo "result=flaky"; fi >> "$GITHUB_OUTPUT"
+        echo "fails=$fails" >> "$GITHUB_OUTPUT"
+
+    - name: Report a flaky test
+      if: steps.triage.outputs.result == 'flaky'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        FAILS: ${{ steps.triage.outputs.fails }}
+      run: |
+        printf '`%s` failed %s of 3 runs without cache or reruns, so no fix was tried.\n\n%s\n' "$TEST" "$FAILS" "$RUN_URL" > "$WORK/flaky.md"
+        .github/scripts/autofix_issue.sh flaky "[$DIR] $TEST is flaky" "$WORK/flaky.md"
+
+    - name: Get the pages of the last passing night
+      if: steps.triage.outputs.result == 'broken'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        id=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=pages-$DIR-$TEST&per_page=100" \
+          --jq '[.artifacts[] | select(.expired | not)] | sort_by(.created_at) | last | .id // empty')
+        mkdir -p "$WORK/last-night"
+        if [ -z "$id" ]; then
+          echo "no unexpired pages of a passing night"
+          exit 0
+        fi
+        gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "$WORK/last-night.zip"
+        unzip -q "$WORK/last-night.zip" -d "$WORK/last-night"
+
+    - name: Find the broken field in tonight's pages
+      id: evidence
+      if: steps.triage.outputs.result == 'broken'
+      env:
+        SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
+        FIRST: ${{ steps.triage.outputs.first }}
+      run: |
+        cp -r "$WORK/triage-$FIRST/$TEST" .autofix/pages
+        if [ -d "$WORK/last-night/$TEST" ]; then cp -r "$WORK/last-night/$TEST" .autofix/last-night; fi
+        found=0
+        grep -rqF -- "$SCRAPFLY_KEY" .autofix || found=$?
+        if [ "$found" -ne 1 ]; then echo "::error::the pages contain the Scrapfly key or could not be checked"; exit 1; fi
+        python3 .github/scripts/autofix_evidence.py --dir "$DIR" --test "$TEST" --module "$MODULE" \
+          --log "$WORK/triage-$FIRST.log" --tonight .autofix/pages --last-night .autofix/last-night \
+          --baseline-out "$WORK/baseline" --out .autofix/evidence.md > "$WORK/verdict"
+        cat "$WORK/verdict" >> "$GITHUB_OUTPUT"
+        sed -n 's/^baseline=/BASELINE=/p' "$WORK/verdict" >> "$GITHUB_ENV"
+        cat "$WORK/verdict"
+
+    - name: Report a scraper that needs a human
+      if: steps.evidence.outputs.verdict == 'blocked' || steps.evidence.outputs.verdict == 'value_gone'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        { cat .autofix/evidence.md; printf '\n%s\n' "$RUN_URL"; } | head -c 60000 > "$WORK/issue.md"
+        .github/scripts/autofix_issue.sh needs-human "[$DIR] $TEST needs a human fix" "$WORK/issue.md"
+
+    - name: Install Gemini CLI
+      if: steps.evidence.outputs.verdict == 'fixable'
+      run: npm install -g @google/gemini-cli@0.72.0
+
+    - name: Fix attempt 1
+      id: agent1
+      if: steps.evidence.outputs.verdict == 'fixable'
+      env:
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      run: .github/scripts/autofix_agent.sh 1
+
+    - name: Verify attempt 1
+      id: verify1
+      if: steps.evidence.outputs.verdict == 'fixable'
+      env:
+        SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
+        SCRAPFLY_CACHE: "false"
+        CAPTURE_NO_CACHE: "true"
+      run: .github/scripts/autofix_verify.sh 1
+
+    - name: Give attempt 2 the reasons attempt 1 was rejected
+      id: retry
+      if: steps.verify1.outputs.ok == 'false'
+      run: |
+        failed=$(grep -lE "FAILED|ERROR" "$WORK"/verify-1/*.log | head -n 1)
+        {
+          echo "# Why the previous attempt was rejected"
+          echo
+          cat "$WORK/verify-1/report.md"
+          echo
+          echo "## The previous change"
+          echo
+          echo '```diff'
+          git diff -- "$DIR/$MODULE"
+          echo '```'
+          if [ -n "$failed" ]; then
+            echo
+            echo "## End of \`$(basename "$failed")\`"
+            echo
+            echo '```'
+            tail -n 80 "$failed"
+            echo '```'
+          fi
+        } > .autofix/feedback.md
+        cp .autofix/feedback.md "$WORK/feedback-1.md"
+        git checkout -q -- "$DIR"
+        git clean -fq -- "$DIR"
+        echo "run=true" >> "$GITHUB_OUTPUT"
+
+    - name: Fix attempt 2
+      id: agent2
+      if: steps.retry.outputs.run == 'true'
+      env:
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      run: .github/scripts/autofix_agent.sh 2
+
+    - name: Verify attempt 2
+      id: verify2
+      if: steps.retry.outputs.run == 'true'
+      env:
+        SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
+        SCRAPFLY_CACHE: "false"
+        CAPTURE_NO_CACHE: "true"
+      run: .github/scripts/autofix_verify.sh 2
+
+    - name: Write the summary
+      id: summary
+      if: always() && steps.evidence.outputs.verdict == 'fixable'
+      env:
+        OK: ${{ steps.verify1.outputs.ok == 'true' || steps.verify2.outputs.ok == 'true' }}
+        ATTEMPT: ${{ steps.retry.outputs.run == 'true' && '2' || '1' }}
+        TOKENS1: ${{ steps.agent1.outputs.tokens || '0' }}
+        TOKENS2: ${{ steps.agent2.outputs.tokens || '0' }}
+        TURNS: ${{ steps.agent1.outputs.turns || '0' }} + ${{ steps.agent2.outputs.turns || '0' }}
+      run: |
+        credits=$(find "$WORK" -name pages.json -exec cat {} + | jq -s '[.[] | arrays | .[] | .cost // 0] | add // 0')
+        {
+          if [ "$OK" = true ]; then echo "Attempt $ATTEMPT fixed \`$TEST\` and passed every check."; else echo "No attempt passed every check."; fi
+          echo
+          echo "## What changed"
+          echo
+          cat "$WORK/agent-$ATTEMPT.md" 2>/dev/null || echo "Attempt $ATTEMPT wrote no summary."
+          echo
+          echo "## Checks of attempt $ATTEMPT"
+          echo
+          cat "$WORK/verify-$ATTEMPT/report.md" 2>/dev/null || echo "Attempt $ATTEMPT was not verified."
+          echo
+          echo "## Cost"
+          echo
+          echo "- Model: $(jq -n "$TOKENS1 + $TOKENS2") tokens over $ATTEMPT attempt(s), $TURNS requests"
+          echo "- Scrapfly: $credits credits"
+          echo
+          echo "<details><summary>Evidence</summary>"
+          echo
+          cat .autofix/evidence.md
+          echo
+          echo "</details>"
+          echo
+          echo "$RUN_URL"
+        } | head -c 60000 > "$WORK/summary.md"
+        cat "$WORK/summary.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "ok=$OK" >> "$GITHUB_OUTPUT"
+
+    - name: Open a draft PR with the fix
+      if: steps.summary.outputs.ok == 'true'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        branch="autofix/$DIR-$GITHUB_RUN_ID"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git switch -q -c "$branch"
+        git add -- "$DIR/$MODULE" "$DIR/results"
+        git commit -q -m "[${DIR%-scraper}] Fix $TEST"
+        git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "$branch"
+        gh label create autofix --force > /dev/null
+        gh pr create --draft --label autofix --base "${{ github.ref_name }}" --head "$branch" \
+          --title "[${DIR%-scraper}] autofix: $TEST" --body-file "$WORK/summary.md"
+
+    - name: Report a fix that did not pass
+      if: always() && steps.summary.outputs.ok == 'false'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: .github/scripts/autofix_issue.sh needs-human "[$DIR] $TEST needs a human fix" "$WORK/summary.md"
+
+    - name: Check the run files for keys
+      id: key_check
+      if: always()
+      env:
+        SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      run: |
+        if [ -d .autofix ]; then cp -r .autofix "$WORK/autofix"; fi
+        for key in "$SCRAPFLY_KEY" "$GEMINI_API_KEY"; do
+          [ -z "$key" ] && continue
+          found=0
+          grep -rqF -- "$key" "$WORK" || found=$?
+          if [ "$found" -ne 1 ]; then
+            echo "::error::the run files contain a key or could not be checked, so they are not uploaded"
+            exit 1
+          fi
+        done
+
+    - name: Keep the run files
+      if: always() && steps.key_check.outcome == 'success'
+      uses: actions/upload-artifact@v7
+      with:
+        name: autofix-${{ inputs.scraper }}-${{ github.run_id }}
+        path: ${{ runner.temp }}/autofix
+        retention-days: 30

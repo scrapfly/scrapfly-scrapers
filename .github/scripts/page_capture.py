@@ -38,7 +38,8 @@ def page_entry(folder: Path, sequence: int, scrape_config: Any, response: Any,
         "sequence": sequence,
         "request": {"url": scrape_config.url, "method": scrape_config.method, "body": scrape_config.body,
                     "cache": scrape_config.cache},
-        "url": None, "file": None, "browser_data": None, "status_code": None, "content_type": None, "error": None,
+        "url": None, "file": None, "browser_data": None, "status_code": None, "content_type": None, "cost": None,
+        "error": None,
     }
     if error is not None:
         entry["error"] = {"type": type(error).__name__}
@@ -47,6 +48,8 @@ def page_entry(folder: Path, sequence: int, scrape_config: Any, response: Any,
                                   http_status_code=getattr(error, "http_status_code", None))
         response = getattr(error, "api_response", None)
     result = getattr(response, "scrape_result", None)
+    if result is not None:
+        entry["cost"] = response.cost
     if result:
         entry.update(url=result.get("url"), status_code=result.get("status_code"),
                      content_type=result.get("content_type"))
