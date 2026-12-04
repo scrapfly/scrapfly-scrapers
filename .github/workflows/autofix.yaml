@@ -151,15 +151,15 @@ jobs:
         { cat .autofix/evidence.md; printf '\n%s\n' "$RUN_URL"; } | head -c 60000 > "$WORK/issue.md"
         .github/scripts/autofix_issue.sh needs-human "[$DIR] $TEST needs a human fix" "$WORK/issue.md"
 
-    - name: Install Claude Code
+    - name: Install Gemini CLI
       if: steps.evidence.outputs.verdict == 'fixable'
-      run: npm install -g @anthropic-ai/claude-code@2.1.336
+      run: npm install -g @google/gemini-cli@0.72.0
 
     - name: Fix attempt 1
       id: agent1
       if: steps.evidence.outputs.verdict == 'fixable'
       env:
-        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: .github/scripts/autofix_agent.sh 1
 
     - name: Verify attempt 1
@@ -173,7 +173,7 @@ jobs:
 
     - name: Give attempt 2 the reasons attempt 1 was rejected
       id: retry
-      if: steps.verify1.outputs.ok == 'false' && steps.agent1.outputs.cost < 2.5
+      if: steps.verify1.outputs.ok == 'false'
       run: |
         failed=$(grep -lE "FAILED|ERROR" "$WORK"/verify-1/*.log | head -n 1)
         {
@@ -204,7 +204,7 @@ jobs:
       id: agent2
       if: steps.retry.outputs.run == 'true'
       env:
-        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: .github/scripts/autofix_agent.sh 2
 
     - name: Verify attempt 2
@@ -222,8 +222,8 @@ jobs:
       env:
         OK: ${{ steps.verify1.outputs.ok == 'true' || steps.verify2.outputs.ok == 'true' }}
         ATTEMPT: ${{ steps.retry.outputs.run == 'true' && '2' || '1' }}
-        COST1: ${{ steps.agent1.outputs.cost || '0' }}
-        COST2: ${{ steps.agent2.outputs.cost || '0' }}
+        TOKENS1: ${{ steps.agent1.outputs.tokens || '0' }}
+        TOKENS2: ${{ steps.agent2.outputs.tokens || '0' }}
         TURNS: ${{ steps.agent1.outputs.turns || '0' }} + ${{ steps.agent2.outputs.turns || '0' }}
       run: |
         credits=$(find "$WORK" -name pages.json -exec cat {} + | jq -s '[.[] | arrays | .[] | .cost // 0] | add // 0')
@@ -240,7 +240,7 @@ jobs:
           echo
           echo "## Cost"
           echo
-          echo "- Model: \$$(jq -n "$COST1 + $COST2") over $ATTEMPT attempt(s), $TURNS turns"
+          echo "- Model: $(jq -n "$TOKENS1 + $TOKENS2") tokens over $ATTEMPT attempt(s), $TURNS requests"
           echo "- Scrapfly: $credits credits"
           echo
           echo "<details><summary>Evidence</summary>"
@@ -281,10 +281,10 @@ jobs:
       if: always()
       env:
         SCRAPFLY_KEY: ${{ secrets.AUTOFIX_SCRAPFLY_KEY }}
-        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       run: |
         if [ -d .autofix ]; then cp -r .autofix "$WORK/autofix"; fi
-        for key in "$SCRAPFLY_KEY" "$ANTHROPIC_API_KEY"; do
+        for key in "$SCRAPFLY_KEY" "$GEMINI_API_KEY"; do
           [ -z "$key" ] && continue
           found=0
           grep -rqF -- "$key" "$WORK" || found=$?
