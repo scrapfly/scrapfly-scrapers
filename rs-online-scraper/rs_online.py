@@ -162,9 +162,35 @@ def parse_product(response: ScrapeApiResponse) -> RSProduct:
     )
 
 
+def parse_list_stock(response: ScrapeApiResponse) -> dict[str, int]:
+    """stock numbers by RS stock number, from the product list the page requests (groupby search or plp endpoint)"""
+    stock = {}
+    for call in response.scrape_result.get("browser_data", {}).get("xhr_call") or []:
+        if not re.search(r"/groupby/(search|plp)/endpoint", call.get("url", "")):
+            continue
+        try:
+            records = json.loads((call.get("response") or {}).get("body") or "").get("records") or []
+        except ValueError:
+            continue
+        for record in records:
+            meta = record.get("allMeta") or {}
+            attributes = meta.get("attributes") or {}
+            counts = [
+                ((attributes.get(key) or {}).get("numbers") or [0])[0]
+                for key in ("available_qty", "on_order", "additional_inventory")
+            ]
+            # the stock badge shows the first of these that is not 0: ready to ship now, on order, ready to ship later
+            quantity = next((int(count) for count in counts if count), None)
+            if quantity:
+                stock[str(meta.get("id"))] = quantity
+    return stock
+
+
 def parse_search(response: ScrapeApiResponse) -> Dict:
     sel = response.selector
     html = response.content
+    # the stock badges sometimes stay "pending" and show no numbers: the page's own product list request has them
+    list_stock = parse_list_stock(response)
 
     results = []
     for row in sel.css("tr.product-item"):
@@ -179,6 +205,12 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
         price_text = " ".join(row.css(".product-price li:first-child ::text").getall())
         price_match = re.search(r"[\d,]+\.\d+", price_text)
         stock_number_text = row.css(".stock-badge__detail-number::text").get()
+        stock_quantity = int(stock_number_text.replace(",", "")) if stock_number_text else None
+        availability = row.css(".stock-badge__label::text").get()
+        pending = row.css(".stock-badge--experiment-pending")
+        # a pending badge shows no number; an unavailable or discontinued product has none to show anyway
+        if pending and stock_quantity is None and availability not in ("Unavailable", "Discontinued"):
+            stock_quantity = list_stock.get(rs_stock_number)
 
         results.append(RSSearchResult(
             name=row.css(".product-item-name a::text").get(),
@@ -187,8 +219,8 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
             mpn=mpn,
             price=price_match.group(0).replace(",", "") if price_match else None,
             currency=row.css(".product-price [data-currency-code]::attr(data-currency-code)").get(),
-            availability=row.css(".stock-badge__label::text").get(),
-            stock_quantity=int(stock_number_text.replace(",", "")) if stock_number_text else None,
+            availability=availability,
+            stock_quantity=stock_quantity,
             image=row.css(".product-item-photo img::attr(src)").get(),
         ))
 
