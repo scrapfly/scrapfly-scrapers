@@ -46,6 +46,10 @@ class ProductPreview(TypedDict):
     rating_count: str
 
 
+# the "1-16 of over 20,000 results" line above the results, every search results page has it
+RESULT_INFO_XPATH = "//*[@cel_widget_id='UPPER-RESULT_INFO_BAR-0']//span/text()"
+
+
 def parse_search(result: ScrapeApiResponse) -> List[ProductPreview]:
     """Parse search result page for product previews"""
     previews = []
@@ -80,7 +84,16 @@ async def scrape_search(url: str, max_pages: Optional[int] = None) -> List[Produ
     # first, scrape the first page and find total pages:
     first_result = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
     results = parse_search(first_result)
-    _paging_meta = first_result.selector.xpath("//*[@cel_widget_id='UPPER-RESULT_INFO_BAR-0']//span/text()").get()
+    _paging_meta = first_result.selector.xpath(RESULT_INFO_XPATH).get()
+    if not _paging_meta:
+        # a search without matches has an empty result count line and fills the page with sponsored products
+        if re.search(r'"totalResultCount":\s*0\b', first_result.content):
+            log.warning(f"{url}: amazon.com found no results")
+            return []
+        # amazon sometimes answers with a short page without search results (e.g. a notice) instead of the search
+        raise ValueError(
+            f"amazon.com returned {_page_summary(first_result, 'search results')} instead of the search page {url}"
+        )
     _total_results = int(re.findall(r"(?:over\s+)?([\d,]+)\s+results", _paging_meta)[0].replace(',', ''))
     _results_per_page = int(re.findall(r"\d+-(\d+)", _paging_meta)[0])
     total_pages = math.ceil(_total_results / _results_per_page)
@@ -99,6 +112,11 @@ async def scrape_search(url: str, max_pages: Optional[int] = None) -> List[Produ
     async for result in SCRAPFLY.concurrent_scrape(other_pages):
         if isinstance(result, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {result}")
+            continue
+        # skip pages that came back as the notice page (or any page without search results)
+        if not result.selector.xpath(RESULT_INFO_XPATH).get():
+            _summary = _page_summary(result, "search results")
+            log.error(f"skipping search page {result.context['url']}: amazon.com returned {_summary}")
             continue
         results.extend(parse_search(result))
 
@@ -149,6 +167,11 @@ async def scrape_reviews(url: str) -> List[Review]:
         # an Amazon store can replace the review list with "Sign in to see customer reviews." (amazon.com since 2026-10)
         sign_in_prompt = bool(api_response.selector.css("[data-csa-c-slot-id='cm-cr-dp-sign-in-prompt']"))
         log.debug(f"review widget was not rendered, retrying ({attempt}/6)")
+    if not api_response.selector.css("#productTitle"):
+        # amazon sometimes answers with a short page without product data (e.g. a notice) instead of the product
+        raise ValueError(
+            f"{urlparse(url).netloc} returned {_page_summary(api_response)} instead of the product page {url}"
+        )
     if sign_in_prompt:
         raise ValueError(
             f"{urlparse(url).netloc} asks visitors to sign in to see customer reviews, the page lists none: {url}"
@@ -232,13 +255,13 @@ def parse_product(result) -> Product:
 NOTICE_TEXT = "Continued access by an unauthorized AI agent"
 
 
-def _page_summary(result: ScrapeApiResponse) -> str:
-    """describe the page amazon returned instead of the product: its notice page, or the page title and heading"""
+def _page_summary(result: ScrapeApiResponse, expected: str = "product data") -> str:
+    """describe the page amazon returned instead of the expected one: its notice page, or the page title and heading"""
     if NOTICE_TEXT in result.content:
         return 'its "unauthorized AI agent" notice page'
     title = result.selector.css("title::text").get("").strip()
     heading = result.selector.css("h1::text, h4::text").get("").strip()
-    return f"a page without product data ({title!r} {heading!r})"
+    return f"a page without {expected} ({title!r} {heading!r})"
 
 
 async def scrape_product(url: str) -> List[Product]:
