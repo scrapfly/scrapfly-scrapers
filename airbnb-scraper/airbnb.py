@@ -174,7 +174,8 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
     node = pdp_data["data"]["node"]
     pdp = node["pdpPresentation"]
     sections = pdp_data["data"]["presentation"]["stayProductDetailPage"]["sections"]
-    sharing = sections["metadata"]["sharingConfig"]
+    # some pages leave the sharing data out of the page metadata; the listing's own copy has the same property type
+    sharing = sections["metadata"].get("sharingConfig") or pdp["sharingConfig"]
 
     # homes carry {"content": {"localizedString": ...}}, hotel listings a plain {"text": ...}
     title = pdp["title"]["content"]["localizedString"] if "content" in pdp["title"] else pdp["title"]["text"]
