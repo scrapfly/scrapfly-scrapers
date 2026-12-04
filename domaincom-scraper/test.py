@@ -21,9 +21,10 @@ def validate_or_fail(item, validator):
         )
 
 
+# a listed property (the page of a listing that is for sale or rent)
 property_schema = {
     "listingId": {"type": "integer", "nullable": True},
-    "listingUrl": {"type": "string", "minlength": 1},
+    "listingUrl": {"type": "string", "minlength": 1, "required": True},
     "unitNumber": {"type": "string", "nullable": True},
     "street": {"type": "string", "nullable": True},
     "suburb": {
@@ -78,6 +79,17 @@ property_schema = {
         },
         "nullable": True,
     },
+}
+
+# a "property-profile" page (e.g. a sold property) has a smaller dataset
+property_profile_schema = {
+    "propertyId": {"type": "string", "minlength": 1, "required": True},
+    "unitNumber": {"type": "string", "nullable": True},
+    "streetNumber": {"type": "string", "nullable": True},
+    "suburb": {"type": "dict", "nullable": True},
+    "postcode": {"type": "string", "nullable": True},
+    "gallery": {"type": "list", "schema": {"type": "string"}, "nullable": True},
+    "url": {"type": "string", "minlength": 1, "required": True},
 }
 
 
@@ -139,8 +151,10 @@ async def test_properties_scraping():
         ]
     )
     validator = Validator(property_schema, allow_unknown=True)
-    # for item in properties_data:
-    validate_or_fail(properties_data[0], validator)
+    profile_validator = Validator(property_profile_schema, allow_unknown=True)
+    for item in properties_data:
+        # property pages come in two shapes: listed properties and property profiles
+        validate_or_fail(item, profile_validator if "propertyId" in item else validator)
     assert len(properties_data) >= 1
     if os.getenv("SAVE_TEST_RESULTS") == "true":
         (Path(__file__).parent / 'results/properties.json').write_text(json.dumps(properties_data, indent=2, ensure_ascii=False))
