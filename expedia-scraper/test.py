@@ -7,6 +7,9 @@ import expedia
 
 TODAY = datetime.now().strftime("%Y-%m-%d")
 WEEK_FROM_NOW = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%d")
+# same-day flight searches return no results late in the day (all departures gone), so flights leave tomorrow
+TOMORROW = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+WEEK_FROM_TOMORROW = (datetime.now() + timedelta(days=8)).strftime("%Y-%m-%d")
 
 hotel_schema = {
     "hotel_id": {"type": "string", "nullable": True},
@@ -55,8 +58,8 @@ async def test_scrape_flight_search():
     flights = await expedia.scrape_flight_search(
         origin="JFK",
         destination="LAX",
-        departure_date=TODAY,
-        return_date=WEEK_FROM_NOW,
+        departure_date=TOMORROW,
+        return_date=WEEK_FROM_TOMORROW,
         max_pages=2,
     )
     validator = Validator(flight_schema, allow_unknown=True)

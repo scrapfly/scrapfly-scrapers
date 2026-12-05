@@ -135,7 +135,7 @@ async def test_search_scraping():
 @pytest.mark.asyncio
 @pytest.mark.flaky(reruns=3, reruns_delay=30)
 async def test_review_scraping():
-    result = await aliexpress.scrape_product_reviews("1005006717259012", max_scrape_pages=2)
+    result = await aliexpress.scrape_product_reviews("1005006894201255", max_scrape_pages=2)
     assert len(result["reviews"]) > 30
     validator = Validator(review_schema, allow_unknown=True)
     validate_or_fail(result, validator)
