@@ -9,7 +9,7 @@ import os
 import re
 from typing import Callable, Dict, List, Literal, Optional
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -157,13 +157,23 @@ def parse_subreddit(response: ScrapeApiResponse) -> Dict:
     }
 
 
+async def scrape_waiting_for(url: str, selector: str, attempts: int = 3) -> ScrapeApiResponse:
+    """scrape a page once it shows the given element, again when the element did not show within the wait: some loads
+    of reddit render their posts later than the wait lasts"""
+    for attempt in range(attempts):
+        try:
+            return await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG, wait_for_selector=selector))
+        except ScrapflyError as e:
+            if attempt + 1 == attempts or e.code != "ERR::SCRAPE::DOM_SELECTOR_NOT_FOUND":
+                raise
+            log.warning(f"{selector} did not show on {url} in time (attempt {attempt + 1}), scraping it again")
+
+
 async def scrape_subreddit(subreddit_id: str, max_pages: int = None) -> Dict:
     """scrape posts from a subreddit"""
     log.info("scraping subreddit r/{}", subreddit_id)
     url = f"{REDDIT_URL}/r/{subreddit_id}/"
-    response = await SCRAPFLY.async_scrape(
-        ScrapeConfig(url, **BASE_CONFIG, wait_for_selector="//article[@data-post-id]")
-    )
+    response = await scrape_waiting_for(url, "//article[@data-post-id]")
     data = parse_subreddit(response)
     subreddit_data = {"info": data["info"], "posts": data["post_data"]}
     cursor = data["cursor"]
