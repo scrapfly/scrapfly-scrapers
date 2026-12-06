@@ -236,20 +236,26 @@ def parse_event(response: ScrapeApiResponse) -> List[Dict]:
     return parsed_events
 
 
-async def scrape_facebook_events(event_name: str = "New York, NY") -> List[Dict]:
+async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int = 3) -> List[Dict]:
     log.info(f"scraping Facebook Events for event: {event_name}")
 
     # build events URL with location
     url = f"https://www.facebook.com/events/search?q={quote(event_name)}"
-    result = await SCRAPFLY.async_scrape(
-        ScrapeConfig(
-            url=url,
-            **BASE_CONFIG,
+    for attempt in range(attempts):
+        result = await SCRAPFLY.async_scrape(
+            ScrapeConfig(
+                url=url,
+                **BASE_CONFIG,
+            )
         )
-    )
 
-    # Parse events from the response
-    events = parse_event(result)
+        # Parse events from the response
+        events = parse_event(result)
+        # facebook sometimes answers a search with its "We didn't find any results" page, though the next load of the
+        # same search finds events
+        if events or "find any results" not in result.content or attempt + 1 == attempts:
+            break
+        log.warning(f"facebook answered the search with its no-results page (attempt {attempt + 1}), retrying")
 
     # facebook does not always send the event details (date, place) with the search results,
     # in that case they are read from each event's own page
