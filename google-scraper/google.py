@@ -7,9 +7,10 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 
 import os
 import re
+import json
 import operator
 from datetime import datetime, timezone
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import parse_qs, quote, urljoin, urlparse
 from loguru import logger as log
 from typing import Dict, List, TypedDict
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
@@ -180,8 +181,40 @@ def parse_keywords(response: ScrapeApiResponse) -> List[str]:
                 related_search.append(text)
 
 
+    if not related_search:
+        related_search = parse_related_suggestions(response)
+
     people_ask_for = [question.strip() for question in selector.css(".related-question-pair .CSkcDe::text").getall() if question.strip()]
     return {"related_search": related_search, "people_ask_for": people_ask_for}
+
+
+def parse_related_suggestions(response: ScrapeApiResponse) -> List[str]:
+    """parse the searches related to the query from the suggestions the page's search box loads for it.
+    Some result pages have no "People also search for" block, but every page asks /complete/s for these
+    (an empty q, pq the query just searched)"""
+    related_search = []
+    for xhr in response.scrape_result.get("browser_data", {}).get("xhr_call", []):
+        url = xhr.get("url", "")
+        # some background calls are recorded without a body (None)
+        body = ((xhr.get("response") or {}).get("body") or "").strip()
+        params = parse_qs(urlparse(url).query, keep_blank_values=True)
+        if "/complete/s" not in url or params.get("q", [""])[0] or "pq" not in params or not body:
+            continue
+        try:
+            # the answer starts with a line that keeps it from being run as a script: )]}'
+            suggestions = json.loads(body.split("\n", 1)[1])[0]
+        except (IndexError, TypeError, ValueError):
+            continue
+        for suggestion in suggestions:
+            # zl 90000 marks a search related to the query; the others are trending searches
+            if not isinstance(suggestion, list) or len(suggestion) < 4 or not isinstance(suggestion[3], dict):
+                continue
+            if suggestion[3].get("zl") != 90000:
+                continue
+            text = re.sub(r"<[^>]+>", "", str(suggestion[0])).strip()
+            if len(text.split()) > 2 and text not in related_search:
+                related_search.append(text)
+    return related_search
 
 
 EXTRACTION_PROMPT = (
