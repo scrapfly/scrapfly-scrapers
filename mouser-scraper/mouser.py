@@ -236,6 +236,28 @@ def parse_search(result: ScrapeApiResponse) -> MouserSearch:
     return data
 
 
+async def scrape_first_search_page(base_url: str, attempts: int = 3) -> ScrapeApiResponse:
+    """scrape the first search page, again when the scrape failed in a way Scrapfly says can be retried (a scrape
+    that ran out of time on the protected site) or when the site sent the search elsewhere: the results of the
+    other pages depend on it"""
+    for attempt in range(attempts):
+        last = attempt + 1 == attempts
+        try:
+            response = await SCRAPFLY.async_scrape(ScrapeConfig(base_url, **BASE_CONFIG))
+        except ScrapflyError as e:
+            if last or not e.is_retryable:
+                raise
+            log.warning(f"the first search page could not be scraped (attempt {attempt + 1}): {e.message}")
+            continue
+        final_url = response.context["url"]
+        if "q=" in final_url:
+            return response
+        # sometimes the search is sent to the home page of another store, without the search results
+        if last:
+            raise ValueError(f"mouser.com sent the search to {final_url} instead of the results: {base_url}")
+        log.warning(f"mouser.com sent the search to {final_url} (attempt {attempt + 1}), retrying")
+
+
 async def scrape_search(query: str, max_pages: int = 3, scrape_all_pages: bool = False) -> MouserSearch:
     """
     Scrape Mouser search pages for product listings
@@ -247,13 +269,8 @@ async def scrape_search(query: str, max_pages: int = 3, scrape_all_pages: bool =
     encoded_query = urllib.parse.quote(query)
     base_url = f"https://www.mouser.com/c/?q={encoded_query}"
     log.info(f"Scraping base url {base_url}")
-    
-    first_page = await SCRAPFLY.async_scrape(ScrapeConfig(base_url, **BASE_CONFIG))
-    final_url = first_page.context["url"]
-    if "q=" not in final_url:
-        # sometimes the search is sent to the home page of another store, without the search results
-        raise ValueError(f"mouser.com sent the search to {final_url} instead of the results: {base_url}")
 
+    first_page = await scrape_first_search_page(base_url)
     first_page_data = parse_search(first_page)
     search_results = first_page_data["products"]
     total_pages = first_page_data["total_pages"]
