@@ -392,11 +392,12 @@ async def scrape_price_history(id: str, period: PeriodType, site_id=1) -> Idealo
     url = f"{BASE_URL}/preisvergleich/OffersOfProduct/{id}.html"
     history_url = f"{BASE_URL}/price-chart/sites/{site_id}/products/{id}/history?period={period}"
     log.info(f"scraping price history API {history_url}")
+    # idealo answers the price history API with a 404 to a request that does not come from a browser
     response = await scrape_with_retry(
         ScrapeConfig(
             history_url,
             headers={"accept": "application/json", "referer": url},
-            **{**BASE_CONFIG, "render_js": False},
+            **BASE_CONFIG,
         )
     )
     price_history = parse_price_history(response, id, period)
