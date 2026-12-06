@@ -188,10 +188,39 @@ async def scrape_app_metadata(app_id: str, country: str = "us") -> Dict:
     return metadata
 
 
-async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None) -> List[Dict]:
-    """scrape app reviews via the iTunes customer reviews RSS feed"""
-    pages = min(max_pages or 10, 10)
+def parse_reviews_from_page(response: ScrapeApiResponse) -> List[Dict]:
+    """fallback parser: read the reviews the apps.apple.com reviews page shows, from its serialized-server-data JSON.
 
+    Used when the iTunes reviews feed answers empty. The page shows fewer reviews than the feed, without the app
+    version, the votes or the reviewer's link.
+    """
+    script = response.selector.css("script#serialized-server-data::text").get()
+    data = json.loads(script) if script else {}
+    reviews = []
+    for page in data.get("data") or []:
+        shelves = ((page.get("data") or {}).get("shelfMapping") or {})
+        for item in (shelves.get("allProductReviews") or {}).get("items") or []:
+            review = item.get("review") or {}
+            if review.get("$kind") != "Review" or not review.get("id"):
+                continue
+            reviews.append({
+                "reviewId": str(review["id"]),
+                "userName": review.get("reviewerName"),
+                "userUrl": None,
+                "title": review.get("title"),
+                "content": review.get("contents"),
+                "score": review.get("rating"),
+                "version": None,
+                "voteSum": None,
+                "voteCount": None,
+                "updated": review.get("date"),
+                "url": None,
+            })
+    return reviews
+
+
+async def scrape_review_feed(app_id: str, country: str, pages: int) -> List[Dict]:
+    """scrape the pages of the iTunes customer reviews RSS feed"""
     to_scrape = [
         ScrapeConfig(
             url=f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json",
@@ -206,6 +235,27 @@ async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None
             log.error(f"skipping a page that could not be scraped: {response}")
             continue
         reviews.extend(parse_reviews(response))
+    return reviews
+
+
+async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None, attempts: int = 3) -> List[Dict]:
+    """scrape app reviews via the iTunes customer reviews RSS feed"""
+    pages = min(max_pages or 10, 10)
+
+    reviews = []
+    for attempt in range(attempts):
+        reviews = await scrape_review_feed(app_id, country, pages)
+        if reviews:
+            break
+        # Apple answers the feed empty to some of the requests, at times to every one of them for hours
+        log.info("the iTunes reviews feed answered empty for {} (attempt {})", app_id, attempt + 1)
+
+    if not reviews:
+        # the app's reviews page shows some of them
+        log.info("the iTunes reviews feed has no reviews for {}, falling back to apps.apple.com", app_id)
+        page_url = f"https://apps.apple.com/{country}/app/id{app_id}?see-all=reviews"
+        response = await SCRAPFLY.async_scrape(ScrapeConfig(page_url, **BASE_CONFIG))
+        reviews = parse_reviews_from_page(response)
 
     log.success("scraped {} reviews for {}", len(reviews), app_id)
     return reviews
