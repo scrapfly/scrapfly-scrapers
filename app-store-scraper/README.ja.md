@@ -19,7 +19,7 @@ apps.apple.com と itunes.apple.com（Apple App Store）のアプリデータを
 ## 関数
 
 - `scrape_app_metadata(app_id, country='us')` → `Dict`: scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page
-- `scrape_reviews(app_id, country='us', max_pages=None, attempts=3)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
+- `scrape_reviews(app_id, country='us', max_pages=None)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
 
 関数は `async` です。`asyncio.run(...)` で実行するか、`await` してください。
 

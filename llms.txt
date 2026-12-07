@@ -57,7 +57,7 @@ Each entry: the folder, its scrape guide, its sample output and its public funct
   - `scrape_product(url)`: scrape Amazon.com product
 - **App Store** (`app-store-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/app-store-scraper) | sample output: [App metadata](https://github.com/scrapfly/scrapfly-scrapers/blob/main/app-store-scraper/results/app_metadata.json), [Reviews](https://github.com/scrapfly/scrapfly-scrapers/blob/main/app-store-scraper/results/reviews.json)
   - `scrape_app_metadata(app_id, country='us')`: scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page
-  - `scrape_reviews(app_id, country='us', max_pages=None, attempts=3)`: scrape app reviews via the iTunes customer reviews RSS feed
+  - `scrape_reviews(app_id, country='us', max_pages=None)`: scrape app reviews via the iTunes customer reviews RSS feed
 - **AutoScout24.com** (`autoscout24-scraper/`): [code](https://github.com/scrapfly/scrapfly-scrapers/tree/main/autoscout24-scraper) | guide: [How to Scrape AutoScout24 in 2026](https://scrapfly.io/blog/posts/how-to-scrape-autoscout24) | sample output: [Car details](https://github.com/scrapfly/scrapfly-scrapers/blob/main/autoscout24-scraper/results/car_details.json), [Listings](https://github.com/scrapfly/scrapfly-scrapers/blob/main/autoscout24-scraper/results/listings.json)
   - `scrape_listings(url, max_pages=3)`: Scrape car listings from AutoScout24 search/category page (with pagination)
   - `scrape_car_details(urls)`: Scrape detailed car information from car page

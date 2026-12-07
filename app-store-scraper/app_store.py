@@ -4,10 +4,13 @@ This is an example web scraper for Apple App Store (apps.apple.com, itunes.apple
 To run this scraper set env variable $SCRAPFLY_KEY with your scrapfly API key:
 $ export SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 """
+import asyncio
 import json
 import os
 import re
+from datetime import datetime
 from typing import Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
@@ -18,6 +21,12 @@ BASE_CONFIG = {
     "unblocker": True,
     "country": "US",
 }
+
+# requests of page 1 of the iTunes reviews feed when it answers empty, and the base delay between them (seconds)
+_REVIEW_FEED_ATTEMPTS = 3
+_REVIEW_FEED_RETRY_DELAY = 5
+# the iTunes reviews feed dates its reviews in Apple's (Cupertino) time
+_FEED_TIMEZONE = ZoneInfo("America/Los_Angeles")
 
 
 def _label(entry: Dict, key: str) -> Optional[str]:
@@ -188,71 +197,111 @@ async def scrape_app_metadata(app_id: str, country: str = "us") -> Dict:
     return metadata
 
 
-def parse_reviews_from_page(response: ScrapeApiResponse) -> List[Dict]:
-    """fallback parser: read the reviews the apps.apple.com reviews page shows, from its serialized-server-data JSON.
+def _feed_date(value: Optional[str]) -> Optional[str]:
+    """turn the page's UTC date ("2025-03-28T21:44:08.000Z") into the feed's form ("2025-03-28T14:44:08-07:00")"""
+    if not value:
+        return value
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        log.warning("unexpected review date format on apps.apple.com: {}", value)
+        return value
+    return moment.astimezone(_FEED_TIMEZONE).isoformat(timespec="seconds")
 
-    Used when the iTunes reviews feed answers empty. The page shows fewer reviews than the feed, without the app
-    version, the votes or the reviewer's link.
+
+def parse_reviews_from_page(response: ScrapeApiResponse) -> List[Dict]:
+    """fallback parser: read the reviews the apps.apple.com reviews page shows, from its serialized-server-data JSON
+    (data[].data.shelfMapping.allProductReviews.items[].review).
+
+    Used when the iTunes reviews feed answers empty. The page shows fewer reviews than the feed, and does not publish
+    the app version, the votes or the reviewer's link: those fields (version, voteSum, voteCount, userUrl, url) are
+    None in the records it returns.
     """
     script = response.selector.css("script#serialized-server-data::text").get()
-    data = json.loads(script) if script else {}
+    if not script:
+        raise ValueError("No serialized-server-data script on the apps.apple.com reviews page")
+    data = json.loads(script)
+    pages = data.get("data") if isinstance(data, dict) else None
+    if not isinstance(pages, list):
+        raise ValueError("Unexpected serialized-server-data shape on the apps.apple.com reviews page")
+
     reviews = []
-    for page in data.get("data") or []:
-        shelves = ((page.get("data") or {}).get("shelfMapping") or {})
-        for item in (shelves.get("allProductReviews") or {}).get("items") or []:
-            review = item.get("review") or {}
-            if review.get("$kind") != "Review" or not review.get("id"):
+    shelf_found = False
+    for page in pages:
+        page_data = page.get("data") if isinstance(page, dict) else None
+        shelves = page_data.get("shelfMapping") if isinstance(page_data, dict) else None
+        shelf = shelves.get("allProductReviews") if isinstance(shelves, dict) else None
+        if not isinstance(shelf, dict):
+            continue
+        shelf_found = True
+        for item in shelf.get("items") or []:
+            review = item.get("review") if isinstance(item, dict) else None
+            if not isinstance(review, dict) or review.get("$kind") != "Review" or not review.get("id"):
                 continue
+            rating = review.get("rating")
             reviews.append({
                 "reviewId": str(review["id"]),
                 "userName": review.get("reviewerName"),
                 "userUrl": None,
                 "title": review.get("title"),
                 "content": review.get("contents"),
-                "score": review.get("rating"),
+                "score": int(rating) if rating is not None else None,
                 "version": None,
                 "voteSum": None,
                 "voteCount": None,
-                "updated": review.get("date"),
+                "updated": _feed_date(review.get("date")),
                 "url": None,
             })
+    if not shelf_found:
+        log.warning("no allProductReviews shelf on the apps.apple.com reviews page")
     return reviews
 
 
-async def _scrape_review_feed(app_id: str, country: str, pages: int) -> List[Dict]:
-    """scrape the pages of the iTunes customer reviews RSS feed"""
-    to_scrape = [
-        ScrapeConfig(
-            url=f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json",
-            **BASE_CONFIG,
-        )
-        for page in range(1, pages + 1)
-    ]
+def _review_feed_config(app_id: str, country: str, page: int, use_cache: bool = True) -> ScrapeConfig:
+    config = BASE_CONFIG if use_cache else {**BASE_CONFIG, "cache": False}
+    return ScrapeConfig(
+        url=f"https://itunes.apple.com/{country}/rss/customerreviews/page={page}/id={app_id}/sortby=mostrecent/json",
+        **config,
+    )
 
-    reviews = []
-    async for response in SCRAPFLY.concurrent_scrape(to_scrape):
-        if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
-            log.error(f"skipping a page that could not be scraped: {response}")
+
+async def _scrape_first_feed_page(app_id: str, country: str) -> List[Dict]:
+    """scrape page 1 of the iTunes reviews feed, retrying it alone when it answers empty or fails in a retryable way.
+    Apple answers the feed empty to some of the requests, at times to every one of them for hours."""
+    for attempt in range(_REVIEW_FEED_ATTEMPTS):
+        if attempt:
+            await asyncio.sleep(_REVIEW_FEED_RETRY_DELAY * attempt)
+        try:
+            # retries skip the cache: a cached empty answer would come back every time
+            response = await SCRAPFLY.async_scrape(_review_feed_config(app_id, country, 1, use_cache=attempt == 0))
+        except ScrapflyError as error:
+            if not error.is_retryable:
+                raise
+            log.warning("the iTunes reviews feed failed for {} (attempt {}): {}", app_id, attempt + 1, error)
             continue
-        reviews.extend(parse_reviews(response))
-    return reviews
+        reviews = parse_reviews(response)
+        if reviews:
+            return reviews
+        log.info("the iTunes reviews feed answered empty for {} (attempt {})", app_id, attempt + 1)
+    return []
 
 
-async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None, attempts: int = 3) -> List[Dict]:
+async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None) -> List[Dict]:
     """scrape app reviews via the iTunes customer reviews RSS feed"""
     pages = min(max_pages or 10, 10)
 
-    reviews = []
-    for attempt in range(attempts):
-        reviews = await _scrape_review_feed(app_id, country, pages)
-        if reviews:
-            break
-        # Apple answers the feed empty to some of the requests, at times to every one of them for hours
-        log.info("the iTunes reviews feed answered empty for {} (attempt {})", app_id, attempt + 1)
+    reviews = await _scrape_first_feed_page(app_id, country)
+    if reviews and pages > 1:
+        to_scrape = [_review_feed_config(app_id, country, page) for page in range(2, pages + 1)]
+        async for response in SCRAPFLY.concurrent_scrape(to_scrape):
+            if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
+                log.error(f"skipping a page that could not be scraped: {response}")
+                continue
+            reviews.extend(parse_reviews(response))
 
     if not reviews:
-        # the app's reviews page shows some of them
-        log.info("the iTunes reviews feed has no reviews for {}, falling back to apps.apple.com", app_id)
+        # the app's reviews page shows some of them, without version, votes and links (those fields are None)
+        log.warning("the iTunes reviews feed has no reviews for {}, falling back to apps.apple.com (partial records)", app_id)
         page_url = f"https://apps.apple.com/{country}/app/id{app_id}?see-all=reviews"
         response = await SCRAPFLY.async_scrape(ScrapeConfig(page_url, **BASE_CONFIG))
         reviews = parse_reviews_from_page(response)
