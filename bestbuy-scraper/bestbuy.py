@@ -133,20 +133,24 @@ async def scrape_products(urls: List[str], max_review_pages: int = 1) -> List[Di
 
 
 def search_page_documents(response: ScrapeApiResponse) -> List[tuple]:
-    """(sku, product data) of the page's search results, in the grid's order, from the search answer embedded in the
-    page: it lists every card of the page, even when the page failed to render them (its error page)"""
-    documents = []
+    """(sku, product data) of the page's cards in the grid's order, from the search answer embedded in the page: it
+    lists every card of the page, even when the page failed to render them (its error page)"""
+    documents, primary_sku = [], None
     for script_text in response.selector.xpath("//script[contains(text(),'numFound')]/text()").getall():
         json_data = extract_json(script_text) or {}
         for event in json_data.get("events", []):
             search = _extract_nested(event, ["value", "data", "search"])
             if not search:
                 continue
+            primary_sku = primary_sku or (search.get("primaryDocument") or {}).get("skuId")
             for placement in (search.get("withBestMedia") or {}).get("placements") or []:
                 for document in (placement.get("documentsGridView") or {}).get("sponsoredDocuments") or []:
                     product = document.get("product") or {}
                     if product.get("skuId") and product["skuId"] not in [sku for sku, _ in documents]:
                         documents.append((product["skuId"], product))
+    # the grid's first card, if the placement misses it: the sku only (its data there is partial), the API completes it
+    if primary_sku and primary_sku not in [sku for sku, _ in documents]:
+        documents.insert(0, (primary_sku, {"skuId": primary_sku}))
     return documents
 
 
@@ -156,7 +160,18 @@ SEARCH_PRODUCT_FIELDS = (
 )
 
 
-async def _scrape_search_products(skus: List[str], attempts: int = 4) -> Dict:
+RETRYABLE_ERROR_CODES = {"ERR::SCRAPE::UPSTREAM_WEBSITE_ERROR", "ERR::THROTTLE::MAX_CONCURRENT_REQUEST_EXCEEDED"}
+
+
+async def _retry_after(error: ScrapflyError, attempt: int, attempts: int) -> bool:
+    """wait before another try when one can fix the error (a transient one, not a quota, key or config error)"""
+    if attempt + 1 == attempts or not (error.is_retryable or error.code in RETRYABLE_ERROR_CODES):
+        return False
+    await asyncio.sleep(error.retry_delay or 2 * (attempt + 1))
+    return True
+
+
+async def _scrape_search_products(skus: List[str], attempts: int = 2) -> Dict:
     """product data (name, url, price, rating) by sku from bestbuy's graphql API, for the search cards whose data the
     page could not load itself (the site refuses the page's own API calls in most browser sessions)"""
     skus = [sku for sku in skus if re.fullmatch(r"\d+", sku or "")]
@@ -177,11 +192,17 @@ async def _scrape_search_products(skus: List[str], attempts: int = 4) -> Dict:
                     country="US",
                 )
             )
-            data = json.loads(response.scrape_result["content"]).get("data") or {}
-            return {product["skuId"]: product for product in data.values() if product and product.get("skuId")}
-        except (ScrapflyError, json.JSONDecodeError) as e:
+        except ScrapflyError as e:
             log.warning(f"could not get the search products' data from the API (attempt {attempt + 1}): {e}")
-    return {}
+            if await _retry_after(e, attempt, attempts):
+                continue
+            return {}
+        try:  # a non-JSON answer (a block page) would come back the same way: no retry
+            data = json.loads(response.scrape_result["content"]).get("data") or {}
+        except json.JSONDecodeError as e:
+            log.warning(f"the search products' API did not answer JSON: {e}")
+            return {}
+        return {product["skuId"]: product for product in data.values() if product and product.get("skuId")}
 
 
 def search_products_data(response: ScrapeApiResponse):
@@ -210,8 +231,7 @@ def search_products_data(response: ScrapeApiResponse):
 
 
 def parse_search(response: ScrapeApiResponse, products_data: Dict = None):
-    """parse search data from search pages; products_data: product data by sku from the API for the cards the page
-    could not load"""
+    """parse search data from search pages; products_data: the API's product data by sku for the cards not loaded"""
     selector = response.selector
     data = []
     # the cards render in stages (shell, then name, then price) and some are still bare when the page is captured:
@@ -223,8 +243,7 @@ def parse_search(response: ScrapeApiResponse, products_data: Dict = None):
     cards = [(item.xpath("@data-testid").get(), item) for item in selector.css(".product-grid-view-container li")]
     if not cards:
         # the page showed its error page instead of the grid: its embedded search answer still lists the cards
-        empty = Selector(text="<html></html>")
-        cards = [(sku, empty) for sku, _ in search_page_documents(response)]
+        cards = [(sku, Selector(text="<html></html>")) for sku, _ in search_page_documents(response)]
 
     for sku, item in cards:
         if item.css(".a-skeleton-shimmer").get() and sku not in products:
@@ -261,13 +280,17 @@ def parse_search(response: ScrapeApiResponse, products_data: Dict = None):
                 rating = m.group(1)
                 rating_count = int(m.group(2).replace(',', ''))
         review_info = product.get("reviewInfo") or {}
-        if rating is None and review_info.get("averageRating") is not None:
+        # an unreviewed product has averageRating 0 in the API: unrated (None), like its rendered card
+        if rating is None and review_info.get("reviewCount") and review_info.get("averageRating") is not None:
             rating = str(review_info["averageRating"])
-            rating_count = review_info.get("reviewCount") or 0
+            rating_count = review_info["reviewCount"]
 
         images = item.css("img[data-testid='product-image']::attr(srcset)").getall()
-        if not images and (product.get("primaryImage") or {}).get("piscesHref"):
-            images = [product["primaryImage"]["piscesHref"]]
+        href = (product.get("primaryImage") or {}).get("piscesHref")
+        if not images and href:  # the same srcset form as the rendered cards' images
+            images = [
+                f"{href};maxHeight=256;maxWidth=384?format=webp 1x, {href};maxHeight=427;maxWidth=640?format=webp 2x"
+            ]
 
         if name and sku and price:
             data.append({
@@ -329,6 +352,7 @@ async def scrape_search(search_query: str, sort: Union["-bestsellingsort", "-Bes
         ("We're unable to display products at the moment") or cards whose data never loads ("See price in cart");
         a new request gets a new session. Returns the most complete (response, parsed data) or None"""
         best, last_error = None, None
+        api_products = {}  # the API's answers, kept across attempts: only the skus still missing are requested
         for attempt in range(attempts):
             try:
                 response = await SCRAPFLY.async_scrape(
@@ -344,16 +368,21 @@ async def scrape_search(search_query: str, sort: Union["-bestsellingsort", "-Bes
             except ScrapflyError as e:
                 last_error = e
                 log.warning(f"search page {page_number} could not be scraped (attempt {attempt + 1}): {e}")
-                continue
-            parsed = parse_search(response)
-            page_skus = [sku for sku, _ in search_page_documents(response)]
+                if await _retry_after(e, attempt, attempts):
+                    continue
+                break
+            # the grid's cards when it rendered, else the cards its embedded search answer lists (the error page)
+            page_skus = response.selector.css(".product-grid-view-container li").xpath("@data-testid").getall()
+            page_skus = page_skus or [sku for sku, _ in search_page_documents(response)]
+            parsed = parse_search(response, api_products)
             parsed_skus = {item["sku"] for item in parsed["data"]}
-            missing = [sku for sku in page_skus if sku not in parsed_skus]
+            missing = [sku for sku in page_skus if sku not in parsed_skus and sku not in api_products]
             if missing:
-                parsed = parse_search(response, await _scrape_search_products(missing))
+                api_products.update(await _scrape_search_products(missing))
+                parsed = parse_search(response, api_products)
             if best is None or len(parsed["data"]) > len(best[1]["data"]):
                 best = (response, parsed)
-            cards = len(page_skus) or len(response.selector.css(".product-grid-view-container li"))
+            cards = len(page_skus)
             degraded = len(parsed["data"]) * 2 < cards or (not parsed["data"] and bool(response.selector.css(error_selector).get()))
             if not degraded:
                 break
@@ -384,8 +413,16 @@ async def scrape_search(search_query: str, sort: Union["-bestsellingsort", "-Bes
         total_pages = max_pages
 
     log.info(f"scraping search pagination, {total_pages - 1} more pages")
-    # scrape the remaining pages concurrently
-    pages = await asyncio.gather(*[scrape_search_page(page_number) for page_number in range(2, total_pages + 1)])
+    # scrape the remaining pages concurrently, within the client's concurrency limit (as concurrent_scrape does)
+    concurrency = asyncio.Semaphore(SCRAPFLY.max_concurrency or 1)
+
+    async def scrape_search_page_limited(page_number: int):
+        async with concurrency:
+            return await scrape_search_page(page_number)
+
+    pages = await asyncio.gather(
+        *[scrape_search_page_limited(page_number) for page_number in range(2, total_pages + 1)]
+    )
     for page in pages:
         if page is None:
             log.error("skipping a page that could not be scraped")
