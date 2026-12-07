@@ -79,6 +79,6 @@ poetry run python run.py                  # サンプルのスクレイピング
 poetry run pytest test.py                 # このスクレイパーのテスト
 ```
 
-テスト：`test_review_scraping`, `test_search_scraping`, `test_alternative_scraping`。1 つだけ実行するには `poetry run pytest test.py -k <test>` を使います。 `run.py` とテストは実際のウェブサイトをスクレイピングするため、Scrapfly のクレジットを消費します。
+テスト：`test_review_scraping`, `test_search_total_pages_stop_at_the_last_page_link`, `test_search_scraping`, `test_alternative_scraping`。1 つだけ実行するには `poetry run pytest test.py -k <test>` を使います。 `run.py` とテストは実際のウェブサイトをスクレイピングするため、Scrapfly のクレジットを消費します。
 
 関連：[すべてのスクレイパー](../docs/README.ja.md) · AI エージェント向けの [llms.txt](../llms.txt)

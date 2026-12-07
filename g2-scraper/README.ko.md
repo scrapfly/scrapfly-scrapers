@@ -79,6 +79,6 @@ poetry run python run.py                  # 예제 스크레이핑, 출력은 ./
 poetry run pytest test.py                 # 이 스크레이퍼의 테스트
 ```
 
-테스트: `test_review_scraping`, `test_search_scraping`, `test_alternative_scraping`. 하나만 실행하려면 `poetry run pytest test.py -k <test>`를 사용하세요. `run.py`와 테스트는 실제 웹사이트를 스크레이핑하므로 Scrapfly 크레딧을 사용합니다.
+테스트: `test_review_scraping`, `test_search_total_pages_stop_at_the_last_page_link`, `test_search_scraping`, `test_alternative_scraping`. 하나만 실행하려면 `poetry run pytest test.py -k <test>`를 사용하세요. `run.py`와 테스트는 실제 웹사이트를 스크레이핑하므로 Scrapfly 크레딧을 사용합니다.
 
 더 보기: [모든 스크레이퍼](../docs/README.ko.md) · AI 에이전트용 [llms.txt](../llms.txt)

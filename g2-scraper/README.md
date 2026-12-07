@@ -79,6 +79,6 @@ poetry run python run.py                  # example scrape, saves its output in 
 poetry run pytest test.py                 # the tests of this scraper
 ```
 
-Tests: `test_review_scraping`, `test_search_scraping`, `test_alternative_scraping`; run one with `poetry run pytest test.py -k <test>`. `run.py` and the tests scrape the live website, so they use Scrapfly credits.
+Tests: `test_review_scraping`, `test_search_total_pages_stop_at_the_last_page_link`, `test_search_scraping`, `test_alternative_scraping`; run one with `poetry run pytest test.py -k <test>`. `run.py` and the tests scrape the live website, so they use Scrapfly credits.
 
 More: [all scrapers](../README.md) · [llms.txt](../llms.txt) for AI agents

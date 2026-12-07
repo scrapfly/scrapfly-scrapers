@@ -79,6 +79,6 @@ poetry run python run.py                  # 示例抓取，结果保存在 ./res
 poetry run pytest test.py                 # 运行该爬虫的测试
 ```
 
-测试：`test_review_scraping`, `test_search_scraping`, `test_alternative_scraping`；使用 `poetry run pytest test.py -k <test>` 运行单个测试。 `run.py` 和测试会抓取真实网站，因此会消耗 Scrapfly 积分。
+测试：`test_review_scraping`, `test_search_total_pages_stop_at_the_last_page_link`, `test_search_scraping`, `test_alternative_scraping`；使用 `poetry run pytest test.py -k <test>` 运行单个测试。 `run.py` 和测试会抓取真实网站，因此会消耗 Scrapfly 积分。
 
 更多：[所有爬虫](../docs/README.zh-CN.md) · 面向 AI 代理的 [llms.txt](../llms.txt)
