@@ -23,6 +23,7 @@
 
 - `scrape_sitemaps(url)` → `List[str]`: scrape link data from bestbuy sitemap
 - `scrape_products(urls, max_review_pages=1)` → `List[Dict]`: scrapy product data from bestbuy product pages
+- `scrape_search_products(skus, attempts=4)` → `Dict`: product data (name, url, price, rating) by sku from bestbuy's graphql API, for the search cards whose data the page could not load itself (the site refuses the page's own API calls in most browser sessions)
 - `scrape_search(search_query, sort=None, max_pages=None)`: scrape search data from bestbuy search
 - `scrape_reviews(skuid, max_pages=None)` → `List[Dict]`: scrape review data from the reviews API
 

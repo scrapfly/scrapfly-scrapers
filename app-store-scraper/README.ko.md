@@ -19,7 +19,8 @@ apps.apple.com과 itunes.apple.com(Apple App Store)의 앱 데이터 수집용 �
 ## 함수
 
 - `scrape_app_metadata(app_id, country='us')` → `Dict`: scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page
-- `scrape_reviews(app_id, country='us', max_pages=None)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
+- `scrape_review_feed(app_id, country, pages)` → `List[Dict]`: scrape the pages of the iTunes customer reviews RSS feed
+- `scrape_reviews(app_id, country='us', max_pages=None, attempts=3)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
 
 이 함수들은 `async`입니다. `asyncio.run(...)`으로 실행하거나 `await`로 호출하세요.
 
