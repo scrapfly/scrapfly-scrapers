@@ -156,7 +156,7 @@ SEARCH_PRODUCT_FIELDS = (
 )
 
 
-async def scrape_search_products(skus: List[str], attempts: int = 4) -> Dict:
+async def _scrape_search_products(skus: List[str], attempts: int = 4) -> Dict:
     """product data (name, url, price, rating) by sku from bestbuy's graphql API, for the search cards whose data the
     page could not load itself (the site refuses the page's own API calls in most browser sessions)"""
     skus = [sku for sku in skus if re.fullmatch(r"\d+", sku or "")]
@@ -350,7 +350,7 @@ async def scrape_search(search_query: str, sort: Union["-bestsellingsort", "-Bes
             parsed_skus = {item["sku"] for item in parsed["data"]}
             missing = [sku for sku in page_skus if sku not in parsed_skus]
             if missing:
-                parsed = parse_search(response, await scrape_search_products(missing))
+                parsed = parse_search(response, await _scrape_search_products(missing))
             if best is None or len(parsed["data"]) > len(best[1]["data"]):
                 best = (response, parsed)
             cards = len(page_skus) or len(response.selector.css(".product-grid-view-container li"))

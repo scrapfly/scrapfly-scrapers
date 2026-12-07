@@ -22,7 +22,6 @@
 ## Функции
 
 - `scrape_paginated(url, parse, wait_for_selector=None, max_pages=None)` → `list`: scrape a first page then follow faceplate-partial pagination
-- `scrape_waiting_for(url, selector, attempts=3)` → `ScrapeApiResponse`: scrape a page once it shows the given element, again when the element did not show within the wait: some loads of reddit render their posts later than the wait lasts
 - `scrape_subreddit(subreddit_id, max_pages=None)` → `Dict`: scrape posts from a subreddit
 - `scrape_post_comments(subreddit, post_id, sort)` → `List[Dict]`: fetch and parse one sort's worth of comments via the shreddit comments endpoint
 - `scrape_post(url, sort)` → `Dict`: scrape subreddit post and comment data

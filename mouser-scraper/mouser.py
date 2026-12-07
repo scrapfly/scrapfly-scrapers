@@ -236,7 +236,7 @@ def parse_search(result: ScrapeApiResponse) -> MouserSearch:
     return data
 
 
-async def scrape_first_search_page(base_url: str, attempts: int = 3) -> ScrapeApiResponse:
+async def _scrape_first_search_page(base_url: str, attempts: int = 3) -> ScrapeApiResponse:
     """scrape the first search page, again when the scrape failed in a way Scrapfly says can be retried (a scrape
     that ran out of time on the protected site) or when the site sent the search elsewhere: the results of the
     other pages depend on it"""
@@ -270,7 +270,7 @@ async def scrape_search(query: str, max_pages: int = 3, scrape_all_pages: bool =
     base_url = f"https://www.mouser.com/c/?q={encoded_query}"
     log.info(f"Scraping base url {base_url}")
 
-    first_page = await scrape_first_search_page(base_url)
+    first_page = await _scrape_first_search_page(base_url)
     first_page_data = parse_search(first_page)
     search_results = first_page_data["products"]
     total_pages = first_page_data["total_pages"]

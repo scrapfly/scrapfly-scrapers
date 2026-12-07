@@ -19,7 +19,6 @@
 ## 函数
 
 - `scrape_app_metadata(app_id, country='us')` → `Dict`: scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page
-- `scrape_review_feed(app_id, country, pages)` → `List[Dict]`: scrape the pages of the iTunes customer reviews RSS feed
 - `scrape_reviews(app_id, country='us', max_pages=None, attempts=3)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
 
 这些函数是 `async` 函数：请使用 `asyncio.run(...)` 运行，或使用 `await` 调用。

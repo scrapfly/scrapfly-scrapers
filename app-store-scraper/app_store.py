@@ -219,7 +219,7 @@ def parse_reviews_from_page(response: ScrapeApiResponse) -> List[Dict]:
     return reviews
 
 
-async def scrape_review_feed(app_id: str, country: str, pages: int) -> List[Dict]:
+async def _scrape_review_feed(app_id: str, country: str, pages: int) -> List[Dict]:
     """scrape the pages of the iTunes customer reviews RSS feed"""
     to_scrape = [
         ScrapeConfig(
@@ -244,7 +244,7 @@ async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None
 
     reviews = []
     for attempt in range(attempts):
-        reviews = await scrape_review_feed(app_id, country, pages)
+        reviews = await _scrape_review_feed(app_id, country, pages)
         if reviews:
             break
         # Apple answers the feed empty to some of the requests, at times to every one of them for hours

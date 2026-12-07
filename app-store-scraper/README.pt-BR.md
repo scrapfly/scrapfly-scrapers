@@ -19,7 +19,6 @@ Scraper de exemplo que coleta dados de apps do apps.apple.com e do itunes.apple.
 ## Funções
 
 - `scrape_app_metadata(app_id, country='us')` → `Dict`: scrape app metadata via the iTunes lookup API, falling back to the apps.apple.com page
-- `scrape_review_feed(app_id, country, pages)` → `List[Dict]`: scrape the pages of the iTunes customer reviews RSS feed
 - `scrape_reviews(app_id, country='us', max_pages=None, attempts=3)` → `List[Dict]`: scrape app reviews via the iTunes customer reviews RSS feed
 
 As funções são `async`: execute-as com `asyncio.run(...)` ou use `await`.

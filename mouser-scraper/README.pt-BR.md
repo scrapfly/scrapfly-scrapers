@@ -20,7 +20,6 @@ Scraper de exemplo que coleta dados de produtos do Mouser.com, escrito em Python
 ## Funções
 
 - `scrape_product(urls)` → `List[MouserProduct]`: Scrape Mouser product pages
-- `scrape_first_search_page(base_url, attempts=3)` → `ScrapeApiResponse`: scrape the first search page, again when the scrape failed in a way Scrapfly says can be retried (a scrape that ran out of time on the protected site) or when the site sent the search elsewhere: the results of the other pages depend on it
 - `scrape_search(query, max_pages=3, scrape_all_pages=False)` → `MouserSearch`: Scrape Mouser search pages for product listings Args: query: Search query string max_pages: Maximum number of pages to scrape (default: 3) scrape_all_pages: If True, scrape all available pages (overrides max_pages)
 
 As funções são `async`: execute-as com `asyncio.run(...)` ou use `await`.
