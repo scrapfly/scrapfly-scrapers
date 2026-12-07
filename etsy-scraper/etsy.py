@@ -51,6 +51,9 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
             )
         price = product.xpath(".//span[@class='currency-value']/text()").get()
         original_price = product.xpath(".//span[contains(text(),'Original Price')]/text()").get()
+        if original_price:
+            # drop the thousands separator, e.g. "Original Price $1,058.00"
+            original_price = original_price.replace(",", "")
         discount = strip_text(product.xpath(".//span[contains(text(),'off')]/text()").get())
         seller = product.xpath(".//span[contains(text(),'From shop')]/text()").get()
         currency = product.xpath(".//span[@class='currency-symbol']/text()").get()
@@ -140,7 +143,8 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     other_pages = [
         ScrapeConfig(
             url + f"&page={page_number}",
-            wait_for_selector="//div[@data-search-pagination]",
+            # the page fills most cards after loading: wait until no "Loading..." placeholder card is left
+            wait_for_selector="//div[@data-search-pagination][not(//div[@data-search-skeleton-listing-card])]",
             render_js=True,
             proxy_pool="public_residential_pool",
             **BASE_CONFIG,
