@@ -80,6 +80,11 @@ def parse_search(result: ScrapeApiResponse):
                 ".//div[contains(@data-testid, 'cardmfe-price')]//span[contains(text(),'m²')]/text()"
             ).get()
 
+        price = i.xpath(".//div[contains(@data-testid, 'cardmfe-price')]/@aria-label").get()
+        if price and re.fullmatch(r"\d+ €", price):
+            # the card's price label changed from "350\u202f000 euros" to "350000 €": keep the earlier format
+            price = f"{int(price[:-2]):,}".replace(",", "\u202f") + " euros"
+
         data.append(
             {
                 "title": i.xpath(".//a[@data-testid='card-mfe-covering-link-testid']/@title").get(),
@@ -88,7 +93,7 @@ def parse_search(result: ScrapeApiResponse):
                 "images": list(
                     dict.fromkeys(i.xpath(".//div[contains(@data-testid, 'cardmfe-picture')]//img/@src").getall())
                 ),
-                "price": i.xpath(".//div[contains(@data-testid, 'cardmfe-price')]/@aria-label").get(),
+                "price": price,
                 "price_per_m2": price_per_m2,
                 "property_facts": i.xpath(
                     ".//div[contains(@data-testid, 'keyfacts')]/div[text() != '·']/text()"
