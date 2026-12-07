@@ -116,8 +116,12 @@ async def scrape_directory(url: str, scrape_pagination=True) -> List[str]:
             try:
                 companies.extend(await scrape_directory("https://www.zoominfo.com" + page_url, scrape_pagination=False))
             except ScrapflyError as e:
-                # a page that could not be scraped is skipped, the pages already scraped are kept
-                log.error(f"failed to scrape directory page {page_url}: {e.message}")
+                # a 404 means the listing ended before the computed page count: later pages cannot exist either
+                if e.http_status_code == 404:
+                    log.warning(f"directory page {page_url} not found, stopping pagination: {e.message}")
+                    break
+                # any other failure (block, quota, timeout, 5xx) is not hidden behind partial results
+                raise
     log.success(f"scraped {len(companies)} company page URLs from directory pages")
     return companies
 
