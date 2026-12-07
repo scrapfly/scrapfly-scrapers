@@ -137,7 +137,7 @@ def test_page_parsing_reads_both_shapes_of_the_page_data():
     )
     without_cover = (
         '<html><script>{"delegate_page":{"id":"228735667216","pamv_comms_data":null},"cover_photo":null,'
-        '"page":{' + name + '}}</script></html>'
+        '"page":{' + name + '},"other":{"cover_photo":{"photo":{"image":{"uri":"https:\\/\\/other.jpg"}}}}}</script></html>'
     )
     page = facebook.parse_page(Page(with_cover))
     assert (page["page_id"], page["category"], page["cover_photo_url"]) == (

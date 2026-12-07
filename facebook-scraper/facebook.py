@@ -69,9 +69,12 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     # page's name and picture in both, the cover photo in one of them only (null in the other)
     page_id_m = re.search(r'"delegate_page":\{"id":"(\d+)"', html)
     category_m = re.search(r'"category_name":"((?:[^"\\]|\\.)*)","name":"(?:[^"\\]|\\.)*","profile_picture_uri"', html)
+    # the page's own cover_photo is the first one after its id: read it there only, as a null one must not take
+    # the cover photo of another entity further down the page
+    cover_at = html.find('"cover_photo":', page_id_m.start() if page_id_m else 0)
     cover_m = re.compile(
         r'"cover_photo":\{(?:"focus":\{[^}]*\},)?"photo":\{(?:"id":"\d+",)?"image":\{"uri":"([^"]+)"'
-    ).search(html, page_id_m.start() if page_id_m else 0)
+    ).match(html, cover_at) if cover_at != -1 else None
     intro_m = re.search(r'"best_description":\{"text":"([^"]+)"', html)
     page_url = og("url") or ""
     username_m = re.search(r"facebook\.com/([^/?\"]+)", page_url)
