@@ -66,6 +66,7 @@ async def scrape_company(url: str, _retries: int = 0) -> CompanyData:
         while _retries <= 2:
             log.debug("retrying failed request")
             return await scrape_company(url, _retries=_retries + 1)
+        raise  # still failing after the retries: report the scrape error itself
     return parse_company(result)
 
 
@@ -77,6 +78,7 @@ async def scrape_person(url: str, _retries: int = 0) -> Dict:
         while _retries <= 2:
             log.debug("retrying failed request")
             return await scrape_person(url, _retries=_retries + 1)
+        raise  # still failing after the retries: report the scrape error itself
     return parse_person(result)            
 
 
