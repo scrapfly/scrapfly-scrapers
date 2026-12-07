@@ -92,8 +92,9 @@ def parse_product(result: ScrapeApiResponse) -> MouserProduct:
     currency = offers.get("priceCurrency", "USD")
     availability = offers.get("availability", "")
 
-    if availability.startswith("http://schema.org/"):
-        availability = availability.replace("http://schema.org/", "").replace("InStock", "In Stock")
+    # the page data gives a schema.org address (https://schema.org/InStock now, http:// before)
+    if "schema.org/" in availability:
+        availability = availability.split("schema.org/")[-1].replace("InStock", "In Stock")
     stock_quantity = int(offers.get("inventoryLevel", 0))
 
     images = []
