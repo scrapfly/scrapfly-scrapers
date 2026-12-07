@@ -11,7 +11,7 @@ import gzip
 import json
 from typing import Dict, List, Union
 from parsel import Selector
-from urllib.parse import urlencode, quote_plus
+from urllib.parse import urlencode
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -332,7 +332,7 @@ async def scrape_search(search_query: str, sort: Union["-bestsellingsort", "-Bes
         """form the search url"""
         base_url = "https://www.bestbuy.com/site/searchpage.jsp?"
         # search parameters
-        params = {"st": quote_plus(search_query)}
+        params = {"st": search_query}  # urlencode encodes it once (quote_plus here sent "macbook+pro" literally)
         if page_number > 1:
             params["cp"] = page_number
         if sort:
