@@ -10,6 +10,7 @@ import json
 from html import unescape
 from pathlib import Path
 from typing import Dict, List, Optional, TypedDict
+from urllib.parse import quote_plus
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -129,7 +130,8 @@ def parse_product(response: ScrapeApiResponse) -> RSProduct:
     specifications = {}
     for td in sel.css("td.col.data"):
         label = td.attrib.get("data-th")
-        value = (td.css("::text").get() or "").strip()
+        # some values are links (e.g. the "Series" cell), so read the whole cell
+        value = " ".join(text.strip() for text in td.css(" ::text").getall() if text.strip())
         if label and value:
             specifications[label] = value
 
@@ -194,7 +196,8 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
 
     results = []
     for row in sel.css("tr.product-item"):
-        details = row.css(".product-item-details p::text").getall()
+        # a product with several part numbers lists them in <span>s inside the line, so read each line's whole text
+        details = ["".join(line.css("::text").getall()) for line in row.css(".product-item-details p")]
         mpn = rs_stock_number = None
         for detail in details:
             if "Manufacturer Part #:" in detail:
@@ -282,7 +285,8 @@ async def scrape_category(url: str, max_pages: int = 3) -> List[RSSearchResult]:
 
 
 async def scrape_search(query: str, max_pages: int = 3) -> List[RSSearchResult]:
-    base_url = f"https://us.rs-online.com/catalogsearch/result/?q={query}"
+    # encode the query so spaces, "&" or "#" stay part of it
+    base_url = f"https://us.rs-online.com/catalogsearch/result/?q={quote_plus(query)}"
 
     first_page = await SCRAPFLY.async_scrape(ScrapeConfig(base_url, **BASE_CONFIG, render_js=True, wait_for_selector="[data-testid='pagination']"))
     data = parse_search(first_page)
