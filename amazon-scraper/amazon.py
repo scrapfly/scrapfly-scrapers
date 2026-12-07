@@ -97,6 +97,10 @@ async def scrape_search(url: str, max_pages: Optional[int] = None) -> List[Produ
     _total_results = int(re.findall(r"(?:over\s+)?([\d,]+)\s+results", _paging_meta)[0].replace(',', ''))
     _results_per_page = int(re.findall(r"\d+-(\d+)", _paging_meta)[0])
     total_pages = math.ceil(_total_results / _results_per_page)
+    # "over 100,000 results" gives thousands of pages, but the page's own pagination ends earlier (e.g. at 20)
+    _last_page = max(map(int, first_result.selector.css(".s-pagination-item::text").re(r"^\s*(\d+)\s*$")), default=0)
+    if _last_page and total_pages > _last_page:
+        total_pages = _last_page
     if max_pages and total_pages > max_pages:
         total_pages = max_pages
 
