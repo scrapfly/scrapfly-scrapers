@@ -328,6 +328,8 @@ def _parse_image_items(items: List[Dict]) -> List[SearchImageResult]:
         if item.get("type") != "image":
             continue
 
+        # "originalUrl" is the picture itself and "viewerThumb" its resized copy on Naver's image server
+        # (the items have no "thumbnail" key, so both fields used to hold the resized copy)
         viewer_thumb = item.get("viewerThumb", "")
         thumbnail = item.get("thumbnail", viewer_thumb)
 
@@ -342,7 +344,7 @@ def _parse_image_items(items: List[Dict]) -> List[SearchImageResult]:
                 "title": title,
                 "link": item.get("link", ""),
                 "source": item.get("source", ""),
-                "image_url": viewer_thumb,
+                "image_url": item.get("originalUrl") or viewer_thumb,
                 "thumbnail_url": thumbnail,
                 "img_id": item.get("imgId", ""),
                 "color": item.get("color", ""),
