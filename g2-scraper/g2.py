@@ -43,6 +43,10 @@ def parse_search_page(response: ScrapeApiResponse):
 
     _search_page_size = 20
     total_pages = math.ceil(total_results / _search_page_size) if total_results else 0
+    # the count can be above what the site pages through (e.g. 607 pages while the last page link is ?page=400)
+    last_page = max(map(int, selector.xpath("//a[contains(@href, '/search?')]/@href").re(r"[?&]page=(\d+)")), default=0)
+    if last_page and total_pages > last_page:
+        total_pages = last_page
 
     # Main selector for each product card
     for result in selector.xpath("//section[.//a[contains(@href, '/products/')]]"):
