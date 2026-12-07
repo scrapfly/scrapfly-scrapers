@@ -11,7 +11,7 @@ import os
 import re
 import time
 from typing import List, Optional, TypedDict, Dict
-from urllib.parse import urljoin, urlparse, urlunparse
+from urllib.parse import unquote, urljoin, urlparse, urlunparse
 from uuid import uuid4
 
 from loguru import logger as log
@@ -268,6 +268,15 @@ def parse_hotel_page(result: ScrapeApiResponse) -> Dict:
         name = "".join(feature.xpath(".//text()").getall()).strip()
         if name and name not in amenities:
             amenities.append(name)
+    # since 2026-11 the room features and room types are no longer in the HTML, only in the page state
+    # (URL-encoded JSON: "hotelAmenities": [{"highlightedAmenities": {"roomFeatures": [{"amenityNameLocalized": ...
+    html = result.content
+    start = html.find("highlightedAmenities", max(html.find("hotelAmenities"), 0))
+    end = html.find("nonHighlightedAmenities", start)
+    if "hotelAmenities" in html and 0 <= start < end:
+        for name in re.findall(r'amenityNameLocalized\\*":\\*"(.*?)\\*"', unquote(html[start:end])):
+            if name not in amenities:
+                amenities.append(name)
 
     reviews = []
     # match on the attribute alone - these element names change with every redesign
