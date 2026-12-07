@@ -212,8 +212,10 @@ def parse_product(response: ScrapeApiResponse) -> ZoroProduct:
         browser_data = response.scrape_result["browser_data"]
         xhr_calls = browser_data.get("xhr_call", [])
         reviews = parse_reviews(xhr_calls)
-        # some page loads come without "aggregateRating" in the JSON-LD data: the reviews widget's
-        # own summary carries the same two numbers (average of all ratings, number of reviews)
+        # some page loads come without "aggregateRating" in the JSON-LD data: the reviews widget's own summary
+        # ("rollup") carries the same two numbers. Its average_rating is the JSON-LD's ratingValue (all star
+        # ratings) and its review_count the JSON-LD's reviewCount (written reviews only: 142 against 168 star
+        # ratings on G0067277), so review_count is the field to keep, not rating_count
         summary = parse_review_summary(xhr_calls)
         if rating is None and summary.get("review_count"):
             rating = float(summary["average_rating"]) if summary.get("average_rating") is not None else None
