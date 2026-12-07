@@ -88,6 +88,6 @@ poetry run python run.py                  # scraping d'exemple, enregistre sa so
 poetry run pytest test.py                 # les tests de ce scraper
 ```
 
-Tests : `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping` ; pour en lancer un : `poetry run pytest test.py -k <test>`. `run.py` et les tests extraient les données du site réel, ils consomment donc des crédits Scrapfly.
+Tests : `test_page_parsing_reads_both_shapes_of_the_page_data`, `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping` ; pour en lancer un : `poetry run pytest test.py -k <test>`. `run.py` et les tests extraient les données du site réel, ils consomment donc des crédits Scrapfly.
 
 Plus : [tous les scrapers](../docs/README.fr.md) · [llms.txt](../llms.txt) pour les agents IA

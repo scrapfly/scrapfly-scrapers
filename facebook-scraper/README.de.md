@@ -88,6 +88,6 @@ poetry run python run.py                  # Beispiel-Scrape, speichert die Ausga
 poetry run pytest test.py                 # die Tests dieses Scrapers
 ```
 
-Tests: `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`; einen einzelnen ausführen mit `poetry run pytest test.py -k <test>`. `run.py` und die Tests scrapen die Live-Website und verbrauchen daher Scrapfly-Credits.
+Tests: `test_page_parsing_reads_both_shapes_of_the_page_data`, `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`; einen einzelnen ausführen mit `poetry run pytest test.py -k <test>`. `run.py` und die Tests scrapen die Live-Website und verbrauchen daher Scrapfly-Credits.
 
 Mehr: [alle Scraper](../docs/README.de.md) · [llms.txt](../llms.txt) für KI-Agenten

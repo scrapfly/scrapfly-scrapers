@@ -88,6 +88,6 @@ poetry run python run.py                  # 예제 스크레이핑, 출력은 ./
 poetry run pytest test.py                 # 이 스크레이퍼의 테스트
 ```
 
-테스트: `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`. 하나만 실행하려면 `poetry run pytest test.py -k <test>`를 사용하세요. `run.py`와 테스트는 실제 웹사이트를 스크레이핑하므로 Scrapfly 크레딧을 사용합니다.
+테스트: `test_page_parsing_reads_both_shapes_of_the_page_data`, `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`. 하나만 실행하려면 `poetry run pytest test.py -k <test>`를 사용하세요. `run.py`와 테스트는 실제 웹사이트를 스크레이핑하므로 Scrapfly 크레딧을 사용합니다.
 
 더 보기: [모든 스크레이퍼](../docs/README.ko.md) · AI 에이전트용 [llms.txt](../llms.txt)

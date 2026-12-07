@@ -1,4 +1,5 @@
 from cerberus import Validator
+from parsel import Selector
 import pytest
 import facebook
 import pprint
@@ -120,6 +121,30 @@ event_schema = {
     "social_context": {"type": "string", "nullable": True},
     "price_range": {"type": "string", "nullable": True},
 }
+
+
+def test_page_parsing_reads_both_shapes_of_the_page_data():
+    # facebook serves the page data in two shapes: the cover photo is in one of them only
+    class Page:  # the part of a page response parse_page reads
+        def __init__(self, html):
+            self.scrape_result = {"content": html}
+            self.selector = Selector(text=html)
+
+    name = '"category_name":"Media\\/news company","name":"BBC News","profile_picture_uri":"https:\\/\\/p.jpg"'
+    with_cover = (
+        '<html><script>{"delegate_page":{"id":"228735667216",' + name + '},'
+        '"cover_photo":{"focus":{"x":0.5,"y":0.5},"photo":{"id":"1","image":{"uri":"https:\\/\\/c.jpg"}}}}</script></html>'
+    )
+    without_cover = (
+        '<html><script>{"delegate_page":{"id":"228735667216","pamv_comms_data":null},"cover_photo":null,'
+        '"page":{' + name + '}}</script></html>'
+    )
+    page = facebook.parse_page(Page(with_cover))
+    assert (page["page_id"], page["category"], page["cover_photo_url"]) == (
+        "228735667216", "Media/news company", "https://c.jpg"
+    )
+    page = facebook.parse_page(Page(without_cover))
+    assert (page["page_id"], page["category"], page["cover_photo_url"]) == ("228735667216", "Media/news company", None)
 
 
 @pytest.mark.asyncio

@@ -88,6 +88,6 @@ poetry run python run.py                  # пример скрапинга, р�
 poetry run pytest test.py                 # тесты этого скрапера
 ```
 
-Тесты: `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`; чтобы запустить один из них: `poetry run pytest test.py -k <test>`. `run.py` и тесты обращаются к реальному сайту, поэтому расходуют кредиты Scrapfly.
+Тесты: `test_page_parsing_reads_both_shapes_of_the_page_data`, `test_page_scraping`, `test_marketplace_scraping`, `test_events_scraping`, `test_group_posts_scraping`; чтобы запустить один из них: `poetry run pytest test.py -k <test>`. `run.py` и тесты обращаются к реальному сайту, поэтому расходуют кредиты Scrapfly.
 
 Ещё: [все скраперы](../docs/README.ru.md) · [llms.txt](../llms.txt) для ИИ-агентов
