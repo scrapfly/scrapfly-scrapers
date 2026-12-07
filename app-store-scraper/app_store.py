@@ -8,9 +8,9 @@ import asyncio
 import json
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, List, Optional
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
@@ -25,8 +25,12 @@ BASE_CONFIG = {
 # requests of page 1 of the iTunes reviews feed when it answers empty, and the base delay between them (seconds)
 _REVIEW_FEED_ATTEMPTS = 3
 _REVIEW_FEED_RETRY_DELAY = 5
-# the iTunes reviews feed dates its reviews in Apple's (Cupertino) time
-_FEED_TIMEZONE = ZoneInfo("America/Los_Angeles")
+# the iTunes reviews feed dates its reviews in Apple's (Cupertino) time; without a time zone database (Windows
+# without the tzdata package) the fallback's dates stay in UTC, the same instants
+try:
+    _FEED_TIMEZONE = ZoneInfo("America/Los_Angeles")
+except ZoneInfoNotFoundError:
+    _FEED_TIMEZONE = timezone.utc
 
 
 def _label(entry: Dict, key: str) -> Optional[str]:
@@ -275,9 +279,9 @@ async def _scrape_first_feed_page(app_id: str, country: str) -> List[Dict]:
             # retries skip the cache: a cached empty answer would come back every time
             response = await SCRAPFLY.async_scrape(_review_feed_config(app_id, country, 1, use_cache=attempt == 0))
         except ScrapflyError as error:
-            if not error.is_retryable:
-                raise
             log.warning("the iTunes reviews feed failed for {} (attempt {}): {}", app_id, attempt + 1, error)
+            if not error.is_retryable:
+                break  # asking again would fail the same way: the apps.apple.com reviews page may still show them
             continue
         reviews = parse_reviews(response)
         if reviews:
