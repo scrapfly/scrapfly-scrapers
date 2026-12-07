@@ -65,11 +65,13 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     m_talking = re.search(r"([\d,]+)\s*talking about", desc)
     m_here = re.search(r"([\d,]+)\s*were here", desc)
 
-    delegate = re.search(
-        r'"delegate_page":\{"id":"(\d+)","category_name":"([^"]+)","name":"[^"]+","profile_picture_uri":"([^"]+)"'
-        r'.*?"cover_photo":\{"photo":\{"image":\{"uri":"([^"]+)"',
-        html,
-    )
+    # facebook serves two shapes of the page data: the page id is in "delegate_page" and the category beside the
+    # page's name and picture in both, the cover photo in one of them only (null in the other)
+    page_id_m = re.search(r'"delegate_page":\{"id":"(\d+)"', html)
+    category_m = re.search(r'"category_name":"((?:[^"\\]|\\.)*)","name":"(?:[^"\\]|\\.)*","profile_picture_uri"', html)
+    cover_m = re.compile(
+        r'"cover_photo":\{(?:"focus":\{[^}]*\},)?"photo":\{(?:"id":"\d+",)?"image":\{"uri":"([^"]+)"'
+    ).search(html, page_id_m.start() if page_id_m else 0)
     intro_m = re.search(r'"best_description":\{"text":"([^"]+)"', html)
     page_url = og("url") or ""
     username_m = re.search(r"facebook\.com/([^/?\"]+)", page_url)
@@ -104,8 +106,8 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
         "name": (og("title") or "").split(" | ")[0].strip() or None,
         "username": username_m.group(1) if username_m else None,
         "url": page_url or None,
-        "page_id": delegate.group(1) if delegate else None,
-        "category": delegate.group(2).replace("\\/", "/") if delegate else None,
+        "page_id": page_id_m.group(1) if page_id_m else None,
+        "category": json.loads(f'"{category_m.group(1)}"') if category_m else None,
         "intro": intro_m.group(1) if intro_m else None,
         "likes": num(m_likes.group(1)) if m_likes else None,
         "followers": num(m_followers.group(1)) if m_followers else None,
@@ -121,7 +123,7 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
         "review_count": num(rating_m.group(2)) if rating_m else None,
         "confirmed_owner": bool(card_text("INTRO_CARD_CONFIRMED_OWNER_LABEL")),
         "profile_picture_url": og("image"),
-        "cover_photo_url": delegate.group(4).replace("\\/", "/") if delegate else None,
+        "cover_photo_url": cover_m.group(1).replace("\\/", "/") if cover_m else None,
         "social_links": social or None,
     }
 

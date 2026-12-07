@@ -136,6 +136,10 @@ async def test_page_scraping():
     validator = Validator(page_schema, allow_unknown=True)
     for item in pages_data:
         validate_or_fail(item, validator)
+        # a card without text of its own must not take the text of the card before it ("Page · <category>")
+        for field in ("address", "phone", "email", "website"):
+            assert not (item.get(field) or "").startswith("Page \u00b7"), f"{field} took another card's text: {item[field]}"
+        assert "\\u00" not in (item.get("address_map_url") or ""), f"undecoded map url: {item['address_map_url']}"
     assert len(pages_data) >= 1
 
 
