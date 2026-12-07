@@ -116,6 +116,10 @@ async def test_product_scraping():
         require_min_presence(products_data, k, min_perc=product_schema[k].get("min_presence", 0.1))
 
     assert len(products_data) >= 1
+    # the top-rated products all have ratings: each comes with its average, from the page data or the reviews widget
+    for item in products_data:
+        if item.get("review_count"):
+            assert isinstance(item.get("rating"), float) and 1 <= item["rating"] <= 5, f"no rating for {item.get('sku')}"
 
 @pytest.mark.asyncio
 @pytest.mark.flaky(reruns=3, reruns_delay=120)
