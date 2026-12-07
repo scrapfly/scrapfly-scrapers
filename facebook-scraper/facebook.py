@@ -42,11 +42,18 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     def og(prop: str) -> Optional[str]:
         return sel.xpath(f'//meta[@property="og:{prop}"]/@content').get()
 
+    type_key = '"timeline_context_list_item_type":'
+
     def card_text(card_type: str) -> Optional[str]:
         idx = html.find(f'"{card_type}"')
         if idx == -1:
             return None
-        texts = re.findall(r'"text":"((?:[^"\\]|\\.)*)"', html[max(0, idx - 3000):idx])
+        # a card's text comes after the type of the card before it: a card without text of its own (an address
+        # card that only links to the map) must not take the text of the card before it
+        own = idx - len(type_key) if html.startswith(type_key, idx - len(type_key)) else idx
+        previous = html.rfind(type_key, max(0, idx - 3000), own)
+        start = previous + len(type_key) if previous != -1 else max(0, idx - 3000)
+        texts = re.findall(r'"text":"((?:[^"\\]|\\.)*)"', html[start:idx])
         return json.loads(f'"{texts[-1]}"').replace(r"\/", "/") if texts else None
     
     def num(s: str) -> Optional[int]:
@@ -78,7 +85,11 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     if map_url_m:
         chunk = html[max(0, map_url_m.start() - 3000):map_url_m.start()]
         mu = re.search(r'(https?:\\/\\/maps\.google\.com[^"]+)', chunk)
-        map_url = mu.group(1).replace("\\/", "/").replace("\\u00252C", "%2C") if mu else None
+        if mu:
+            try:  # a JSON string: decode it whole (\/, and \u0025 that gives %2C, %28, %29...)
+                map_url = json.loads(f'"{mu.group(1)}"')
+            except json.JSONDecodeError:
+                map_url = mu.group(1).replace("\\/", "/").replace("\\u00252C", "%2C")
 
     social = list(dict.fromkeys(
         u.replace("\\/", "/").encode().decode("unicode_escape")
