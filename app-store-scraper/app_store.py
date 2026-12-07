@@ -307,8 +307,13 @@ async def scrape_reviews(app_id: str, country: str = "us", max_pages: int = None
         # the app's reviews page shows some of them, without version, votes and links (those fields are None)
         log.warning("the iTunes reviews feed has no reviews for {}, falling back to apps.apple.com (partial records)", app_id)
         page_url = f"https://apps.apple.com/{country}/app/id{app_id}?see-all=reviews"
-        response = await SCRAPFLY.async_scrape(ScrapeConfig(page_url, **BASE_CONFIG))
-        reviews = parse_reviews_from_page(response)
+        try:
+            response = await SCRAPFLY.async_scrape(ScrapeConfig(page_url, **BASE_CONFIG))
+            reviews = parse_reviews_from_page(response)
+        except (ScrapflyError, ValueError) as error:
+            # as before this fallback existed: no reviews, and the log says why
+            log.error("the apps.apple.com reviews page of {} could not be read: {}", app_id, error)
+            reviews = []
 
     log.success("scraped {} reviews for {}", len(reviews), app_id)
     return reviews
