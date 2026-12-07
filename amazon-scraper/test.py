@@ -69,6 +69,8 @@ async def test_search_scraping():
     url = "https://www.amazon.com/s?k=kindle"
     result = await amazon.scrape_search(url, max_pages=3)
     assert len(result) > 30  # the number can vary as search parser skips ads 
+    # sponsored results link through /sspa/click: the scraper gives their product link instead
+    assert not any("/sspa/" in p["url"] for p in result), "sponsored results kept their click-tracking url"
     schema = {
         "url": {"type": "string"},
         "title": {"type": "string"},
