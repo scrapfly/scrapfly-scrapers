@@ -7,6 +7,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 
 import os
 import re
+import html
 import json
 import operator
 from datetime import datetime, timezone
@@ -211,7 +212,7 @@ def parse_related_suggestions(response: ScrapeApiResponse) -> List[str]:
                 continue
             if suggestion[3].get("zl") != 90000:
                 continue
-            text = re.sub(r"<[^>]+>", "", str(suggestion[0])).strip()
+            text = html.unescape(re.sub(r"<[^>]+>", "", str(suggestion[0]))).strip()
             if len(text.split()) > 2 and text not in related_search:
                 related_search.append(text)
     return related_search
