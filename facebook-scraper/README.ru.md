@@ -19,7 +19,7 @@
 
 ## Функции
 
-- `scrape_facebook_events(event_name='New York, NY')` → `List[Dict]`
+- `scrape_facebook_events(event_name='New York, NY', attempts=3)` → `List[Dict]`
 - `scrape_marketplace_listings(query='electronics')` → `List[Dict]`: Scrape Facebook Marketplace listings for a specific query
 - `scrape_facebook_page(page_urls)` → `list[Dict]`: Scrape a Facebook page and return a FacebookPage
 - `scrape_group_posts(group_urls)` → `List[Dict]`: Scrape posts from one or more public Facebook groups
@@ -59,7 +59,7 @@ asyncio.run(main())
 - [`results/events.json`](results/events.json): `id`, `title`, `date`, `location`, `url`, `start_timestamp`, `is_online`, `event_kind`, `is_past`, `is_happening_now`, `is_hosted_by_ticket_master`, `location_details`, `cover_photo`, `social_context`
 - [`results/group_posts.json`](results/group_posts.json): `post_url`, `group`, `group_url`, `posted_at`, `text`, `author`, `reactions`, `comments`, `shares`, `link_title`, `link_url`, `media`, `mentions`, `top_comments`
 - [`results/marketplace.json`](results/marketplace.json): `id`, `title`, `price`, `location`, `is_sold`, `is_pending`, `creation_time`, `image_url`, `delivery_types`, `category_id`
-- [`results/pages.json`](results/pages.json): `name`, `username`, `url`, `page_id`, `category`, `intro`, `likes`, `talking_about`, `were_here`, `phone`, `email`, `website`, `address`, `address_map_url`, `price_range`, `recommend_percent`, `review_count`, `confirmed_owner`, `profile_picture_url`, `cover_photo_url`, `social_links`
+- [`results/pages.json`](results/pages.json): `name`, `username`, `url`, `page_id`, `category`, `intro`, `likes`, `followers`, `talking_about`, `were_here`, `phone`, `email`, `website`, `address`, `address_map_url`, `price_range`, `recommend_percent`, `review_count`, `confirmed_owner`, `profile_picture_url`, `cover_photo_url`, `social_links`
 
 ## Настройки Scrapfly
 
