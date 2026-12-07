@@ -55,7 +55,11 @@ def parse_search(result: ScrapeApiResponse) -> List[ProductPreview]:
     previews = []
     product_boxes = result.selector.css("div.s-result-item[data-component-type=s-search-result]")
     for box in product_boxes:
-        url = urljoin(result.context["url"], box.css("div>a::attr(href)").get()).split("?")[0]
+        href = box.css("div>a::attr(href)").get()
+        # sponsored products link through "/sspa/click?...&url=<product link>": keep the product link
+        if href and "/sspa/click" in href:
+            href = dict(parse_qsl(urlparse(href).query)).get("url", href)
+        url = urljoin(result.context["url"], href).split("?")[0]
         if "/slredirect/" in url:  # skip ads etc.
             continue
         # ".//" keeps the lookup inside this product box ("//" gave every product the page's first rating)
