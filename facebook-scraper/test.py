@@ -131,13 +131,16 @@ def test_page_parsing_reads_both_shapes_of_the_page_data():
             self.selector = Selector(text=html)
 
     name = '"category_name":"Media\\/news company","name":"BBC News","profile_picture_uri":"https:\\/\\/p.jpg"'
+    # another entity's category, name and picture come first: the page's are in its own "delegate_page"
+    other = '"related":{"category_name":"Shopping","name":"Other","profile_picture_uri":"https:\\/\\/o.jpg"},'
     with_cover = (
-        '<html><script>{"delegate_page":{"id":"228735667216",' + name + '},'
+        '<html><script>{' + other + '"delegate_page":{"id":"228735667216",' + name + '},'
         '"cover_photo":{"focus":{"x":0.5,"y":0.5},"photo":{"id":"1","image":{"uri":"https:\\/\\/c.jpg"}}}}</script></html>'
     )
     without_cover = (
-        '<html><script>{"delegate_page":{"id":"228735667216","pamv_comms_data":null},"cover_photo":null,'
-        '"page":{' + name + '},"other":{"cover_photo":{"photo":{"image":{"uri":"https:\\/\\/other.jpg"}}}}}</script></html>'
+        '<html><script>{' + other + '"delegate_page":{"id":"228735667216","pamv_comms_data":null},"cover_photo":null,'
+        '"page":{"delegate_page":{"id":"228735667216",' + name + '}},'
+        '"other":{"cover_photo":{"photo":{"image":{"uri":"https:\\/\\/other.jpg"}}}}}</script></html>'
     )
     page = facebook.parse_page(Page(with_cover))
     assert (page["page_id"], page["category"], page["cover_photo_url"]) == (

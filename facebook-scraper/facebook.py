@@ -65,10 +65,12 @@ def parse_page(response: ScrapeApiResponse) -> Dict:
     m_talking = re.search(r"([\d,]+)\s*talking about", desc)
     m_here = re.search(r"([\d,]+)\s*were here", desc)
 
-    # facebook serves two shapes of the page data: the page id is in "delegate_page" and the category beside the
-    # page's name and picture in both, the cover photo in one of them only (null in the other)
+    # facebook serves two shapes of the page data: in both, the page id is in "delegate_page" and the category in a
+    # "delegate_page" of that id (the first one can come without it); the cover photo is in one of them only
     page_id_m = re.search(r'"delegate_page":\{"id":"(\d+)"', html)
-    category_m = re.search(r'"category_name":"((?:[^"\\]|\\.)*)","name":"(?:[^"\\]|\\.)*","profile_picture_uri"', html)
+    category_m = re.search(
+        r'"delegate_page":\{"id":"%s","category_name":"((?:[^"\\]|\\.)*)"' % re.escape(page_id_m.group(1)), html
+    ) if page_id_m else None
     # the page's own cover_photo is the first one after its id: read it there only, as a null one must not take
     # the cover photo of another entity further down the page
     cover_at = html.find('"cover_photo":', page_id_m.start() if page_id_m else 0)
