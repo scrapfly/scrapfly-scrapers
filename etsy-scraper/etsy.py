@@ -146,6 +146,8 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
             # the page fills most cards after loading: wait until no "Loading..." placeholder card is left
             wait_for_selector="//div[@data-search-pagination][not(//div[@data-search-skeleton-listing-card])]",
             render_js=True,
+            # as on the first page: the cards below the fold fill only once scrolled into view
+            auto_scroll=True,
             proxy_pool="public_residential_pool",
             **BASE_CONFIG,
         )
@@ -153,6 +155,10 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     ]
     # scrape the remaining search pages concurrently
     async for response in SCRAPFLY.concurrent_scrape(other_pages):
+        if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
+            page_url = (getattr(getattr(response, "api_response", None), "context", None) or {}).get("url")
+            log.error(f"failed to scrape search page {page_url or ''}: {response}")
+            continue
         try:
             data = parse_search(response)
             search_data.extend(data["search_data"])
