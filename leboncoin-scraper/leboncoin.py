@@ -8,6 +8,7 @@ import os
 import json
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 from pathlib import Path
 from loguru import logger as log
 
@@ -46,6 +47,13 @@ def parse_ad(result: ScrapeApiResponse):
     return ad_data
 
 
+def page_url(url: str, page: int) -> str:
+    """url with its page parameter set to page, the other parameters kept"""
+    parsed = urlparse(url)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "page"]
+    return urlunparse(parsed._replace(query=urlencode(query + [("page", page)])))
+
+
 async def scrape_search(
     url: str, scrape_all_pages: bool, max_pages: int = 10
 ) -> List[Dict]:
@@ -63,7 +71,7 @@ async def scrape_search(
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     # add the ramaining pages in a scraping list
     _other_pages = [
-        ScrapeConfig(f"{first_page.context['url']}&page={page}", **BASE_CONFIG)
+        ScrapeConfig(page_url(first_page.context['url'], page), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     # scrape the remaining pages concurrently
@@ -72,7 +80,9 @@ async def scrape_search(
             log.error(f"skipping a page that could not be scraped: {result}")
             continue
         ads_data = parse_search(result)
-        search_data.extend(ads_data)
+        # later pages can list ads that an earlier page already had: keep each ad once
+        seen = {ad.get("list_id") for ad in search_data}
+        search_data.extend(ad for ad in ads_data if ad.get("list_id") not in seen)
     log.info("scraped {} ads from {}", len(search_data), url)
     return search_data
 

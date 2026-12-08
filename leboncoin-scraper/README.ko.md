@@ -49,7 +49,7 @@ asyncio.run(main())
 함수는 일반 딕셔너리와 리스트를 반환합니다. 샘플 출력의 필드(첫 번째 항목의 최상위 키)는 다음과 같습니다.
 
 - [`results/ads.json`](results/ads.json): `list_id`, `first_publication_date`, `expiration_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_listing`, `similar`, `counters`
-- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `similar`, `counters`
+- [`results/search.json`](results/search.json): `list_id`, `first_publication_date`, `index_date`, `status`, `category_id`, `category_name`, `subject`, `body`, `brand`, `ad_type`, `url`, `price`, `price_cents`, `images`, `attributes`, `location`, `owner`, `options`, `has_phone`, `attributes_adview_positive`, `is_boosted`, `similar`, `entitlements`, `counters`
 
 ## Scrapfly 설정
 
