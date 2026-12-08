@@ -241,7 +241,7 @@ def parse_category(response: ScrapeApiResponse) -> List[DigikeyCategoryResult]:
         if price is None and price_entries:
             raw_price = price_entries[0].get("unitPrice")
             try:
-                price = str(float(raw_price.lstrip("$"))) if raw_price else None
+                price = str(float(raw_price.lstrip("$").replace(",", ""))) if raw_price else None
             except (ValueError, AttributeError):
                 price = raw_price
 
@@ -318,7 +318,7 @@ def parse_search(response: ScrapeApiResponse) -> List[DigikeyKeywordResult]:
     for item in data.get("exactMatch") or []:
         raw_price = item.get("unitPrice")
         try:
-            price = str(float(raw_price.lstrip("$"))) if raw_price else None
+            price = str(float(raw_price.lstrip("$").replace(",", ""))) if raw_price else None
         except (ValueError, AttributeError):
             price = raw_price
         entry = DigikeyKeywordResult(
