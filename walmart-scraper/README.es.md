@@ -51,7 +51,7 @@ asyncio.run(main())
 Las funciones devuelven diccionarios y listas simples. Campos de la salida de ejemplo (claves de primer nivel del primer elemento):
 
 - [`results/products.json`](results/products.json): `product`, `reviews`
-- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `usItemId`, `isBadSplit`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `brand`, `type`, `shortDescription`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `itemBeacon`, `catalogProductType`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, `buyNowEligible`, `classType`, `averageRating`, `numberOfReviews`, `esrb`, `mediaRating`, `salesUnitType`, `sellerId`, `sellerName`, `sellerType`, … (80 más)
+- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `isDE`, `showDrawCTA`, `usItemId`, `isBadSplit`, `catalogSellerId`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `productBrand`, `brand`, `showLikeButton`, `type`, `shortDescription`, `averageWeight`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `availabilityType`, `startDate`, `itemBeacon`, `catalogProductType`, `collectibles`, `gradingTypeCode`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, … (101 más)
 
 ## Configuración de Scrapfly
 

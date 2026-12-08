@@ -51,7 +51,7 @@ asyncio.run(main())
 Функции возвращают обычные словари и списки. Поля примера вывода (ключи верхнего уровня первого элемента):
 
 - [`results/products.json`](results/products.json): `product`, `reviews`
-- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `usItemId`, `isBadSplit`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `brand`, `type`, `shortDescription`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `itemBeacon`, `catalogProductType`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, `buyNowEligible`, `classType`, `averageRating`, `numberOfReviews`, `esrb`, `mediaRating`, `salesUnitType`, `sellerId`, `sellerName`, `sellerType`, … (80 других)
+- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `isDE`, `showDrawCTA`, `usItemId`, `isBadSplit`, `catalogSellerId`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `productBrand`, `brand`, `showLikeButton`, `type`, `shortDescription`, `averageWeight`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `availabilityType`, `startDate`, `itemBeacon`, `catalogProductType`, `collectibles`, `gradingTypeCode`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, … (101 других)
 
 ## Настройки Scrapfly
 

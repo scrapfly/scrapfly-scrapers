@@ -73,7 +73,16 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
     for stack in item_stacks[1:]:
         if results_stack_id is not None and (stack.get("meta") or {}).get("stackId") == results_stack_id:
             results.extend(stack["items"])
-    return {"results": results, "total_results": total_results}
+    # a sponsored tile can repeat a product that is also listed on the same page: keep each product once
+    seen = set()
+    unique_results = []
+    for item in results:
+        item_id = item.get("usItemId")
+        if item_id and item_id in seen:
+            continue
+        seen.add(item_id)
+        unique_results.append(item)
+    return {"results": unique_results, "total_results": total_results}
 
 
 async def _scrape_product_with_fallback(url: str) -> Dict[str, Any]:

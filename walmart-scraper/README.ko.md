@@ -51,7 +51,7 @@ asyncio.run(main())
 함수는 일반 딕셔너리와 리스트를 반환합니다. 샘플 출력의 필드(첫 번째 항목의 최상위 키)는 다음과 같습니다.
 
 - [`results/products.json`](results/products.json): `product`, `reviews`
-- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `usItemId`, `isBadSplit`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `brand`, `type`, `shortDescription`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `itemBeacon`, `catalogProductType`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, `buyNowEligible`, `classType`, `averageRating`, `numberOfReviews`, `esrb`, `mediaRating`, `salesUnitType`, `sellerId`, `sellerName`, `sellerType`, … (80 개 더)
+- [`results/search.json`](results/search.json): `__typename`, `buyBoxSuppression`, `similarItems`, `id`, `isDE`, `showDrawCTA`, `usItemId`, `isBadSplit`, `catalogSellerId`, `fitmentLabel`, `name`, `checkStoreAvailabilityATC`, `seeShippingEligibility`, `productBrand`, `brand`, `showLikeButton`, `type`, `shortDescription`, `averageWeight`, `weightIncrement`, `topResult`, `additionalOfferCount`, `availabilityInNearbyStore`, `availabilityType`, `startDate`, `itemBeacon`, `catalogProductType`, `collectibles`, `gradingTypeCode`, `conditionPriceRange`, `imageInfo`, `aspectInfo`, `plItem`, `canonicalUrl`, `conditionV2`, `externalInfo`, `itemType`, `category`, `returnPolicy`, `badges`, … (101 개 더)
 
 ## Scrapfly 설정
 
