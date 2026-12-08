@@ -1,6 +1,269 @@
 [
   {
     "author": {
+      "authorName": "Lucear S.",
+      "authorProfile": "https://www.g2.com/users/20495ea6-a5b9-4c04-87d0-f1a956dc44b5",
+      "authorPosition": "Senior Talent Acquisition &amp; Recruitment Manager",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-11-06",
+      "reviewRate": 4.0,
+      "reviewTitle": "Straightforward Cloud Hosting with Predictable Pricing and Easy Snapshot Backups",
+      "reviewLikes": "What I like best about DigitalOcean is its straightforward, predictable cloud infrastructure stack that our small recruitment tech team relies on to host our internal candidate portal, applicant tracking dashboards and secure document repositories for our TalentBridge UK Solutions recruitment workflows. I’m not a cloud engineer myself, but our in-house dev team manages our recruitment web tools on DigitalOcean Droplets, and the clean control panel, fixed pricing structure and simple snapshot backup system make it far easier for our team to maintain stable services aligned with UK employment data and GDPR rules.The snapshot backup feature is what we lean on most heavily. We hold sensitive candidate CVs, right-to-work documents, immigration paperwork and interview notes on our hosted ATS portal, and we need reliable point-in-time backups to protect these records. Our dev can trigger a snapshot before rolling out any portal update, and restoring from one takes just a few clicks. This simple backup workflow saves our technical lead around three hours each week that they previously spent scripting custom backup jobs and verifying archive integrity on our old hosting provider. For example, last month when we pushed a form update for our healthcare candidate right-to-work submission page and accidentally broke the document upload function, we rolled back to a pre-update snapshot in under ten minutes, limiting disruption to our high-volume nursing and clinical recruitment pipeline.I also really value the transparent, fixed-cost pricing model. As a recruitment manager running budget forecasting for our tech stack, the absence of surprise bandwidth overage bills is a huge relief. We run predictable traffic loads from our recruiters and candidates accessing the portal, and we can forecast our cloud spend quarterly without worrying about unexpected charges spiking during busy hiring campaigns for tech or finance clients. This lets me allocate budget confidently for peak recruitment seasons without needing constant finance sign-offs for variable cloud costs.An unexpected benefit we found is how simple it is to spin up temporary test environments for new recruitment workflows. When we are building custom candidate screening forms or new client reporting dashboards, our dev can quickly spin up a disposable Droplet to test changes without touching our live production environment. Once testing wraps, they destroy the instance in seconds. This means we can trial new compliance forms for UK visa sponsorship checks without risking live candidate data, which strengthens our GDPR and immigration compliance posture. It has cut our staging environment setup time from half a day down to minutes.The built-in monitoring alerts also help us stay on top of uptime for our candidate portal. If the server load spikes or the service goes offline, our team gets notified immediately. For us, uptime matters a great deal; our recruiters and hundreds of active candidates access the portal every day to submit paperwork, book interviews and share references. Even short outages can slow down time-sensitive visa sponsorship placements for our healthcare and tech clients.DigitalOcean doesn’t overwhelm us with hundreds of complex cloud services we will never use. It gives our lean recruitment tech team dependable hosting, simple backups, disposable test instances and predictable billing. For a staffing firm that needs secure, stable cloud hosting for candidate data systems without a dedicated large cloud architecture team, it hits the mark perfectly and keeps our high-volume recruitment operations moving reliably.",
+      "reviewDislikes": "There are several meaningful limitations within DigitalOcean that create regular compliance and operational friction for our UK recruitment agency, where we host highly sensitive candidate records, right-to-work documentation, and immigration paperwork governed by UK GDPR and Home Office employment rules. The biggest pain point for our team is the shallow, inconsistent native logging and audit trail capability across Droplet volumes. While Spaces object storage includes access logs, standard attached disk volumes do not capture file view, download or modification activity natively. That creates a major gap for us. When we receive a candidate subject access request or an ICO audit check, we need to prove exactly who accessed their CV, visa paperwork or health declaration form hosted on our ATS portal. Our dev team has to deploy third-party logging add-ons to fill this gap, which adds extra configuration work, ongoing maintenance, and another vendor we need to vet for data protection compliance. On our recent high-volume healthcare recruitment campaign, responding to a DSAR took twice as long as it should have, because we had to piece logs together from external tools instead of pulling a built-in report directly inside the DigitalOcean panel.The platform’s support model is another persistent frustration for our lean staffing business. Free tier support is limited to ticket-only contact, with no phone or urgent live chat escalation for outages. Our candidate portal serves hundreds of applicants across our tech, finance and healthcare assignments every day, and even a short period of downtime can halt visa sponsorship checks, interview bookings and right-to-work submissions that carry strict Home Office deadlines. Last quarter we had a Droplet performance issue that slowed our portal to a crawl; our support ticket took more than five hours to receive a meaningful reply, which put one nursing candidate’s sponsorship submission at risk of missing its cutoff. Premium priority support carries a fairly steep extra monthly cost that strains our cloud budget, especially during quieter recruitment seasons.I also find the billing alerting and cost forecasting features too basic for our fluctuating hiring cycles. Our traffic surges dramatically when we launch large recruitment drives for NHS trusts or fintech clients, and while base pricing is predictable, there are limited configurable threshold alerts. We can set simple spend caps, but we cannot build granular forecasts segmented by individual project or Droplet. That means I spend time each month manually cross-referencing usage against our recruitment campaign budgets, rather than relying on automated breakdowns. It’s not a showstopper, but it adds to my admin load when I’m already juggling client SLAs and candidate compliance checks.Finally, while DigitalOcean has added custom RBAC roles, permission boundaries still feel restrictive for split recruitment and technical teams. I want to grant our recruitment operations staff read-only visibility into infrastructure uptime status without giving them the ability to alter Droplet snapshots or destroy resources, but the role options do not always map cleanly to our separation of duties. We end up either oversharing permissions or relying on our developer to relay status updates, which slows internal communication.For improvements, my top priority would be native access and modification logging for all attached block storage volumes, aligned to UK GDPR audit requirements, so we don’t have to layer in external logging services. Next, tiered urgent support options with reasonable pricing for regulated small businesses that handle sensitive candidate immigration data. More flexible, project-segmented spend forecasting and alerting would also help me manage our cloud budget alongside our seasonal recruitment pipeline. Refined RBAC permission scopes for status-only read access would also reduce the bottlenecks between our recruiters and our small dev resource. These changes would turn a simple hosting provider into one that is better suited for UK staffing firms managing regulated candidate personal data."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Derek K.",
+      "authorProfile": "https://www.g2.com/users/d8d465ee-06b2-49d6-b09f-dc5c7c21053b",
+      "authorPosition": "IT Operations &amp; SaaS Evaluation Lead",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite",
+        "AI Translated"
+      ],
+      "reviewData": "2026-10-23",
+      "reviewRate": 4.5,
+      "reviewTitle": "Fast, Repeatable Lab Sandboxes with Droplet Templates, Tagging, and Simple Firewalls",
+      "reviewLikes": "As IT Operations & SaaS Evaluation Lead at North Peak Network Solutions, the standout strength of DigitalOcean for our team is its droplet template system paired with consolidated billing and simple network firewall controls, which streamline the temporary lab environments we build to validate client network designs before field technicians touch on-prem hardware. We deliver router, switch, and firewall deployments for SMBs, and every new project calls for a sandbox to simulate VLAN segmentation, failover routing rules, and bandwidth shaping policies. Our shared IT group is small and stretched thin across client tickets, so we cannot sink excessive cycles into spinning up and tearing down test infrastructure.\n\nWe build reusable Droplet templates preloaded with our standard testing stack: routing simulation tools, packet capture utilities, and configuration validation scripts. When our network engineers need to replicate a client’s planned topology, they spin up matching instances from these templates in roughly 60 seconds. On a recent multi-site retail network rollout, we stood up seven separate test droplets to mirror each store’s intended subnet layout. This cut our pre-deployment validation cycle down by nearly ten hours for that project alone, removing the manual OS installation and package configuration work that once slowed our design reviews. The built-in cloud firewall integrates directly with each droplet, letting us lock down test environments to only our team’s public IP ranges without juggling complicated multi-layer security rules.\n\nI also lean heavily on DigitalOcean’s project tagging structure to separate client lab resources from our internal SaaS testing environments. Tags let us group droplets, volumes, and snapshots by individual client engagement. Once we finish validating a network design and hand configurations to our subcontractor technicians, a quick bulk filter lets us select all tagged resources and destroy them at once. This granular tagging prevents stray test instances from lingering and racking up ongoing charges, a common pain point we faced with other cloud platforms where orphaned resources slipped past our audits.\n\nAn unexpected benefit surfaced during our SaaS benchmarking work. When I evaluate new monitoring or helpdesk platforms for our client roster, I spin up isolated DigitalOcean droplets to host test agents and simulate unstable network conditions like packet loss and latency spikes. This controlled sandbox lets us gauge how candidate SaaS tools perform under real-world SMB network stress, rather than only reviewing polished vendor demo environments. The data from these tests adds depth to our vendor assessment reports and helps us steer our business clients away from tools that break easily on constrained local networks.\n\nDigitalOcean is not without gaps; its advanced BGP and complex load-balancing features are limited compared to hyperscalers, so we still shift high-scale simulations to alternate platforms occasionally. It also lacks native integration with our project management tool, meaning we manually log lab spin-up and teardown times for internal billing tracking. Even so, its straightforward provisioning model aligns perfectly with our project rhythm. It gives our network engineering team lightweight, repeatable cloud sandboxes for pre-deployment validation, protects us from runaway cloud spend through clear tagging workflows, and enriches our SaaS evaluation process with practical, stress-tested performance data for the SMB networks we support.",
+      "reviewDislikes": "As IT Operations & SaaS Evaluation Lead at North Peak Network Solutions, DigitalOcean serves our lightweight lab testing workflows well, yet its narrow advanced networking toolset, rigid permission framework, and shallow native monitoring create meaningful roadblocks when we replicate the layered SMB network environments our clients rely on. Much of our work centers on validating multi-VLAN routing, site-to-site VPN tunnels, and redundant firewall failover before our field technicians deploy hardware on location, and these gaps force our team to build clunky workarounds that eat into project lead time.\n\nThe most impactful limitation comes from constrained advanced routing functionality. We regularly build test beds to simulate dual-WAN setups for retail and office clients that depend on automatic failover between internet circuits. DigitalOcean does not expose flexible BGP controls or granular route policy tuning within its VPC environment, which means we cannot mimic real-world ISP routing behaviors accurately. On a recent project for a regional dental group with two separate broadband links, our engineers needed to test route preference and packet rerouting during an upstream outage. Instead of running the simulation entirely on the platform, we had to spin up a separate local virtual machine alongside Droplets, manually bridge traffic between the two environments, and cross-verify routing tables by hand. This workaround stretched validation time by nearly three hours and introduced extra variables that risked skewing our test conclusions.\n\nRole-based access controls also create friction as we bring contract technicians into client lab environments. Our subcontractors often require access only to resources tied to a single deployment project, without visibility into other client test assets or billing settings. DigitalOcean’s permission model operates at a broad workspace level; there is no way to lock a user to a single tagged project or isolated VPC. Last month, I had to create a standalone secondary account for a contract network engineer working on a hotel Wi-Fi rollout. Once testing wrapped, I walked through full account teardown and access auditing, a repetitive process that adds administrative overhead for every short-term specialist we onboard.\n\nIts built-in monitoring stack only tracks basic resource utilization metrics such as CPU, RAM, and bandwidth totals. It lacks packet-level tracing, flow logging, and alerting for custom network thresholds we use to validate latency, jitter, and packet loss. When we run stress tests to see how candidate SaaS tools behave under degraded network conditions, the native dashboards cannot flag subtle issues like out-of-order packets or asymmetric routing. Our engineers must install third-party agents on every Droplet, forward logs to an external aggregator, and build custom alert rules outside the platform. This extra configuration cycle adds setup work for every lab template we deploy.\n\nAn unexpected secondary frustration shows up with reserved IP allocation caps. For complex test environments that simulate multiple client public IP footprints, the default limit on reserved IPs forces us to submit support tickets and wait for manual approval. These delays throw off our scheduled validation windows when client project timelines leave little buffer.\n\nI still turn to DigitalOcean for simple, fast lab spin-ups, but it cannot act as our single cloud platform for sophisticated network pre-deployment validation. We keep other cloud vendors in our toolkit for advanced routing and flow analysis, which splits our testing workflow and increases the amount of cross-platform documentation our small IT group must maintain. The platform’s simplicity becomes its biggest weakness the second our testing moves past basic virtual server validation into the nuanced routing scenarios that define most of our SMB infrastructure deployments."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Caspian R.",
+      "authorProfile": "https://www.g2.com/users/53014785-bde8-4c06-86c0-9d8b5019e254",
+      "authorPosition": "Sales Operations &amp; CRM Administrator",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-10-21",
+      "reviewRate": 4.5,
+      "reviewTitle": "Predictable Droplets, Reliable Backups, and Transparent Pricing",
+      "reviewLikes": "Recommendation Score: 4.2 / 5What I like best about DigitalOcean is its predictable, straightforward droplet environment paired with flexible automated backup controls, which I use to host lightweight middleware and webhook listeners that connect our eSalesTrack CRM to Microsoft 365 and QuickBooks Online. I manage all our field sales automation and quote sync workflows on these droplets, and the one-click deployment workflow saves me around three hours every quarter during our new rep onboarding and forecast audit cycles. Unlike larger cloud platforms that bury basic VM settings under dozens of nested menus, DigitalOcean’s dashboard keeps resource allocation, backup schedules, and monitoring metrics in a single clean view, which is huge for me as a sales ops admin without a dedicated in-house DevOps team.I rely heavily on scheduled backups and point-in-time recovery for our CRM integration stack. Every time we push quote documents, opportunity logs and lead-scoring outputs from eSalesTrack through Zapier, that transaction data passes through our DigitalOcean-hosted listener. I set our backup cadence to run every 12 hours with defined retention windows, so if a script update breaks our territory assignment automation or corrupts synced quote metadata, I can spin up a restored droplet in minutes. Last quarter, I rolled out an update to our lead routing logic that accidentally misassigned around 40 safety-equipment leads; the backup restore feature let me revert the environment without rebuilding all our webhook mappings from scratch. I also use reserved IPs for these droplets, so I don’t break our outbound webhook endpoints every time I restart or migrate a VM.The built-in monitoring dashboards are another daily workhorse. Our outside sales team works all over South Texas, logging opportunities and submitting quote requests from the mobile eSalesTrack app. If sync latency spikes or a droplet hits CPU limits during peak morning quote submission hours, the alert system notifies me before sales reps start opening support tickets. I also use DigitalOcean’s API to script snapshot creation before major CRM config changes, like when I rebuild our custom sales funnel stages or update bulk import templates for new product SKUs. The API is well documented and consistent, so I can tie snapshot events into our governance logs to satisfy our CCPA-CPRA audit requirements for customer PII data flows.One unexpected benefit I’ve discovered is cost predictability. The flat, transparent pricing structure makes it easy for me to forecast our ops budget, and I can spin up temporary droplets for short-term projects, like trade-show registration data pipelines, then tear them down immediately afterward. Before moving to DigitalOcean, we used a different cloud provider with complex tiered billing; I spent hours reconciling unexpected overage charges every month. Now I can spin up test environments for new automation workflows without worrying about runaway costs, which encourages me to test lead-scoring tweaks and quote-generation logic before pushing them live to our production CRM.Suggestions: My top request is tighter native webhook logging that can feed directly into our existing audit trail exports for CAN-SPAM compliance, so I don’t need extra third-party tools to log every CRM data transfer. I would also appreciate pre-built marketplace templates for Zapier relay servers and CRM webhook listeners tailored to sales ops use cases. Finally, granular role permissions so I can grant our junior ops team view-only access to monitoring without letting them modify droplet backups or networking rules.",
+      "reviewDislikes": "What I dislike most about DigitalOcean is its narrow audit history tooling and restrictive predefined permission roles, which make CCPA-CPRA and CAN-SPAM compliance work much harder for me as the CRM admin for our industrial safety equipment distributor. I run our Zapier relay and webhook listeners on droplets to shuttle lead data, quote records and customer PII between eSalesTrack, Microsoft 365 and QuickBooks Online. The built-in security history log only lives inside the dashboard UI; there is no native streaming API or automated export feed for all resource actions. Every quarter before our data privacy audit, I have to manually screenshot and copy activity records, then format them into spreadsheets for our compliance review. Last forecast cycle, this process ate more than five hours of my time, and manual extraction introduces gaps. If an auditor asks for timestamped proof that no one altered our lead-scoring or territory routing scripts, I cannot pull a machine-readable log set quickly, which creates regulatory exposure for our customer contact data.The team permission structure is another big pain point. The predefined roles are broad, and there is no ability to build fine-grained custom scopes for junior sales ops staff. Right now, I only have two practical choices: grant a team member full modifier access, which lets them delete snapshots, shut down production droplets and alter our webhook configurations, or lock them out entirely with view-only resource access that does not even let them pull monitoring graphs during an outage. When we bring on a temporary ops helper during our busy new rep onboarding cycles, I have to export performance reports for them every morning instead of letting them safely check droplet latency and queue status themselves. This breaks our least-privilege principle, because there is no middle tier that allows metrics review without destructive infrastructure access.I also run into frustrating limitations with Spaces object logging when I store archived quote PDFs and CRM export files. Access logs for Spaces buckets arrive asynchronously, often delayed by an hour or more, and they cannot be routed automatically to the same logging stack we use for CRM activity trails. If a sales rep or external vendor accesses a bucket holding customer contact records, I can’t correlate that access in real time with changes inside eSalesTrack. I rely on these logs to validate who viewed CAN-SPAM marketing contact lists, and the lag means I can’t respond fast if there is an unexpected file access event.On top of that, droplet-level system activity logging is entirely my responsibility. DigitalOcean does not capture OS-level actions inside the VM itself. If someone logs into our listener droplet and modifies our lead routing script, the platform’s account security log only records that someone accessed the account, not what they changed inside the server. That forces me to run extra logging agents on every droplet, adding maintenance overhead and more points of failure in our sync pipeline. Once, a teammate accidentally modified our quote-sync script, and I had no native platform trail to trace exactly when that edit happened, delaying our troubleshooting for hours while field sales reps were waiting to send out safety equipment quotes.Suggestions: Add an audit event webhook feed so all droplet, snapshot and Spaces actions export automatically in standardized JSON for compliance reviews. Introduce granular custom roles, like metrics viewer or snapshot-only manager, for junior ops staff. Add native bucket access log streaming and timestamp alignment that pairs with our CRM audit trails. Finally, offer optional OS-level action logging for droplets hosting PII workflows, so I can prove script changes and file access for CCPA-CPRA audits."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Derek O.",
+      "authorProfile": "https://www.g2.com/users/d3cb3848-9219-44a4-97c1-af4380dded9e",
+      "authorPosition": "Corporate Technical Content &amp; Instructional Visual Designer",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-10-07",
+      "reviewRate": 4.5,
+      "reviewTitle": "Fast, Reliable Spaces + CDN for Sharing Technical Visual Assets",
+      "reviewLikes": "I’m Derek Ortiz, Corporate Technical Content & Instructional Visual Designer at Austin Industrial Tech Documentation Group, a 92-person enterprise industrial software firm in Austin, Texas. I create technical diagrams, hardware illustrations and instructional visuals using SaviDraw. I use DigitalOcean alongside our Confluence knowledge base, internal DAM and Microsoft 365, managing graphic asset archives, version trails and CCPA compliance for customer-identifiable visual assets during high-volume documentation release sprints.What I like best about DigitalOcean is its Spaces object storage paired with built-in CDN and simple one-click Droplet deployment, which gives our content team a fast, reliable place to host preview versions of technical diagrams, SVG schematics and draft documentation assets. The straightforward control panel and file upload workflow saves me roughly three hours every week that I previously spent manually uploading large batches of visual assets to our old on-prem server and troubleshooting slow preview load times for our engineering and sales teams.I rely heavily on DigitalOcean Spaces and CDN delivery for my day-to-day visual design work. When I finish drafting hardware component illustrations or workflow schematics in SaviDraw, I export SVG and PNG files and upload them directly into Spaces buckets. I set bucket permissions to create temporary preview links for our technical writers and product engineers to review assets before final publication to Confluence or our DAM. During our last industrial software documentation sprint, I created a dedicated Spaces bucket for a new hardware integration manual, and generated time-limited share links for 72 draft diagrams. Engineers could quickly view high-resolution schematics without downloading heavy files locally, and I could revoke access instantly once review wrapped up. The CDN caches these visual assets globally, so remote sales team members pull preview images quickly even from our regional client sites. The simple UI also makes it easy to organize folders by release version, which helps me maintain edit trails for CCPA compliance on any customer-identifiable visuals embedded in illustrations.An unexpected benefit I’ve discovered is the clean, readable public documentation and community tutorial library. I originally signed up for DigitalOcean only to host static graphic assets and draft documentation previews, but their extensive technical guides became a handy reference when I build infrastructure workflow diagrams for our product help center. When I was drafting a schematic showing our backend data pipeline last quarter, I used DigitalOcean’s own architecture documentation to validate component labels and workflow logic, which reduced revision rounds with our engineering team. That library was a nice bonus that improved the accuracy of my technical visuals without extra tooling.For integrations, DigitalOcean’s API works reliably with Zapier to sync new asset upload notifications to our team’s Microsoft Teams channel, so writers get alerts when new diagram drafts are ready for review.Suggestions: I would love built-in visual asset versioning within Spaces to track SVG/PNG revisions natively, instead of me manually naming and archiving every iteration. Adding native integration with our DAM platform would remove manual file transfers between systems. More granular bucket access expiry controls would streamline compliance work for CCPA, making it simpler to auto-expire links containing customer identifiable visual data. Overall, DigitalOcean’s simple object storage and CDN tools streamline our technical visual review workflow and make sharing large diagram sets with cross-functional teams much easier during tight documentation release cycles.",
+      "reviewDislikes": "I’m Derek Ortiz, Corporate Technical Content & Instructional Visual Designer at Austin Industrial Tech Documentation Group, a 92-person enterprise industrial software firm in Austin, Texas. I build hardware diagrams, workflow schematics and instructional visuals using SaviDraw. Our team hosts our Confluence knowledge base, DAM asset library and documentation preview environments on DigitalOcean droplets. I manage visual asset version trails and archive customer-identifiable graphics to meet CCPA privacy rules, and I test documentation previews during high-volume release sprints.The biggest frustration I run into with DigitalOcean is the limited native file versioning and snapshot granularity for our static design asset storage. When I upload exported SVG and PNG technical diagrams to our DAM hosted on DigitalOcean droplets, snapshots only capture full server states, not individual asset file revisions. If I overwrite a SaviDraw-generated workflow schematic and need to revert only that single graphic, I cannot restore just one file. I have to roll back the entire droplet snapshot, which reverts every other team member’s documentation edits on the server. During our last major industrial software release sprint, I accidentally uploaded a mislabeled hardware component diagram and needed to revert it. Rolling back the snapshot erased three other writers’ Confluence page updates, forcing our team to manually recreate that work and pushing our documentation deadline back by half a day. This creates risky, disruptive workflow breaks for our content team.A second key pain point is inconsistent file upload throughput and slow asset preview rendering when handling high-resolution vector exports. I frequently upload batches of layered PNG and SVG instructional visuals from SaviDraw to our DAM hosted on DigitalOcean. When I push 20+ large diagram files at once during release crunch periods, uploads stall intermittently, and web-based previews of vector graphics lag heavily. Last month, I spent nearly two hours re-trying batch uploads for a set of machine hardware schematics. The slow preview speeds also make it hard for our sales enablement team to quickly review draft visuals hosted on the droplet for feedback. This eats into my diagram drafting time and delays content reviews.DigitalOcean also lacks simple built-in audit trails for file access to support our CCPA compliance work. I need to track who accesses customer-identifiable visual assets embedded in our technical illustrations, but DigitalOcean does not log file-level reads and downloads natively. I have to add extra third-party logging tools on top of the droplet to capture this activity, which adds setup overhead and maintenance work. There is also no native direct integration with Confluence or our DAM; I rely on manual file transfers or custom scripts to move SaviDraw exports onto the server, which introduces extra room for human error.Suggestions: I’d like DigitalOcean to add file-level versioning alongside full droplet snapshots, so I can revert individual assets without rolling back the whole server. Improve batch upload stability and vector graphic preview rendering for large batches of SVG/PNG design assets. Build native file-access audit logs for compliance tracking, to simplify CCPA reporting for teams storing customer-related visual content. Native integrations with Confluence and DAM platforms would remove custom scripting work when moving design assets to documentation environments. While DigitalOcean droplets are reliable for hosting our documentation stack, these limitations create extra manual work and release risk for technical content teams managing large libraries of visual instructional assets."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Vamsi G.",
+      "authorProfile": "https://www.g2.com/users/f5b2a773-a3f7-4115-8f06-82a5f751e67a",
+      "authorPosition": "Software Engineer Intern",
+      "authorCompanySize": "Enterprise (> 1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-07-20",
+      "reviewRate": 4.5,
+      "reviewTitle": "Developer-Friendly, Effortless Deployment",
+      "reviewLikes": "I mainly use DigitalOcean to host and deploy applications. It's simple and developer-friendly, making server creation and application deployment quick. The dashboard is easy to understand, and the good documentation helps me find solutions easily when I get stuck. It saves me time because I don't have to deal with complicated configurations. I rate it a 9 out of 10 because it's easy to use, reliable, and great for deploying applications.",
+      "reviewDislikes": "One thing that could be improved is the pricing. As projects grow, the costs can add up. I also think having a few more advanced managed services and more region options would make it even better. Overall it's been a good experience, though."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Verified User in Information Technology and Services",
+      "authorProfile": null,
+      "authorPosition": null,
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-09-23",
+      "reviewRate": 5.0,
+      "reviewTitle": "Great Platform, Shame About the Programmes",
+      "reviewLikes": "I've used DigitalOcean on and off since 2019, and came back this year through GitHub Education. Honestly the platform is great and I actually prefer using it. I used it for deployments when entering hackathons, and they basically gave Culltron its platform before we even incorporated.",
+      "reviewDislikes": "They pulled the student programme I was using, probably because too many people abused it, but legit users like us suffered. Their startup programme for bootstrapped companies then needed a letter. I like them, but they put gates on everything. If they hadn't ended it, we'd still be using them."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Vaibhav S.",
+      "authorProfile": "https://www.g2.com/users/7db4e89e-2d33-434e-9aa4-cccf632d3a89",
+      "authorPosition": "Marketing Intern",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-07-26",
+      "reviewRate": 4.0,
+      "reviewTitle": "Simple Interface, Fast Setup, and Reliable Performance",
+      "reviewLikes": "In my opinion, the best thing about DigitalOcean is the simple interface and fast cloud server setup. It is easy to set up virtual machines and manage resources, even if you are new to it. It’s a good choice for small projects, startups and development environments. It offers reliable performance, clear documentation, and simple pricing.",
+      "reviewDislikes": "The downside is some of the more advanced cloud networking and infrastructure features have a learning curve to them for beginners. The platform is easy to get started with, but users who are not familiar with the cloud may need to refer to the documentation to configure more complex setups. Better experience with more guidance built-in for more advanced tasks"
+    }
+  },
+  {
+    "author": {
+      "authorName": "Lee S.",
+      "authorProfile": "https://www.g2.com/users/bab1e45c-9ed5-44a9-b738-85e842b3a06d",
+      "authorPosition": "IT Manager",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-05-11",
+      "reviewRate": 4.0,
+      "reviewTitle": "Gold-Standard UI, Solid Performance, and Fair Per-Second Billing",
+      "reviewLikes": "I’m still a fan of the DO ecosystem. The UI continues to feel like the gold standard for cloud consoles: clean, intuitive, and easy to navigate. Onboarding is also a strong point, especially for teams. It’s straightforward to invite a new developer and get them productive quickly, without a big learning curve.\n\nOn the technical side, performance has been consistently solid, and the NVMe storage on the higher tiers really moves. Pricing feels fair overall, and the 2026 shift to per-second billing was a huge win for my batch-processing jobs. I do wish there were a few more native integrations for some of the more niche security tools, but the API is robust enough that I can usually script around the gaps. Support can be a bit slow on the free tier when it isn’t an emergency, but the platform is reliable enough that I rarely need to open a ticket in the first place.",
+      "reviewDislikes": "I’m not a fan of how Managed Databases are priced—the jump in cost when you need more storage or a standby node feels pretty steep. And while the UI is great overall, their App Platform can still be a bit of a “black box” when builds fail. The logs aren’t always helpful, and sometimes you end up stuck in a “deployment pending” loop with no clear way to debug it other than nuking the service and starting over."
+    }
+  },
+  {
+    "author": {
+      "authorName": "M AMRUTH R.",
+      "authorProfile": "https://www.g2.com/users/7de2d3dd-e1ff-402e-a091-1f3b60f5d77e",
+      "authorPosition": "AI Software Developer (Full-Stack &amp; Agent Systems)",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-07-23",
+      "reviewRate": 4.5,
+      "reviewTitle": "DigitalOcean’s Simple, Developer-Friendly Cloud with Predictable Pricing",
+      "reviewLikes": "What I like best about DigitalOcean is its incredible simplicity, predictable pricing, and developer-friendly interface. It cuts through the unnecessary complexity of traditional hyperscalers, allowing us to spin up Droplets, managed databases, and Kubernetes clusters in minutes. The documentation and community tutorials are also top-notch, making deployment and infrastructure management hassle-free.",
+      "reviewDislikes": "What I dislike about DigitalOcean is that as your infrastructure grows, it can become less cost-effective and feature-rich compared to major hyperscalers like AWS or GCP. Advanced enterprise features, granular networking controls, and specialized compliance tools are somewhat limited, which can make it harder to scale for large, complex enterprise workloads."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Serhii C.",
+      "authorProfile": "https://www.g2.com/users/sergii_che",
+      "authorPosition": "Founder",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-05-01",
+      "reviewRate": 5.0,
+      "reviewTitle": "Full Control and Flexible Scaling for Growing Projects",
+      "reviewLikes": "Full control is the biggest advantage. It gives you the flexibility to build and manage everything your way. Plus, scaling is simple and smooth when your project grows.",
+      "reviewDislikes": "The biggest downside for me is the backup system. Not only is it a paid add-on, but there’s also no straightforward way to download those backups, which limits flexibility and control.\n\nAlso, sending emails from web apps is not straightforward, since outbound SMTP is blocked by default, requires additional setup for even basic contact forms."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Jon W.",
+      "authorProfile": "https://www.g2.com/users/advertise1uk",
+      "authorPosition": "Founder and CEO",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Source: Organic Review from User Profile"
+      ],
+      "reviewData": "2026-04-22",
+      "reviewRate": 5.0,
+      "reviewTitle": "Flexible Droplet Management with Great Customer Service",
+      "reviewLikes": "I like how flexible it is to manage droplets and apply new specifications when needed, and I’ve also had a good experience with their customer service.",
+      "reviewDislikes": "It’s frustrating that you can’t keep the same IP address when creating a new droplet from scratch."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Aria .",
+      "authorProfile": "https://www.g2.com/users/8e3bfadb-40ac-4330-862e-72ce9bc83276",
+      "authorPosition": null,
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-07-25",
+      "reviewRate": 5.0,
+      "reviewTitle": "Essential Data Storage for Small Businesses",
+      "reviewLikes": "I like DigitalOcean because it helped me store and manage my business data efficiently, saving me time.",
+      "reviewDislikes": "I think DigitalOcean could improve by making the data storage feature more advanced. Also, I had to practice a bit to get used to the initial setup."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Conner R.",
+      "authorProfile": "https://www.g2.com/users/fef02ee3-6220-44d4-870e-432964468909",
+      "authorPosition": "Founder",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-05-20",
+      "reviewRate": 5.0,
+      "reviewTitle": "Amazing Platform with Reasonably Priced Compute",
+      "reviewLikes": "Amazing platform. Best cloud company we have found. What I like msot is they charge reasonably for the compute they offer.",
+      "reviewDislikes": "Hardly anything. I love digital ocean and it has been the best platform we have found."
+    }
+  },
+  {
+    "author": {
       "authorName": "David B.",
       "authorProfile": "https://www.g2.com/users/18c8e3cb-9a34-4d46-8f60-c9c6495ff44a",
       "authorPosition": "Product Designer",
@@ -85,6 +348,45 @@
   },
   {
     "author": {
+      "authorName": "Niteesh k.",
+      "authorProfile": "https://www.g2.com/users/463dab40-12ae-4022-9c92-72c67fffb5f7",
+      "authorPosition": "AI Software Engineer",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-05-05",
+      "reviewRate": 2.5,
+      "reviewTitle": "Solid Performance and Pricing, but Support Needs Improvement",
+      "reviewLikes": "It’s easy to set up, navigate the UI, and configure the server. Integrating the service into my app was straightforward. The server performance they provide is solid, and the pricing is competitive and good. Support is decent, but not very good. The infrastructure for AI and AI powered solutions is good as well.",
+      "reviewDislikes": "The support is not the best part about them"
+    }
+  },
+  {
+    "author": {
+      "authorName": "Warit C.",
+      "authorProfile": "https://www.g2.com/users/42da7cfe-4f3e-47c4-b54e-5f7a0802b100",
+      "authorPosition": "Full-Stack Software Developer",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2025-12-13",
+      "reviewRate": 4.0,
+      "reviewTitle": "Versatile Server Options, Needs Better Pricing",
+      "reviewLikes": "I use DigitalOcean for deploying application and database servers. I like the ability to quickly start and run different server configurations across the world. I appreciate the good server options DigitalOcean provides, like RAM and CPU optimized instances, which I can use depending on the task. This variety in server options is quite valuable to me because I can choose between them based on the applications I run, like adding more memory if an app consumes a lot of RAM.",
+      "reviewDislikes": "Maybe update server prices more often as RAM and CPU become cheaper, but it is not critical."
+    }
+  },
+  {
+    "author": {
       "authorName": "Gunther C.",
       "authorProfile": "https://www.g2.com/users/68d419e0-f840-47d2-9694-ae3265970b08",
       "authorPosition": "Software Engineer",
@@ -92,7 +394,7 @@
     },
     "review": {
       "reviewTags": [
-        "Rating Updated (9/30/2025)",
+        "G2 Icon",
         "Current User",
         "Validated Reviewer",
         "Incentivized",
@@ -107,279 +409,29 @@
   },
   {
     "author": {
-      "authorName": "Mouctar D.",
-      "authorProfile": "https://www.g2.com/users/04de1036-7c16-4dd3-aad9-24122b1ae4b2",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite",
-        "AI Translated"
-      ],
-      "reviewData": "2025-11-20",
-      "reviewRate": 4.0,
-      "reviewTitle": "Good Value for Money, Easy Installation",
-      "reviewLikes": "I really appreciate DigitalOcean's App Platform and Spaces. These features prove valuable for deploying client projects within my development agency. I find that DigitalOcean offers a very interesting value for money compared to other cloud competitors. The initial setup of DigitalOcean is quite easy, which is a notable advantage for getting started quickly. Overall, these aspects make our gradual transition from AWS to DigitalOcean supported and justified.",
-      "reviewDislikes": "Databases on DigitalOcean are considered somewhat expensive, especially for small projects. For example, the Postgres database at 15 dollars is seen as a significant expense, to the point that it seems more cost-effective to create your own Docker image to use it."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Kenneth R.",
-      "authorProfile": "https://www.g2.com/users/cf7dbb08-f238-4674-a483-14f07ea60462",
-      "authorPosition": "CEO",
+      "authorName": "Ryan C M.",
+      "authorProfile": "https://www.g2.com/users/d65642e7-6d5d-4875-81e5-c366b6ba597d",
+      "authorPosition": "Enterprise Architect",
       "authorCompanySize": "Small-Business (50 or fewer emp.)"
     },
     "review": {
       "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-04",
-      "reviewRate": 5.0,
-      "reviewTitle": "Easily Implement Scalable Droplets At A Modest Cost",
-      "reviewLikes": "Digital ocean is a convenient and cost effective means of running servers that can be scaled as needed and when needed. I've never encountered an issue with the service itself and have been using it since sometime in 2018.",
-      "reviewDislikes": "I have never had any issues with using DigitalOcean & have only noticed a slight increase in cost since I began using the service 7+ years ago."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Manny H.",
-      "authorProfile": "https://www.g2.com/users/fe4ed8e4-db57-463d-abe9-1926a739877f",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 4.0,
-      "reviewTitle": "Affordable & Efficient for Small Websites",
-      "reviewLikes": "I have been using DigitalOcean for about six months for my personal website, and the experience has been quite positive. I appreciate that DigitalOcean offers a more affordable pricing structure compared to Amazon AWS, especially since AWS has a pricing model that can be quite variable. With DigitalOcean, I have a clear idea of my monthly expenses, which helps me manage my budget effectively. The setup process for DigitalOcean was quite straightforward, similar to AWS, but what stood out was the abundance of tutorials available. These tutorials are incredibly helpful, guiding me through almost every aspect and simplifying the setup process significantly. I also value the droplet feature; despite facing some initial problems with specific template droplets, opting for a regular, non-templated droplet worked perfectly for my needs. The pricing is another major attraction for me, as it provides a cost-effective solution for a small droplet with the right amount of RAM and requirements necessary for a small website. Overall, these aspects make DigitalOcean a favorable choice for my hosting needs.",
-      "reviewDislikes": "I find the storage services offered by DigitalOcean not very competitive compared to Amazon's S3. If I had to choose a storage solution, I'd consider going back to Amazon for that purpose."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Computer Software",
-      "authorProfile": null,
-      "authorPosition": "Small-Business (50 or fewer emp.)",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Simple when you want to be, but capable when you need it to be.",
-      "reviewLikes": "What I like most about DigitalOcean is the ease of use! Sure, I understand how AWS and GCP works, but those environments can quickly become intimidatingly complex, even for simple things. DigitalOcean strips away that complexity that really helps someone like me, who just wants to focus their energy on their app, not complex infra decisions. That's DO's value for me.",
-      "reviewDislikes": "I have yet to find anything problematic about DigitalOcean's service. There's little nitpicks, maybe, but I have no serious dislikes to mention."
-    }
-  },
-  {
-    "author": {
-      "authorName": "David .",
-      "authorProfile": "https://www.g2.com/users/0fe4ad29-0387-4f8b-bdc2-c7694f95f4f8",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 3.5,
-      "reviewTitle": "Affordable and Easy Infrastructure Management",
-      "reviewLikes": "I appreciate how DigitalOcean significantly cuts costs compared to other providers, making it a highly attractive option for my budget. This affordability is beneficial as it helps me save money while still fulfilling my hosting needs efficiently. Although I don’t consider myself a power user, I find the platform intuitive enough that I believe I can easily set up new machines if needed. Managing existing infrastructure feels straightforward as well. Moreover, using DigitalOcean to host my website has been a cost-effective solution, aligning perfectly with my financial needs.",
-      "reviewDislikes": "I find the initial setup somewhat challenging, requiring an external article to guide me through it as the support or instructions from DigitalOcean were not readily apparent or sufficient for my needs. Additionally, I am frustrated by the frequent reminders about payments. They make me overly aware of the monthly fee, which becomes annoying since I don't need multiple reminders for this. I've mentioned this concern to DigitalOcean before, but there hasn't been any change, which suggests they are not listening to customer feedback effectively."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Ilyosjon K.",
-      "authorProfile": "https://www.g2.com/users/0fcb14b1-5204-462e-a915-5bfbd7877dac",
-      "authorPosition": "Full Stack Web Developer",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Reliable Service, Excellent Support—Database Pricing Worth the Performance",
-      "reviewLikes": "I've been using DigitalOcean products for 3 years and haven't encountered any issues. Their support is responsive, the community is incredibly helpful, and the pricing is fair and transparent.",
-      "reviewDislikes": "There’s not much to complain about, but the database pricing feels a bit high. That said, the performance and reliability make it worth the cost."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Jobith M.",
-      "authorProfile": "https://www.g2.com/users/cad8c4a4-b191-448a-966a-41374c835bb2",
-      "authorPosition": "Director",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-05",
-      "reviewRate": 4.5,
-      "reviewTitle": "Exceptionally Simple and User-Friendly for Beginners",
-      "reviewLikes": "What I appreciate most is the simplicity. For someone just starting out, it's very straightforward and user-friendly. It helps you steer clear of the complexity and confusion that often comes with AWS.",
-      "reviewDislikes": "Some features are still in their nascent stage and need further development. As users, we often find that these are the most common use cases, so it is disappointing when they are not fully supported."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Alejandro L.",
-      "authorProfile": "https://www.g2.com/users/honess",
-      "authorPosition": "CEO",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Source: Organic",
-        "AI Translated"
-      ],
-      "reviewData": "2025-07-23",
-      "reviewRate": 4.5,
-      "reviewTitle": "The best IaaS platform I've tried... Absolute minimalism!",
-      "reviewLikes": "DigitalOcean is simply exceptional for its minimalist approach that doesn't sacrifice functionality. What I like the most:Simplicity without compromises: The interface is incredibly clean and intuitive. In minutes you can have a droplet running, without unnecessary complex configurations.Transparent pricing: There are no surprises in billing. You know exactly what you pay for what you use, without hidden costs or confusing pricing structures like other providers.Exceptional documentation: Their tutorials and guides are clear, direct, and really useful. The community and educational content are top-notch.Consistent performance: The droplets have predictable and reliable performance. The SSDs and network work exactly as you expect.Developer-friendly: Perfect for developers who want to focus on building, not struggling with infrastructure. The APIs are simple and well-documented.",
-      "reviewDislikes": "Fewer enterprise services: Compared to AWS or Azure, it has fewer specialized services. But honestly, this is also part of its minimalist charm.Limited support in basic plans: Premium technical support requires more expensive plans, although the documentation makes up for this a lot."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Þór T.",
-      "authorProfile": "https://www.g2.com/users/cbed9492-e4e3-4195-8b52-bd70e994e7bd",
-      "authorPosition": "CTO",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 4.5,
-      "reviewTitle": "Easy Setup and Fast Support, Perfect for Straightforward Deployments",
-      "reviewLikes": "Getting started with it is straightforward, and configuring everything necessary for a true production-grade deployment is easy. The response time has also been quick whenever I encountered the only issue I've had.",
-      "reviewDislikes": "I appreciate it for what it offers. I use Droplets and make use of the size scaling feature. Personally, I don't find much need for custom node types—keeping the basics straightforward works best for me."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Logistics and Supply Chain",
-      "authorProfile": null,
-      "authorPosition": "Mid-Market (51-1000 emp.)",
-      "authorCompanySize": "Mid-Market (51-1000 emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Perfect Fit for Small Teams: Reliable, Easy, and Cost-Effective Cloud Hosting",
-      "reviewLikes": "DigitalOcean has been a great fit for my MERN CRM.\n\nPredictable pricing, quick Droplet spin-ups, and clear docs made deployment simple. I run Node services on Droplets behind a load balancer, store files in Spaces, and use Managed Databases for MongoDB. Performance is solid, scaling up or down takes minutes, and snapshots/backups are painless. The VPC setup keeps internal traffic private, monitoring and alerts are straightforward, and their control panel is fast. Support has been responsive the few times I needed it. For a small team shipping a CRM, it hits the sweet spot of cost, reliability, and ease of use.",
-      "reviewDislikes": "I don't think there are downsides to using DigitalOcean. I avoided the AWS outage and I'm happy I chose DO."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Computer Software",
-      "authorProfile": null,
-      "authorPosition": "Mid-Market (51-1000 emp.)",
-      "authorCompanySize": "Mid-Market (51-1000 emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: G2 invite"
-      ],
-      "reviewData": "2025-11-04",
-      "reviewRate": 4.5,
-      "reviewTitle": "Fast, User-Friendly Platform with Effortless Server Management",
-      "reviewLikes": "DigitalOcean is an amazing platform, It's dashboard is not cluttered or confusing so it's easy to spin up a new server or can manage existing ones without getting lost i technical menus. In DigitalOcean everything runs fast. Even the smallest droplets tend to perform really well and the setup process only takes the few minutes.",
-      "reviewDislikes": "Nothing for now, everything going smoothly."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Marketing and Advertising",
-      "authorProfile": null,
-      "authorPosition": "Small-Business (50 or fewer emp.)",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Rating Updated (8/7/2025)",
         "Current User",
         "Validated Reviewer",
         "Source: Organic"
       ],
-      "reviewData": "2025-07-31",
-      "reviewRate": 5.0,
-      "reviewTitle": "Simple, Reliable, and Developer-Friendly Cloud Hosting",
-      "reviewLikes": "DigitalOcean stands out for its simplicity, reliability, and developer-friendly environment. The UI is clean and intuitive, making it easy to deploy and manage droplets even for those who aren’t full-time sysadmins.\n\nTheir documentation is top-tier—comprehensive, well-organized, and beginner-friendly, which really speeds up troubleshooting and learning. Pricing is transparent and affordable, especially for small businesses and startups looking to scale gradually. \n\nI also appreciate their growing ecosystem of products like Spaces, Managed Databases, and Kubernetes support.",
-      "reviewDislikes": "There’s not much to dislike, but if I had to point something out, it would be that some advanced features and monitoring tools are more limited compared to larger cloud providers like AWS or GCP. While that keeps things simpler, power users might miss certain enterprise-grade options or integrations. That said, for the vast majority of use cases, DigitalOcean more than delivers."
+      "reviewData": "2026-04-24",
+      "reviewRate": 1.5,
+      "reviewTitle": "Unreliable Product, Dishonest Status Page, Inadequate Support",
+      "reviewLikes": "The core droplet infrastructure is solid and the pricing is competitive. It is a shame the AI/ML product layered on top of it does not meet the same standard.",
+      "reviewDislikes": "I run a production AI SaaS on DigitalOcean. Over the last 24 hours, Gradient has broken in three separate ways, all of them still open:\n\nIndexing job on a single small file has been running for 7+ hours, stuck at 0% progress, 0 tokens indexed. The \"Download Details\" link in the Activity tab is dead. No logs. Support's first response was to ask me for logs I had already told them did not exist.\nAPI keys for bring-your-own-key on production models show 0 agents attached when agents are clearly attached. Engineering has been \"actively working on it\" with no ETA.\nAgent Playground hard-caps max_tokens at 512 regardless of the model selected. I am using my own Anthropic Sonnet 4.6 key and still capped at 512. Engineering has been \"actively working on it\" with no ETA.\n\nDuring all of this the DigitalOcean status page has shown all green.\nThe support workaround for the token cap is to call the Update Agent API manually with curl, which would silently bypass the configuration governance we have in place as part of our compliance posture. That is not a viable workaround for anyone operating under SOC2, ISO 27001, HITRUST, or any serious internal change-management process.\nThis is not a one-off. On their paid $99/mo support tier, I was chastised for opening multiple tickets that turned out to be the same underlying Gradient issue (which is exactly the kind of correlation support is supposed to make). That escalation then went silent for three weeks. A promised survey credit also failed to post and had to be chased separately."
     }
   },
   {
     "author": {
-      "authorName": "Rysa B.",
-      "authorProfile": "https://www.g2.com/users/bb7e9c51-d16b-4f43-8fe4-aca69fdeed86",
-      "authorPosition": "test",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Affordable Hosting That Delivers Great Value",
-      "reviewLikes": "Very affordable hosting platform! I tried researching many different platforms to host n8n and this proves to be the best one! It was also very simple to set up.",
-      "reviewDislikes": "Can’t really tell as I haven’t explored it that much."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Information Technology and Services",
-      "authorProfile": null,
-      "authorPosition": "Small-Business (50 or fewer emp.)",
+      "authorName": "Sharon S.",
+      "authorProfile": "https://www.g2.com/users/8e6fbadd-20ff-49c8-96bc-2d2e352ea836",
+      "authorPosition": "Website Developer, E-Commerce Specialist",
       "authorCompanySize": "Small-Business (50 or fewer emp.)"
     },
     "review": {
@@ -389,201 +441,18 @@
         "Incentivized",
         "Source: G2 invite"
       ],
-      "reviewData": "2025-07-31",
-      "reviewRate": 4.0,
-      "reviewTitle": "Simple, Affordable, and Reliable Cloud Hosting",
-      "reviewLikes": "What I like best about DigitalOcean is its intuitive and clean interface, which makes managing servers and deployments incredibly straightforward - even for users who aren’t cloud experts. The pricing is also very transparent and affordable, allowing me to scale projects without worrying about unexpected costs. On top of that, the platform’s performance is consistently reliable, with fast server response times and minimal downtime, which is essential for my work.",
-      "reviewDislikes": "While I’m generally very satisfied with DigitalOcean, if I had to mention a downside, it would be that some advanced features and integrations found in larger cloud providers are missing or require more manual setup. Additionally, more detailed documentation or tutorials for certain use cases would be helpful for users looking to expand their projects."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Information Technology and Services",
-      "authorProfile": null,
-      "authorPosition": "Small-Business (50 or fewer emp.)",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-06",
-      "reviewRate": 4.0,
-      "reviewTitle": "Effortless Droplet Setup and Deployment",
-      "reviewLikes": "It can be dead simple. You can get a Droplet running in minutes without having to worry about setting up an internal network, user permissions, etc. Just put your SSH key, and at the end you get a public IP address and a compute node. Selection of droplet combinations are also straightforward.",
-      "reviewDislikes": "Currently, Spaces could use more granular permissions and privileges."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Michael T.",
-      "authorProfile": "https://www.g2.com/users/c457e1eb-fe46-4331-b2b9-f8a2cf33ad46",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
+      "reviewData": "2026-05-26",
       "reviewRate": 5.0,
-      "reviewTitle": "DigitalOcean: User-Friendly and Cost-Effective for Beginners",
-      "reviewLikes": "I absolutely appreciate DigitalOcean for its incredible ease of use, especially since I'm not a coder or someone with a strong computer background. Despite my lack of technical expertise, I found the setup straightforward and intuitively simple, which is why I often recommend it to others. The availability of helpful resources, such as tutorials and a comprehensive help page, ensured I could navigate DigitalOcean effectively, even successfully building databases and setting up projects without prior experience. Additionally, I value the platform's excellent pricing, which is both affordable and fair, further enhancing its appeal. The performance of the droplets is remarkable, with impressive speed and accuracy, which aligns perfectly with my needs. Moreover, DigitalOcean's security features bolster my confidence in the platform. Ultimately, the ability to collaborate seamlessly on projects with my programmer friend, using integration tools like GitHub, is a significant benefit, maintaining efficiency and connectivity across locations.",
-      "reviewDislikes": "There isn't anything for me to say about DigitalOcean."
+      "reviewTitle": "Simple Droplet Provisioning, Fast Servers, and Great Support",
+      "reviewLikes": "What i love about DigitalOcean is the simplicity of the management, the fact i can provision droplets easily by myself without the need for approval / by hand creation etc. DO is for mid to high level folk, and I am glad i can use such a good powerful tool. The price for servers (droplets) is good, and it enables me to make money as well. The servers are generally very good and fast and every time i needed help i got it. The support is great as well.  Personally i did not use the AI features to be honest as I am with DO for a few years now before AI was introduced, and I did not try to use GPU droplets as well. The UI is updating all the time with new features, and you can also use DO as a DNS server (NS server) for your domains etc. I love it.",
+      "reviewDislikes": "Its not a dislike per se, but if you use their compute droplets, you are on your own getting the software inside them to work. they give you the server, not the support for the internals."
     }
   },
   {
     "author": {
-      "authorName": "Tyler N.",
-      "authorProfile": "https://www.g2.com/users/953513ed-9c62-4ad7-9124-a8fbab5a0b10",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Flexible, User-Friendly with Room for Improvement",
-      "reviewLikes": "I appreciate how flexible and customizable DigitalOcean is, allowing me to easily transition from other platforms like Python Anywhere. The ease of setup and management, particularly for Linux boxes, has been a significant advantage, enabling me to solve my hosting needs and empowering me to create more web applications. The dashboard is another standout feature that enhances my user experience, making management straightforward and intuitive. I also find the backups extremely useful, providing peace of mind. The support materials, including tutorials available online, have been helpful, and AI tools have made navigating them even easier and more enjoyable. Working with simple yet effective terminal commands and the integration with SSH, Git, GitHub, and Docker enhances my workflow seamlessly. The company's overall vibe is fantastic, with a simple and elegant interface that promotes fun and learning, ticking all the right boxes for me.",
-      "reviewDislikes": "I feel restricted by the inability to downsize a droplet once the disk size has been increased. Even though I understand there are technical reasons for this limitation, it can be frustrating when you upsize for a particular need and realize later that it was unnecessary. This leaves you feeling stuck because you cannot revert to a smaller size. This constraint seems to go against the flexible and empowering vibe that DigitalOcean aims to provide."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Leonardo A.",
-      "authorProfile": "https://www.g2.com/users/361da724-3e27-4916-b41f-6795a56cfa9a",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Source: Organic",
-        "AI Translated"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Reliability and Simplicity at a Good Price",
-      "reviewLikes": "I have been using DigitalOcean for over eight years and I love the simplicity and clarity of their pricing structure compared to more complex services like Amazon and Google. I chose DigitalOcean for its good price and for offering straightforward services without additional technical complications. I greatly value the ability to scale in space and CPU with the droplets, as well as having full control over tools and connections like SSH, MySQL, and git. This gives me the freedom to efficiently manage software maintenance and the deployment of my web app. I also appreciate the reliability of the service, with uptime that surpasses the providers I previously worked with. I can manage my droplets and create new ones or discard them when I need to, which provides great flexibility. DigitalOcean is a service I highly recommend for its uptime, competitive pricing, and the reliability it offers; I always recommend it to my clients.",
-      "reviewDislikes": "The control of the access ports to the droplet. Until the last time I needed to make a change, it is necessary to ask support for it, you cannot do it yourself as a client. That takes away independence."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Darian N.",
-      "authorProfile": "https://www.g2.com/users/af9731bd-d7b9-43f4-bd73-7a92346deee5",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Effortless Deployment with Predictable Pricing",
-      "reviewLikes": "I love how DigitalOcean offers predictable pricing, which makes budgeting for hosting costs straightforward and stress-free. The initial cost for a droplet was just $5, which was appealing enough for me to dive into using it without second thoughts. Their user interface is visually appealing and intuitive, which reduces the learning curve and makes managing my projects a pleasure. When I started using DigitalOcean to host my personal website and prototype new products, the setup process was completely seamless, and it has become even simpler over time. I also really appreciate the App Platform's ability to connect directly to my GitHub repository, allowing me to make my website live quickly, which is perfect for rapid iteration and prototyping. DigitalOcean effectively solves my need to deploy applications live on the Internet without the complexities I found in platforms like AWS, Azure, or Google Cloud, which makes it an indispensable tool for my projects.",
-      "reviewDislikes": "Nothing"
-    }
-  },
-  {
-    "author": {
-      "authorName": "Rafael L.",
-      "authorProfile": "https://www.g2.com/users/adrockmkt",
-      "authorPosition": "Owner",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite",
-        "AI Translated"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Stable and flexible infrastructure for professional projects and automations",
-      "reviewLikes": "DigitalOcean offers a stable and predictable infrastructure, ideal for those working with professional applications and needing full control of the environment. Creating droplets is simple and fast, and the server performance is consistent even under production loads. The integration via API and the dashboard are straightforward, allowing for the automation of routines such as deployments, backups, and monitoring. The cost-benefit is excellent for medium-sized projects and for developers who value technical autonomy without the complexity of larger providers.",
-      "reviewDislikes": "The absence of native support via real-time chat can delay the resolution of critical incidents, especially outside of business hours. It would also be interesting to see improvements in the transactional email panel and more detailed network metrics directly on the dashboard, without relying on external integrations."
-    }
-  },
-  {
-    "author": {
-      "authorName": "Canadian E.",
-      "authorProfile": "https://www.g2.com/users/e5526c9c-8cd0-4ed0-b985-1e2a8e8a0808",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 4.5,
-      "reviewTitle": "Effortless Hosting with Stellar Simplicity",
-      "reviewLikes": "I absolutely love the simplicity that DigitalOcean offers. The setup process is super simple, making it the easiest experience I've ever had with hosting. The available templates are awesome, adding significant value right from the start. I appreciate how straightforward it is to handle storage, with the ability to easily add on storage that simplifies hosting immensely. Moreover, the process is so straightforward that I barely need any documentation. Another fantastic aspect is the straightforward upgrading and scaling. DigitalOcean makes it possible to upgrade either storage or hosting with just one click, which is incredibly convenient. The clear-cut menu system enhances this ease of use further. In terms of software integration, I find it efficient with typical software options like Ubuntu and Apache readily available. Overall, DigitalOcean simplifies complex processes, making my work both efficient and satisfying.",
-      "reviewDislikes": "I would like to see improvement with the process of adding on volumes with DigitalOcean. It requires some coding and manual configuration to make changes and recognize the new volume, which adds complexity. I wish there was a more seamless process where adding a volume would simply expand my space without needing extra steps to configure and refer to the new volume. Additionally, I would appreciate it if DigitalOcean was a bit cheaper."
-    }
-  },
-  {
-    "author": {
-      "authorName": "SHAHID U.",
-      "authorProfile": "https://www.g2.com/users/56e04d39-1474-4a04-9a3b-7cd3bbd6c569",
-      "authorPosition": null,
-      "authorCompanySize": null
-    },
-    "review": {
-      "reviewTags": [
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: Seller invite"
-      ],
-      "reviewData": "2025-11-03",
-      "reviewRate": 5.0,
-      "reviewTitle": "Exceptional Service and Value with DigitalOcean",
-      "reviewLikes": "I really appreciate the excellent service provided by DigitalOcean. Over the past three months, I've been using it as part of my e-commerce website, and it has been nothing short of commendable. The payment method is also very convenient and valuable. What stands out to me is the exceptional performance, which I find to be the very best in its class. Additionally, the pricing is unbeatable, offering great value compared to other services with higher price points. I haven't encountered any difficulties with the service, and this ease of use adds to the overall positive experience. The quality of service and support is impressive, making DigitalOcean a reliable option for my needs. I have already recommended DigitalOcean to my friends and other potential customers, confident in the knowledge that the service is truly excellent. My experience with DigitalOcean has been nothing short of stellar, prompting a perfect recommendation score of ten out of ten.",
-      "reviewDislikes": "I like the all feturets becouse the service is very good"
-    }
-  },
-  {
-    "author": {
-      "authorName": "Verified User in Computer Software",
-      "authorProfile": null,
-      "authorPosition": "Small-Business (50 or fewer emp.)",
-      "authorCompanySize": "Small-Business (50 or fewer emp.)"
-    },
-    "review": {
-      "reviewTags": [
-        "Current User",
-        "Validated Reviewer",
-        "Incentivized",
-        "Source: G2 invite"
-      ],
-      "reviewData": "2025-10-25",
-      "reviewRate": 5.0,
-      "reviewTitle": "Effortless Power and Simplicity, But Could Use More Built-In Safeguards",
-      "reviewLikes": "What i like best about digital ocean is how it manages to stay powerful without ever feeling complicated. most cloud providers feel like you are borrowing a spaceship just to deploy a small app, but digital ocean feels more like driving a well built car fast, predictable and completely in your control.",
-      "reviewDislikes": "what i dislike about digital ocean is not the product itself it is that it is almost too lean at times.the simplicity that makes it so refreshing can also leave you wishing for a few more builtin safety nets. for instance,when you are managing multiple environments or scaling quickly,the lack of deeper automation or native cost insights can make you feel like you are flying manual in heavy clouds"
-    }
-  },
-  {
-    "author": {
-      "authorName": "Rajnish K.",
-      "authorProfile": "https://www.g2.com/users/e400b2ec-3deb-4edd-b849-e236301a13ce",
-      "authorPosition": "Salesforce Associate Consultant",
+      "authorName": "Garrick C.",
+      "authorProfile": "https://www.g2.com/users/garrickcrouch",
+      "authorPosition": "Staff Software Engineer",
       "authorCompanySize": "Mid-Market (51-1000 emp.)"
     },
     "review": {
@@ -593,18 +462,37 @@
         "Incentivized",
         "Source: G2 invite"
       ],
-      "reviewData": "2025-08-08",
-      "reviewRate": 4.5,
-      "reviewTitle": "Cloud Made Simple and Affordable, Just How I Like It",
-      "reviewLikes": "I really like how straightforward DigitalOcean is. Setting up a Droplet (their virtual server) takes just a few clicks, and the interface is clean enough that I never feel lost. The pricing is transparent-no hidden costs-and starts low enough to fit small projects or startups. Another plus is their huge library of community tutorials and guides, which makes solving issues a lot easier.",
-      "reviewDislikes": "Sometimes the support response time can be slow, especially during busy periods. I’ve also learned to keep extra backups, as I once had a managed database update cause some data loss. And while it’s perfect for simple to medium-scale projects, it lacks some of the advanced features you’d get from bigger cloud providers."
+      "reviewData": "2026-04-20",
+      "reviewRate": 1.0,
+      "reviewTitle": "Digital Ocean is a great way to get introduced to Cloud-scale application development with ease",
+      "reviewLikes": "I think they offer a solid cloud option for smaller companies and individuals. Their services are kept simple, so it’s easy to build with them and get started without having to learn a lot upfront.",
+      "reviewDislikes": "It doesn’t provide the full range of services I need for larger-scale enterprise development. Enterprise teams typically need access to a broad set of services to build scalable, robust systems, and Digital Ocean doesn’t necessarily offer all the tools I’m looking for."
     }
   },
   {
     "author": {
-      "authorName": "Nathan M.",
-      "authorProfile": "https://www.g2.com/users/b3132d6c-f195-466a-9f4e-b4349858626a",
-      "authorPosition": "Founder",
+      "authorName": "Gauri Shankar  S.",
+      "authorProfile": "https://www.g2.com/users/70a4b4e4-371f-41b1-b526-46685cc00036",
+      "authorPosition": "IT &amp; Cybersecurity Specialist",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-05-02",
+      "reviewRate": 4.0,
+      "reviewTitle": "Cost-Effective Hosting with Predictable Pricing",
+      "reviewLikes": "I like that DigitalOcean is more convenient for resources and helps a lot with cost optimizations compared to other options like Amazon Web Services. The predicted price for the next month based on usage is the best part, as it is very helpful since we have to pay at the end of the current month and the start of the next. The documentation is quite managed, making it easier for setup. I often refer DigitalOcean to my friends who are working as DevOps.",
+      "reviewDislikes": "I think the app platform inside the DigitalOcean should also include the like database with low storage so that we don't need to buy another module of database."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Radhika R.",
+      "authorProfile": "https://www.g2.com/users/aa7487dd-4881-4083-845a-bae9622e698c",
+      "authorPosition": "Full Stack developer",
       "authorCompanySize": "Small-Business (50 or fewer emp.)"
     },
     "review": {
@@ -612,13 +500,114 @@
         "Current User",
         "Validated Reviewer",
         "Incentivized",
-        "Source: Seller invite"
+        "Source: G2 invite"
       ],
-      "reviewData": "2025-11-04",
+      "reviewData": "2026-01-21",
       "reviewRate": 4.5,
-      "reviewTitle": "Simple App Hosting and Transparent Pricing, But Some Services Are Costly",
-      "reviewLikes": "DigitalOcean offers a simpified way to host app application through app platform which is simple way to host an application on DigitalOcean App platform, and the other thing the pricing is accurate what the pricing page says is what you will find inside digitalocean unlike other platforms.",
-      "reviewDislikes": "Well on DigitialOcean the most hurting part for me is some of the services have high pricing which some could not handle."
+      "reviewTitle": "Simple, Intuitive Cloud Hosting with Predictable Pricing and Clear Docs",
+      "reviewLikes": "Digital Ocean stands out for how simple and straightforward it makes cloud hosting. What i Like best is how easy it is to spin up servers, databases and storage without dealing with overly complex setups or confusing pricing. The dashboards is clean and intuitive, so even if you are new to cloud infrastructure, you can get things running quickly. The predictable pricing and clear documentation also make planning and scaling much less stressful. Overall, it feels like cloud hosting that is powerful enough for real projects , yet easy enough to manage without headaches.",
+      "reviewDislikes": "Digital Ocean can feel a bit limited when you need very advanced or enterprise level features. Compared to bigger cloud providers, some managed services, regions or deep customization options are  not available. Also while it is great for developers, you still need some technical knowledge to manage servers properly. if something breaks, troubleshooting is mostly on you, which can be challenging if you do not have a strong devOps background."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Arak C.",
+      "authorProfile": "https://www.g2.com/users/82b122d5-e19d-42c6-a46b-c8e6306cd44c",
+      "authorPosition": "Python Software Engineer",
+      "authorCompanySize": "Mid-Market (51-1000 emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-05-12",
+      "reviewRate": 5.0,
+      "reviewTitle": "Reliable Platform with Easy Deployment and Extensive Locations",
+      "reviewLikes": "I really like DigitalOcean's great and easy-to-use interface, which makes navigation a breeze. Virtual servers are deployed quickly without any delays, and I appreciate that they have a lot of datacenter locations, ensuring a nearby location is always available. The documentation and how-to instructions provided are great and make the platform pleasurable to use rather than just a work requirement. The interface isn't buggy, which enhances my experience.",
+      "reviewDislikes": "I think documentation about setting up SSL certificates for their cloud storage (and interface related to it) can be improved and allow more ways to make the configuration"
+    }
+  },
+  {
+    "author": {
+      "authorName": "Sanket P.",
+      "authorProfile": "https://www.g2.com/users/d2ebd4dc-03a0-40a8-8307-86771d687c8e",
+      "authorPosition": "Software Engineer",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-01-01",
+      "reviewRate": 4.5,
+      "reviewTitle": "Effortless Cloud Management with Intuitive UI and Transparent Billing",
+      "reviewLikes": "What I like best about DigitalOcean is its very simple and smooth UI. Whatever I need, I can find immediately without searching too much or googling. Everything is well organized and easy to understand. Also, I really like that DigitalOcean shows all my resource usage and billing details in one place, which makes cost tracking very clear and transparent. In addition, DigitalOcean provides excellent documentation and tutorials, which makes it easy to learn, troubleshoot issues, and set things up correctly even without deep DevOps knowledge.",
+      "reviewDislikes": "One thing I dislike about DigitalOcean is that when I have too many processes running, like multiple servers and droplets, the dashboard can take slightly more time to load and respond. This becomes noticeable when managing server resources at once. Another drawback is the lack of detailed analytics for deployment. While basic metrics are available, more in-depth insight into CPU, memory, and bandwidth usage, especially at the application or deployment level, is missing. Additionally, some advanced features that are common in other cloud providers, such as deeper networking controls or managed enterprise-level service, are limited or require extra setup."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Pramoda  H.",
+      "authorProfile": "https://www.g2.com/users/pramoda_harshana",
+      "authorPosition": "Full Stack Developer",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: G2 invite"
+      ],
+      "reviewData": "2026-04-18",
+      "reviewRate": 4.5,
+      "reviewTitle": "Simple and Reliable VPS Hosting for Everyday Use",
+      "reviewLikes": "What I like most about DigitalOcean is how simple and user-friendly it is. Creating and managing Droplets (VPS) is straightforward and easy, even for someone with only basic knowledge.",
+      "reviewDislikes": "This was a bit challenging for beginners. It requires some technical knowledge to configure SSH, set up the firewall, and properly secure the server."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Abdullah H.",
+      "authorProfile": "https://www.g2.com/users/1b6e5b7a-c0b4-4b7f-b847-550272c33874",
+      "authorPosition": "Medical Lead &amp; Founder",
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Current User",
+        "Validated Reviewer",
+        "Incentivized",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-02-23",
+      "reviewRate": 5.0,
+      "reviewTitle": "Startup-Friendly Support and Flexible Payments",
+      "reviewLikes": "They have a startup program that supports startups. They also offer flexible payment options when you’re running short on cash. On top of that, their support team is lovely, understanding, and quick to respond.",
+      "reviewDislikes": "They offer a lot of features; however, I wasn’t able to identify or explore them on my own. I would appreciate it if Digital Ocean could provide each client with a one-on-one guide or support to ensure a smoother, more seamless onboarding experience.\nI also dislike about them that they require another vendor to send the SMTP Emails."
+    }
+  },
+  {
+    "author": {
+      "authorName": "Verified User in Program Development",
+      "authorProfile": null,
+      "authorPosition": null,
+      "authorCompanySize": "Small-Business (50 or fewer emp.)"
+    },
+    "review": {
+      "reviewTags": [
+        "Validated Reviewer",
+        "Source: Organic"
+      ],
+      "reviewData": "2026-08-06",
+      "reviewRate": 4.5,
+      "reviewTitle": "Easy VPS Setup, Clear Features, and Rock-Solid Uptime",
+      "reviewLikes": "I’ve used a couple of VPSs and droplets, and beyond the ease of setup in each case, the included features are clearly explained. From a technical standpoint, the uptime and availability have been great, which is important for critical systems.",
+      "reviewDislikes": "Maybe I haven't dug deep enough to use some features that I might dislike. It would be nice to recover root access from the console in the web dashboard if you're somehow locked out of your server, but that's actually the user's fault, not DO."
     }
   }
 ]
