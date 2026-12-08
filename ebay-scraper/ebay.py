@@ -192,7 +192,8 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
     """Parse ebay.com search result page for product previews"""
     previews = []
 
-    for box in result.selector.css("ul.srp-results li"):
+    # only the result rows: carousels inside the results list hold their own <li> items
+    for box in result.selector.css("ul.srp-results > li"):
         css = lambda css: box.css(css).get("").strip() or None
         location = box.xpath(".//*[contains(text(),'Located')]/text()").get()
         price = css(".s-card__price::text") or css(".s-item__price::text")
