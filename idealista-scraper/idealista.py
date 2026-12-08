@@ -12,7 +12,7 @@ import math
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List, TypedDict
 from collections import defaultdict
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, urlunparse
 from pathlib import Path
 from loguru import logger as log
 
@@ -185,6 +185,13 @@ async def scrape_properties(urls: List[str]) -> List[PropertyResult]:
     return properties
 
 
+def search_page_url(url: str, page: int) -> str:
+    """search url of a page: "pagina-N.htm" goes at the end of the path, before any query (?ordenado-por=...)"""
+    parsed = urlparse(url)
+    path = parsed.path if parsed.path.endswith("/") else parsed.path + "/"
+    return urlunparse(parsed._replace(path=path + f"pagina-{page}.htm"))
+
+
 async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
     """
     Crawl search urls like:
@@ -209,7 +216,7 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
     log.info(f"scraping {total_pages} of search results concurrently")
     # add the search pages to a scraping list
     to_scrape = [
-        ScrapeConfig(first_page.context["url"] + f"pagina-{page}.htm", **BASE_CONFIG)
+        ScrapeConfig(search_page_url(first_page.context["url"], page), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
@@ -218,7 +225,8 @@ async def crawl_search(url: str, max_scrape_pages: int = None) -> List[str]:
             continue
         property_urls.extend(parse_search(response))
 
-    max_properties = max_scrape_pages * 20 if max_scrape_pages else len(property_urls)
+    # a search page lists 30 properties (the page count above uses the same size)
+    max_properties = max_scrape_pages * 30 if max_scrape_pages else len(property_urls)
     if len(property_urls) > max_properties:
         property_urls = property_urls[:max_properties]
         log.info(f"limited to {max_properties} properties based on max_scrape_pages={max_scrape_pages}")
@@ -242,7 +250,7 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
 
     # scrape the remaining pages concurrently
     to_scrape = [
-        ScrapeConfig(url + f"pagina-{page}.htm", **BASE_CONFIG)
+        ScrapeConfig(search_page_url(url, page), **BASE_CONFIG)
         for page in range(2, max_pages + 1)
     ]
     log.info(f"scraping search pagination, {max_pages - 1} pages remaining")
