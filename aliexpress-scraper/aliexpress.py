@@ -242,14 +242,13 @@ async def find_aliexpress_products(url: str, max_pages: int) -> List[Dict]:
     first_page_result = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
     first_page_data = parse_category_page(first_page_result)
     all_product_data = first_page_data['product_data']
-    total_pages = first_page_data['total_pages'] - 1 # exclude the first page from the count
-
-    if max_pages is None:
-        max_pages = total_pages
+    total_pages = first_page_data['total_pages']
+    # all pages when no page count is given, and never more pages than the category has
+    max_pages = min(max_pages or total_pages, total_pages)
     log.info('found {} pages, but only scraping {} pages'.format(total_pages, max_pages))
 
     remaining_pages = [
-        ScrapeConfig(url + f"?page={page}", **BASE_CONFIG)
+        ScrapeConfig(add_or_replace_url_parameters(url, page=page), **BASE_CONFIG)
         for page in range(2, max_pages + 1)
     ]
 
