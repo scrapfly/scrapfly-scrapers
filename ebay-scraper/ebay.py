@@ -143,6 +143,9 @@ def parse_product(result: ScrapeApiResponse):
 
     item = {}
     item["url"] = css('link[rel="canonical"]::attr(href)')
+    if "/itm/" not in item["url"]:
+        # the page can come back without the listing ("Oops! Looks like we're having trouble connecting to our server")
+        raise ValueError(f"ebay.com answered {result.context['url']} without the listing data")
     item["id"] = item["url"].split("/itm/")[1].split("?")[0]  # we can take ID from the URL
     item["price_original"] = css(".x-price-primary .ux-textspans::text")  # the price text sits in a nested span now
     item["price_converted"] = css(".x-price-approx__price ::text")  # ebay automatically converts price for some regions
