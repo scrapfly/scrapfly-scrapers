@@ -95,8 +95,10 @@ def parse_search(result: ScrapeApiResponse):
                     ".//div[contains(@data-testid, 'keyfacts')]/div[text() != '·']/text()"
                 ).getall(),
                 "address": i.xpath(".//div[contains(@data-testid, 'address')]//text()").get(),
+                # an "Exclusivité" badge can come before the agency name in the same strip
                 "agency": i.xpath(
-                    ".//div[contains(@data-testid, 'cardmfe-bottom')]/div//span[not(contains(text(), 'sur SeLoger Neuf'))]/text()"
+                    ".//div[contains(@data-testid, 'cardmfe-bottom')]/div//span"
+                    "[not(contains(text(), 'sur SeLoger Neuf')) and normalize-space() != 'Exclusivité']/text()"
                 ).get(),
             }
         )
