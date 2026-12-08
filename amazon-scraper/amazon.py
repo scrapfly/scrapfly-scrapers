@@ -275,7 +275,8 @@ def _page_summary(result: ScrapeApiResponse, expected: str = "product data") -> 
 async def scrape_product(url: str) -> List[Product]:
     """scrape Amazon.com product"""
     url = url.split("/ref=")[0]
-    asin = url.split("/dp/")[-1]
+    # the ASIN alone, also for a URL ending in "/" (otherwise the product is scraped again as its own variant)
+    asin = url.split("/dp/")[-1].strip("/").split("/")[0]
     log.info(f"scraping product {url}")
     try:
         product_result = await SCRAPFLY.async_scrape(
