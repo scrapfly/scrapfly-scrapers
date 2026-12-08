@@ -57,9 +57,14 @@ def profile_url(author: Optional[str]) -> Optional[str]:
 
 
 def comment_text(node) -> Optional[str]:
-    """join paragraph text from a shreddit comment body"""
-    parts = node.xpath(".//div[contains(@id, 'rtjson-content')]//p//text()").getall()
-    text = "".join(parts).strip()
+    """join paragraph text from a shreddit comment body, one line per paragraph and per line break"""
+    lines = []
+    for paragraph in node.xpath(".//div[contains(@id, 'rtjson-content')]//p"):
+        # a <br> starts a new line, the page's own indentation is not part of the text
+        parts = paragraph.xpath(".//text() | .//br")
+        text = "".join(re.sub(r"\s+", " ", part.get()) if isinstance(part.root, str) else "\n" for part in parts)
+        lines += [line.strip() for line in text.split("\n")]
+    text = "\n".join(line for line in lines if line)
     return text or None
 
 
@@ -94,7 +99,8 @@ async def scrape_paginated(
     data = parse(response)
     next_url = next_profile_page_url(response.selector)
 
-    while next_url and (max_pages is None or max_pages > 0):
+    # the first page counts toward max_pages
+    while next_url and (max_pages is None or max_pages > 1):
         response = await SCRAPFLY.async_scrape(ScrapeConfig(next_url, **BASE_CONFIG))
         data.extend(parse(response))
         next_url = next_profile_page_url(response.selector)
@@ -178,7 +184,8 @@ async def scrape_subreddit(subreddit_id: str, max_pages: int = None) -> Dict:
     subreddit_data = {"info": data["info"], "posts": data["post_data"]}
     cursor = data["cursor"]
 
-    while cursor and (max_pages is None or max_pages > 0):
+    # the first page counts toward max_pages
+    while cursor and (max_pages is None or max_pages > 1):
         page_url = (
             f"{REDDIT_URL}/svc/shreddit/community-more-posts/hot/"
             f"?after={cursor}%3D%3D&t=DAY&name={subreddit_id}&feedLength=3"
@@ -236,7 +243,8 @@ def parse_post_comments(response: ScrapeApiResponse) -> List[Dict]:
             "commentId": thing_id,
             "link": absolute_url(node.xpath("./@permalink").get()),
             "publishingDate": node.xpath("./@created").get(),
-            "commentBody": comment_text(node),
+            # comments are nested: read this comment's own body, not the text of the replies below it
+            "commentBody": comment_text(node.xpath(f".//div[@id='{thing_id}-comment-rtjson-content']/..")),
             "upvotes": parse_score(node),
         }
         parent_ids[thing_id] = node.xpath("./@parentid").get()

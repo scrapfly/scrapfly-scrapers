@@ -159,7 +159,8 @@ async def test_subreddit_scraping():
     for k in subreddit_schema:
         require_min_presence(data, k, min_perc=subreddit_schema[k].get("min_presence", 0.1))
 
-    assert len(subreddit_data["posts"]) >= 50
+    # 3 pages: 3 posts on the first page and about 24 on each later page
+    assert len(subreddit_data["posts"]) >= 40
 
 
 @pytest.mark.asyncio
