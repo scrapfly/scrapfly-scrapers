@@ -63,7 +63,8 @@ def parse_search(response: ScrapeApiResponse) -> Dict:
                 "productTitle": strip_text(
                     product.xpath(".//h3[contains(@class, 'v2-listing-card__titl')]/@title").get()
                 ),
-                "productImage": product.xpath("//img[@data-listing-card-listing-image]/@src").get(),
+                # the card's own image (a path starting with // would take the first image of the page)
+                "productImage": product.xpath(".//img[@data-listing-card-listing-image]/@src").get(),
                 "seller": seller.replace("From shop ", "") if seller else None,
                 "listingType": (
                     "Paid listing" if product.xpath(".//span[@data-ad-label='Ad by Etsy seller']") else "Free listing"
