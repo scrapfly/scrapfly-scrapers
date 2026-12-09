@@ -211,7 +211,9 @@ async def scrape_search(query: str, max_pages: int = 3) -> List[LowesSearchResul
             log.warning(f"skipped a search page that failed: {result}")
             continue
         try:
-            results.extend(parse_search(result)["data"])
+            # a product sponsored on one page can be listed again on another page: keep its first copy
+            seen = {item["product_id"] for item in results}
+            results.extend(item for item in parse_search(result)["data"] if item["product_id"] not in seen)
         except Exception as e:
             log.error(f"failed to scrape search page: {e}")
 
