@@ -69,7 +69,7 @@ def parse_directory(response: ScrapeApiResponse) -> dict:
     
     return {"companies": companies, "pagination": pagination}
 
-async def scrape_comapnies(urls: List[str]) -> List[Dict]:
+async def scrape_companies(urls: List[str]) -> List[Dict]:
     """scrape company data from zoominfo company pages"""
     to_scrape = [ScrapeConfig(url, **BASE_CONFIG) for url in urls]
     companies = []
@@ -101,6 +101,10 @@ async def scrape_comapnies(urls: List[str]) -> List[Dict]:
                 pass
     log.success(f"scraped {len(companies)} company pages data")
     return companies
+
+
+# the earlier, misspelled name of scrape_companies, kept so that existing code keeps working
+scrape_comapnies = scrape_companies
 
 
 async def scrape_directory(url: str, scrape_pagination=True) -> List[str]:
