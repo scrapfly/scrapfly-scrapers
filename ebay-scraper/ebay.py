@@ -196,9 +196,11 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
     for box in result.selector.css("ul.srp-results > li"):
         css = lambda css: box.css(css).get("").strip() or None
         location = box.xpath(".//*[contains(text(),'Located')]/text()").get()
-        price = css(".s-card__price::text") or css(".s-item__price::text")
+        # some loads serve the newer "su-item-card" cards, with their own class names
+        price = css(".s-card__price::text") or css(".s-item__price::text") or css(".su-item-card__price::text")
         url = css("a.s-card__link::attr(href)") or css("a.su-link::attr(href)")
         rating = box.xpath(".//span[contains(text(), 'positive')]/text()").get()
+        subtitle_rows = box.css(".s-card__subtitle, .su-item-card__subtitle")
 
         if price is None:
             continue  # skip boxes inside the best selling container
@@ -216,12 +218,13 @@ def parse_search(result: ScrapeApiResponse) -> List[Dict]:
         item = {
             "url": url.split("?")[0] if url else None,
             # a new listing's title starts with a "New Listing" label span
-            "title": css(".s-card__title span:not(.s-card__new-listing)::text"),
-            "price": css(".s-card__price::text") or css(".s-item__price::text"),
+            "title": css(".s-card__title span:not(.s-card__new-listing)::text")
+            or css(".su-item-card__title span::text"),
+            "price": price,
             "shipping": box.xpath(".//*[contains(text(),'delivery')]/text()").get(),
             "location": location.split("Located in ")[1] if location else None,
             # the item condition ("Pre-Owned") is the last subtitle row, an earlier row can list the product's details
-            "subtitles": (box.css(".s-card__subtitle")[-1:].css("span::text").get() or "").strip() or None,
+            "subtitles": (subtitle_rows[-1:].css("span::text").get() or "").strip() or None,
             "photo": css("img::attr(data-src)") or css("img::attr(src)"),
             "rating": re.search(r'[\d.]+%', rating).group() if rating and re.search(r'[\d.]+%', rating) else None,
             "rating_count": rating_count,
