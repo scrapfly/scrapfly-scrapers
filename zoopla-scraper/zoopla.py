@@ -251,7 +251,9 @@ async def scrape_search(
                 log.error(f"skipping a page that could not be scraped: {result}")
                 continue
             page_data = parse_search(result)["search_data"]
-            search_data.extend(page_data)
+            # a later page can list properties that an earlier page already had: keep each listing once
+            seen = {item["url"] for item in search_data if item["url"]}
+            search_data.extend(item for item in page_data if item["url"] not in seen)
     except Exception as e:
         log.error("An error occurred while scraping search pages: {}", e)
         pass
