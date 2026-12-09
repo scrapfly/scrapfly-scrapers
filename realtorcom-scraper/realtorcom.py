@@ -299,11 +299,12 @@ async def track_feed(url: str, output: Path, interval=60):
             changed = await scrape_feed(url=url)
             # check deduplication filter
             changed = {k: v for k, v in changed.items() if f"{k}:{v}" not in seen}
+            properties = []
             if changed:
                 # scrape properties and save to file - 1 property as JSON per line
-                properties = await asyncio.gather(scrape_property(url) for url in changed.keys())
+                properties = await asyncio.gather(*(scrape_property(url) for url in changed.keys()))
                 with output.open("a") as f:
-                    f.write("\n".join(json.dumps(property) for property in properties))
+                    f.write("".join(json.dumps(property) + "\n" for property in properties))
 
                 # add seen to deduplication filter
                 for k, v in changed.items():
