@@ -151,5 +151,12 @@ async def scrape_search(
             log.error(f"Error scraping {next_page_url}: {e}")
             break
 
+    # later pages list some properties again: keep each property once, by its link without the
+    # search parameters (n_pg, n_pos, ... change with the page and position)
+    unique_properties = {}
+    for item in all_properties:
+        unique_properties.setdefault(item["url"].split("?")[0], item)
+    all_properties = list(unique_properties.values())
+
     log.success(f"Scraped {len(all_properties)} properties across {pages_scraped} pages")
     return {"total_properties": total_properties, "total_pages": pages_scraped, "search_properties": all_properties}
