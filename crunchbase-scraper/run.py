@@ -22,7 +22,7 @@ async def run():
 
     url = "https://www.crunchbase.com/organization/tesla-motors/people"
     company = await crunchbase.scrape_company(url)
-    output.joinpath("company.json").write_text(json.dumps(company, indent=2, ensure_ascii=False))
+    output.joinpath("company.json").write_text(json.dumps(company, indent=2, ensure_ascii=False), encoding="utf-8")
 
     url = "https://www.crunchbase.com/person/elon-musk"
     person = await crunchbase.scrape_person(url)
