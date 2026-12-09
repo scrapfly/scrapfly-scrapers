@@ -232,8 +232,17 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
     """Parse product reviews from a Capterra review page."""
     sel = response.selector
     reviews = []
+    locked = 0
 
     for card in sel.css("div[data-test-id='review-cards-container'] > div > div"):
+        title = card.css("h3.font-semibold::text").get("").strip()
+        if not title:
+            # the container also holds elements that are not reviews and have no review title:
+            # the pagination bar, an advisor banner and a locked review ("Unlock full review", needs a login)
+            if "Unlock full review" in card.xpath("string(.)").get(""):
+                locked += 1
+            continue
+
         reviewer_texts = [
             t.strip()
             for t in card.xpath(
@@ -242,22 +251,23 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
             if t.strip()
         ]
 
-        name = reviewer_texts[0] if reviewer_texts else ""
-        role = reviewer_texts[1] if len(reviewer_texts) > 1 else None
-        industry = reviewer_texts[2] if len(reviewer_texts) > 2 else None
-
+        # the lines before "Used the software for:" are the name, the role and the industry;
+        # a reviewer without a role or an industry has fewer lines, so never read past the marker
         usage_duration = None
+        profile_texts = reviewer_texts
         for i, text in enumerate(reviewer_texts):
-            if "used the software for" in text.lower() and i + 1 < len(reviewer_texts):
-                usage_duration = reviewer_texts[i + 1]
-                # industry may appear before the usage marker, so stop after match
-                if industry and "used the software for" in industry.lower():
-                    industry = reviewer_texts[2] if len(reviewer_texts) > 2 else None
+            if "used the software for" in text.lower():
+                profile_texts = reviewer_texts[:i]
+                if i + 1 < len(reviewer_texts):
+                    usage_duration = reviewer_texts[i + 1]
                 break
+
+        name = profile_texts[0] if profile_texts else ""
+        role = profile_texts[1] if len(profile_texts) > 1 else None
+        industry = profile_texts[2] if len(profile_texts) > 2 else None
 
         avatar = card.css('img[data-testid="reviewer-profile-pic"]::attr(src)').get()
 
-        title = card.css("h3.font-semibold::text").get("").strip()
         date = card.css(".typo-0.text-neutral-90::text").get()
 
         likelihood_raw = card.css('progress[max="10"]::attr(value)').get()
@@ -273,9 +283,9 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
             "likelihood_to_recommend": likelihood,
         }
 
-        review_body = card.xpath(
-            './/div[contains(@class,"!mt-4")]//p[1]'
-        ).xpath("string(.)").get()
+        # the overall comment is the paragraph of the "!mt-4" block; on the newer cards that block holds the
+        # pros and cons, and the free text answers "What problem is <product> solving and how is that benefiting you?"
+        review_body = card.xpath('.//div[contains(@class,"!mt-4")]/p[1]').xpath("string(.)").get()
 
         pros = cons = None
         for section in card.css(".space-y-2"):
@@ -284,6 +294,8 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
                 pros = section.css("p").xpath("string(.)").get()
             elif icon_title == "Negative icon":
                 cons = section.css("p").xpath("string(.)").get()
+            elif not review_body and "solving" in "".join(section.xpath(".//text()[not(ancestor::p)]").getall()):
+                review_body = section.css("p").xpath("string(.)").get()
 
         reviews.append(
             Review(
@@ -301,6 +313,8 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
             )
         )
 
+    if locked:
+        log.info(f"skipped {locked} locked reviews (the page shows them only after a login)")
     return reviews
 
 

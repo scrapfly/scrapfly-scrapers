@@ -30,9 +30,9 @@ category_product_schema = {
 }
 
 review_schema = {
-    "title": {"type": "string"},
+    "title": {"type": "string", "required": True, "minlength": 1},
     "date": {"type": "string", "nullable": True},
-    "reviewer_name": {"type": "string"},
+    "reviewer_name": {"type": "string", "required": True, "minlength": 1},
     "reviewer_role": {"type": "string", "nullable": True},
     "reviewer_industry": {"type": "string", "nullable": True},
     "reviewer_usage_duration": {"type": "string", "nullable": True},
