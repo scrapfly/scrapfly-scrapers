@@ -196,13 +196,19 @@ def parse_review_page(response: ScrapeApiResponse):
             ".//div[contains(@class, 'elv-text-lg') and contains(@class, 'elv-font-bold')]/text()"
         ).get()
 
-        # selectors for review likes and dislikes
-        review_likes_parts = review.xpath(".//section[div[contains(text(), 'What do you like best')]]/p")
+        # selectors for review likes and dislikes: a <div> heading followed by the <p> paragraphs on the first page;
+        # the reviews fragment of the following pages (since 2026-12-08) has an <h4> heading and the paragraphs
+        # inside a "Show More" box
+        review_likes_parts = review.xpath(
+            ".//section[*[self::div or self::h4][contains(text(), 'What do you like best')]]//p"
+        )
         review_likes = (
             join_paragraphs(review_likes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
         )
 
-        review_dislikes_parts = review.xpath(".//section[div[contains(text(), 'What do you dislike')]]/p")
+        review_dislikes_parts = review.xpath(
+            ".//section[*[self::div or self::h4][contains(text(), 'What do you dislike')]]//p"
+        )
         review_dislikes = (
             join_paragraphs(review_dislikes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
         )
