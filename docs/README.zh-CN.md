@@ -192,7 +192,7 @@ poetry run pytest test.py                 # 运行该爬虫的测试
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-chatgpt">How to Scrape ChatGPT in 2026</a></td>
     <td>
     <ul>
-        <li><a href="../chatgpt-scraper/results/conversations.json">Conversations</a></li>
+        <li><a href="../chatgpt-scraper/results/conversation.md">Conversation</a></li>
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/chatgpt-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/chatgpt-scraper.svg" alt="chatgpt-scraper-status"></a></td>

@@ -10,7 +10,7 @@ ChatGPT.com의 익명 대화 데이터 수집용 예제 스크레이퍼로, [Scr
 
 - **가이드:** [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt)
 - **코드:** [`chatgpt.py`](chatgpt.py) · **실행 예제:** [`run.py`](run.py) · **테스트:** [`test.py`](test.py)
-- **샘플 출력:** [Conversations](results/conversations.json)
+- **샘플 출력:** [Conversation](results/conversation.md)
 
 ## 수집하는 데이터
 
@@ -18,7 +18,7 @@ ChatGPT.com의 익명 대화 데이터 수집용 예제 스크레이퍼로, [Scr
 
 ## 함수
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 이 함수들은 `async`입니다. `asyncio.run(...)`으로 실행하거나 `await`로 호출하세요.
 
@@ -39,12 +39,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-## 출력
-
-함수는 일반 딕셔너리와 리스트를 반환합니다. 샘플 출력의 필드(첫 번째 항목의 최상위 키)는 다음과 같습니다.
-
-- [`results/conversations.json`](results/conversations.json): `conversation_id`, `messages`
 
 ## Scrapfly 설정
 

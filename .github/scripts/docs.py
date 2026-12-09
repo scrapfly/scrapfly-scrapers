@@ -24,7 +24,7 @@ Where each part comes from:
 - the folder README.md: written from the entry above plus the code: the `scrape_*` functions with their return type
   and docstring, the TypedDict result types with their fields, the `BASE_CONFIG` settings, the tests of test.py and
   example calls found in run.py (calls with literal arguments only, lists cut to two items);
-- sample datasets: every results/*.json file; functions (llms.txt): the scrape_* functions of the scraper code with
+- sample datasets: every results/*.json (and *.md) file; functions (llms.txt): the scrape_* functions of the scraper code with
   the first paragraph of their docstring;
 - status: the nightly badge that .github/scripts/ci_status.py writes to the ci-status branch, linked to the
   scraper's page of the last run there (each test with its job log).
@@ -387,7 +387,8 @@ def scrapers() -> list:
         info = extra.get(folder.name, {})
         guides = info.get("guides") or ([{"url": readme_guide(folder)}] if readme_guide(folder) else [])
         labels = info.get("datasets", {})
-        files = sorted(p.name for p in folder.glob("results/*.json"))
+        # JSON datasets, plus markdown output (chatgpt saves its answer as markdown)
+        files = sorted(p.name for p in folder.glob("results/*") if p.suffix in (".json", ".md"))
         # labelled files first, in the order of scrapers.json, then the others
         files = [f for f in labels if f in files] + [f for f in files if f not in labels]
         module = module_file(folder)

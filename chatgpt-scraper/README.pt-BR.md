@@ -10,7 +10,7 @@ Scraper de exemplo que coleta dados de conversas anônimas do ChatGPT.com, escri
 
 - **Guia:** [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt)
 - **Código:** [`chatgpt.py`](chatgpt.py) · **Execução de exemplo:** [`run.py`](run.py) · **Testes:** [`test.py`](test.py)
-- **Saída de exemplo:** [Conversations](results/conversations.json)
+- **Saída de exemplo:** [Conversation](results/conversation.md)
 
 ## O que ele extrai
 
@@ -18,7 +18,7 @@ Scraper de exemplo que coleta dados de conversas anônimas do ChatGPT.com, escri
 
 ## Funções
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 As funções são `async`: execute-as com `asyncio.run(...)` ou use `await`.
 
@@ -39,12 +39,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-## Saída
-
-As funções retornam dicionários e listas simples. Campos da saída de exemplo (chaves de primeiro nível do primeiro item):
-
-- [`results/conversations.json`](results/conversations.json): `conversation_id`, `messages`
 
 ## Configurações do Scrapfly
 

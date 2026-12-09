@@ -76,6 +76,7 @@ js_scenario = [
 
 
 async def scrape_conversation(prompt: str) -> str:
+    """ask ChatGPT a prompt and return its answer as markdown"""
     url = f"https://chatgpt.com/?prompt={quote_plus(prompt)}"
     log.info("scraping conversation for prompt: {}", prompt)
     response = await SCRAPFLY.async_scrape(

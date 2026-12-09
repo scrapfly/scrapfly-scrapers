@@ -10,7 +10,7 @@
 
 - **指南:** [How to Scrape ChatGPT in 2026](https://scrapfly.io/blog/posts/how-to-scrape-chatgpt)
 - **代码:** [`chatgpt.py`](chatgpt.py) · **示例运行:** [`run.py`](run.py) · **测试:** [`test.py`](test.py)
-- **示例输出:** [Conversations](results/conversations.json)
+- **示例输出:** [Conversation](results/conversation.md)
 
 ## 抓取内容
 
@@ -18,7 +18,7 @@
 
 ## 函数
 
-- `scrape_conversation(prompt)` → `str`
+- `scrape_conversation(prompt)` → `str`: ask ChatGPT a prompt and return its answer as markdown
 
 这些函数是 `async` 函数：请使用 `asyncio.run(...)` 运行，或使用 `await` 调用。
 
@@ -39,12 +39,6 @@ async def main():
 
 asyncio.run(main())
 ```
-
-## 输出
-
-这些函数返回普通的字典和列表。示例输出的字段（第一项的顶层键）：
-
-- [`results/conversations.json`](results/conversations.json): `conversation_id`, `messages`
 
 ## Scrapfly 设置
 
