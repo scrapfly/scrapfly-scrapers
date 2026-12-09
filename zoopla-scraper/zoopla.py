@@ -50,9 +50,11 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
     if not url or "/details/" not in urlparse(url).path:
         raise ValueError("Zoopla returned a page without property details")
     price = selector.xpath("//p[contains(text(),'£')]/text()").get()
-    receptions = selector.xpath("//p[contains(text(),'reception')]/text()").get()
-    baths = selector.xpath("//p[contains(text(),'bath')]/text()").get()
-    beds = selector.xpath("//p[contains(text(),'bed')]/text()").get()
+    # only the "2 beds" / "1 bath" / "1 reception" lines: a studio has no beds line and the first text
+    # mentioning "bed" was then a description paragraph
+    receptions = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ receptions?$')]/text()").get()
+    baths = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ baths?$')]/text()").get()
+    beds = selector.xpath(r"//p[re:test(normalize-space(text()), '^\d+ beds?$')]/text()").get()
     gmap_source = selector.xpath("(//section[@aria-labelledby='local-area']//picture/source/@srcset)[last()]").get()
     # the map image path is "/static/{longitude},{latitude},{zoom}/..."
     coordinates = gmap_source.split("/static/")[1].split("/")[0] if gmap_source else None
@@ -72,7 +74,12 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
             )
 
     nearby = []
-    for i in selector.xpath("//div[section[contains(@aria-label,'Travel')]]/section[3]//li/div"):
+    # the older markup had the stations and schools in the travel block (today it only matches an icon without text)
+    points_of_interest = selector.xpath("//div[section[contains(@aria-label,'Travel')]]/section[3]//li/div[.//p]")
+    if not points_of_interest:
+        # the stations and schools lists under the map; a page without them gives an empty list
+        points_of_interest = selector.xpath("//li[contains(@class, 'PointsOfInterest_pointsOfInterestListItem')]/div")
+    for i in points_of_interest:
         distance = i.xpath(".//p[2]/text()").get()
         nearby.append(
             {
@@ -92,9 +99,14 @@ def parse_property(response: ScrapeApiResponse) -> Optional[PropertyResult]:
             "amount": int(price.split(" ")[0].replace("£", "").replace(",", "")) if price else None,
             "currency": "£",
         },
-        "gallery": selector.xpath("//li[contains(@data-key,'gallery')]/picture/source[last()]/@srcset").getall(),
+        # srcset values read "<image link>:p 480w" (a link that answers 404): keep the link, as the search does
+        "gallery": [
+            src.split(":p")[0]
+            for src in selector.xpath("//li[contains(@data-key,'gallery')]/picture/source[last()]/@srcset").getall()
+        ],
         "epcRating": selector.xpath("//p[contains(text(),'EPC')]/text()").get(),
-        "floorArea": selector.xpath("//p[contains(text(),'ft')]/text()").get(),
+        # "1,023 sq. ft" (any text containing "ft", such as "after", matched before)
+        "floorArea": selector.xpath("//p[contains(text(),'sq. ft')]/text()").get(),
         "numOfReceptions": int(receptions.split(" ")[0]) if receptions else None,
         "numOfBathrooms": int(baths.split(" ")[0]) if baths else None,
         "numOfBedrooms": int(beds.split(" ")[0]) if beds else None,
@@ -159,7 +171,8 @@ def parse_search(response: ScrapeApiResponse):
 
     for box in boxes:
         url = box.xpath(".//a/@href").get()
-        if not url:
+        # the results list also holds article cards (e.g. "/discover/buying/..."), not listings
+        if not url or "/details/" not in url:
             continue
         price = box.xpath(".//p[contains(@class, 'priceText')]/text()").get()
         sq_ft = box.xpath(".//span[contains(text(),'sq ft')]/text()").get()
@@ -170,7 +183,8 @@ def parse_search(response: ScrapeApiResponse):
         bedrooms = box.xpath(".//span[(contains(text(), 'bed'))]/text()").get()
         livingrooms = box.xpath(".//span[(contains(text(), 'reception'))]/text()").get()
         image = box.xpath(".//picture/source/@srcset").get()
-        agency = box.xpath("//img[contains(@src,'agent')]/@alt").get()
+        # the agency logo of this card (a relative path, "//img" would give every card the page's first agency)
+        agency = box.xpath(".//img[contains(@src,'agent')]/@alt").get()
         item = {
             "price": int(price.split(" ")[0].replace("£", "").replace(",", "")) if price else None,
             "priceCurrency": "Sterling pound £",
@@ -185,6 +199,9 @@ def parse_search(response: ScrapeApiResponse):
             "justAdded": bool(box.xpath(".//div[text()='Just added']/text()").get()),
             "agency": agency
         }
+        # a featured listing can be shown again further down the same page: keep it once
+        if any(listed["url"] == item["url"] for listed in data):
+            continue
         data.append(item)
     return {"search_data": data, "total_pages": total_pages}
 

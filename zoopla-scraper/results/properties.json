@@ -9,12 +9,12 @@
       "currency": "£"
     },
     "gallery": [
-      "https://lid.zoocdn.com/u/480/360/8a984e0e57b99a1dcc1076531e7230bb483062ea.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/b0022e5a387f37237e77f0d351f648a7d7e8f95f.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/f03bfb918caab38aa59f1215e3acb31e9cfd8ef3.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/0f408e66ef70ed6e4edf2a519d3fcae36cb79123.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/874a24fe78ede2ef37c949b315554cc2f25ec255.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/3e21dfd14d7e4b6632a9723973c2d4963eb77c37.jpg:p 480w"
+      "https://lid.zoocdn.com/u/480/360/8a984e0e57b99a1dcc1076531e7230bb483062ea.jpg",
+      "https://lid.zoocdn.com/u/480/360/b0022e5a387f37237e77f0d351f648a7d7e8f95f.jpg",
+      "https://lid.zoocdn.com/u/480/360/f03bfb918caab38aa59f1215e3acb31e9cfd8ef3.jpg",
+      "https://lid.zoocdn.com/u/480/360/0f408e66ef70ed6e4edf2a519d3fcae36cb79123.jpg",
+      "https://lid.zoocdn.com/u/480/360/874a24fe78ede2ef37c949b315554cc2f25ec255.jpg",
+      "https://lid.zoocdn.com/u/480/360/3e21dfd14d7e4b6632a9723973c2d4963eb77c37.jpg"
     ],
     "epcRating": null,
     "floorArea": null,
@@ -38,15 +38,50 @@
       "Energy Efficient"
     ],
     "coordinates": {
-      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.31937,51.511164,13/400x200@2x.webp?marker=-0.31937%2C51.511164%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1792918178&Key-Pair-Id=K12772E47ES84B&Signature=Z4~VaS5HEyQ1HceKlwuFHm1LHeQFnX9n1WOA-DSkV3C68EjLX4PTPBSsSuvY3ZtVvav2VoDH8Qlj9sfdqzN6IT100UG-zwxwjrXQiDswSQXiLxiLG54MkV09hmoVKE1AfL50yVQ0flv~eYpgXdM3PmAmsrRwt3B-CtJpe2lXRzA51I1-E-O592K6htjn8cFvnX0WoyWgqHmssXwVc~umof8-lAwI~UOKIgvC6G6YCNIfwSPISD0Ka2WLvUKDzqTvMhgqsYc-msX5X5Ep4EatYXKrV24Q5ZGoaBkv~4zY49YVJaQtEB2doQCiZrWXwHVSKWk6CBXc~nFtJU6HmLR-mw__ 400w",
+      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.31937,51.511164,13/400x200@2x.webp?marker=-0.31937%2C51.511164%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1795185972&Key-Pair-Id=K12772E47ES84B&Signature=g72OAR7jXLSaBC2ArwAv6eFvplPCBV1RamNT8gtEtEXdwi7arhTypV4rFMNho84USR~xgbykaN889GaaUKS2DEPgFpgb3M3reiG5m1~~KuNWxbIQsxuEj6kcQzz8vEMPpglBxfxboBrz1KCAxr86tX1k~SOEwPBqXNc-SJN3cFP6E3yPo1vzoHOFHpOugDVfp-FtIbsy1upsvRf~dLQR6BkHasl6vy8qP2BTpo4oLPlrxfdsGzp9DafTTDXiGis5TzBImNEPCDMyNw0VUuG9I7EM1pStXRdMyu2KvekvOc4LPol~dyPXoP5jQXxDF3Ei6UsAUPjLaqbAY5mkYyGq0A__ 400w",
       "latitude": 51.511164,
       "longitude": -0.31937
     },
     "nearby": [
       {
-        "title": null,
-        "distance": null,
-        "unit": null
+        "title": "West Ealing",
+        "distance": 0.2,
+        "unit": "miles"
+      },
+      {
+        "title": "Drayton Green",
+        "distance": 0.6,
+        "unit": "miles"
+      },
+      {
+        "title": "Ealing Broadway",
+        "distance": 0.8,
+        "unit": "miles"
+      },
+      {
+        "title": "Hanwell",
+        "distance": 0.8,
+        "unit": "miles"
+      },
+      {
+        "title": "Insights Independent School",
+        "distance": 0.1,
+        "unit": "miles"
+      },
+      {
+        "title": "St John's Primary School",
+        "distance": 0.2,
+        "unit": "miles"
+      },
+      {
+        "title": "Drayton Green Primary School",
+        "distance": 0.4,
+        "unit": "miles"
+      },
+      {
+        "title": "Avenue House School",
+        "distance": 0.4,
+        "unit": "miles"
       }
     ],
     "agent": {
@@ -65,21 +100,21 @@
       "currency": "£"
     },
     "gallery": [
-      "https://lid.zoocdn.com/u/480/360/84f4aad8edbf06e9603ff71f9a1e5a67feac7ad1.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/1090d4a4b57cdd7243e477a67170fddc029ec4fc.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/41648d9b8bb38d533ff0e390a14e20b20e9702ce.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/893ec1ad1f5f88ffd260daf56a950e03e9299a9e.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/7c8f98ba1d506d5a6de50103a610b608a8cbd4ea.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/691423b10794c90465066e266503789bdfe58646.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/60de61786b540ee628a804ce697b867eb305c8f4.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/9c3c69fb2b540ce7a85d14f99c4217d9df98e292.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/26f45ce6f0ea252885cd3e0fa5070c5dbe65b3e9.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/55c63e1342b57db22a991e5f26cc8b713db96eb6.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/38a60230b46b9b5a89b56048900735fbf8151c29.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/46f4c34b98fc84f2c12baaf4f1a69d93e7754559.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/63d90568f8174fede532993321c1add14eb62f0f.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/bf4b1450968d1d7a326b0951fa9599d5a9b947c5.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/dfa38325f0115eae2cb2cbaf0dc00e52d3418282.jpg:p 480w"
+      "https://lid.zoocdn.com/u/480/360/84f4aad8edbf06e9603ff71f9a1e5a67feac7ad1.jpg",
+      "https://lid.zoocdn.com/u/480/360/1090d4a4b57cdd7243e477a67170fddc029ec4fc.jpg",
+      "https://lid.zoocdn.com/u/480/360/41648d9b8bb38d533ff0e390a14e20b20e9702ce.jpg",
+      "https://lid.zoocdn.com/u/480/360/893ec1ad1f5f88ffd260daf56a950e03e9299a9e.jpg",
+      "https://lid.zoocdn.com/u/480/360/7c8f98ba1d506d5a6de50103a610b608a8cbd4ea.jpg",
+      "https://lid.zoocdn.com/u/480/360/691423b10794c90465066e266503789bdfe58646.jpg",
+      "https://lid.zoocdn.com/u/480/360/60de61786b540ee628a804ce697b867eb305c8f4.jpg",
+      "https://lid.zoocdn.com/u/480/360/9c3c69fb2b540ce7a85d14f99c4217d9df98e292.jpg",
+      "https://lid.zoocdn.com/u/480/360/26f45ce6f0ea252885cd3e0fa5070c5dbe65b3e9.jpg",
+      "https://lid.zoocdn.com/u/480/360/55c63e1342b57db22a991e5f26cc8b713db96eb6.jpg",
+      "https://lid.zoocdn.com/u/480/360/38a60230b46b9b5a89b56048900735fbf8151c29.jpg",
+      "https://lid.zoocdn.com/u/480/360/46f4c34b98fc84f2c12baaf4f1a69d93e7754559.jpg",
+      "https://lid.zoocdn.com/u/480/360/63d90568f8174fede532993321c1add14eb62f0f.jpg",
+      "https://lid.zoocdn.com/u/480/360/bf4b1450968d1d7a326b0951fa9599d5a9b947c5.jpg",
+      "https://lid.zoocdn.com/u/480/360/dfa38325f0115eae2cb2cbaf0dc00e52d3418282.jpg"
     ],
     "epcRating": "EPC Rating: B",
     "floorArea": "1,023 sq. ft",
@@ -106,15 +141,50 @@
       "Bike Sheds"
     ],
     "coordinates": {
-      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.315239,51.507911,13/400x200@2x.webp?marker=-0.315239%2C51.507911%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1792918784&Key-Pair-Id=K12772E47ES84B&Signature=RyZPfV1Oexm6NO56VX8M14KneKa27Xsiwbe4ll1~XeEeMWYBpRkHrecn6pcIC6suJEGf8JbVOe8yizxvWvkCImesnGcSYrw02HWxZu00ryYbd2lSIefzS6fxmIojvyeUCMkZgc0Bwiq7xqqkb9XZpnceM8bkTheIaK~WtoJrztfMAFU0~a92HEND5IAnXR84CsNb6TkzZElPsprdXI9MipdbLFzUlQjFXXFLFMYh0TcsgCB36BLcdl8oo2wuNuDakRcOBbPmaGoEWd~e0IY8lrimLyPqE2ntJLgjI9wTbqyaE3IIXu7t972wJnP-c1~BO9ANwH8yGjLhlSgAcGcGpQ__ 400w",
+      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.315239,51.507911,13/400x200@2x.webp?marker=-0.315239%2C51.507911%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1795185986&Key-Pair-Id=K12772E47ES84B&Signature=EbzqnxAeEV2TtKTEvz3mpzun4BKOYOaWIlcGL3fFQKfR0OxVIOtbOFeC9EsaE3mgV3C3Zau3AC0qpbtxoMbEMsTkON6vTKjpu~XkplFrGsM4ThyOSfeSY8wxXsb3x6G0SpXkrhzyQ4GHmB699-A5Vzfm46KkIVd0saMmBHrcWbhJmUQ-ujBEuZfuvceIY9xkJncHS1mMrGTwGQltcGpov4hSqjO~-5ONo9039aIQmSjCRozdtE-iSn2gYMveyPiMDUaq0RbKJ-NDrMny0LXOUm-tLRe~Akqs2JOhhIvEtlLU~c637jMICc49DREq9xI9siSQni-G7YjXKq9ypNATfw__ 400w",
       "latitude": 51.507911,
       "longitude": -0.315239
     },
     "nearby": [
       {
-        "title": null,
-        "distance": null,
-        "unit": null
+        "title": "West Ealing",
+        "distance": 0.4,
+        "unit": "miles"
+      },
+      {
+        "title": "South Ealing",
+        "distance": 0.6,
+        "unit": "miles"
+      },
+      {
+        "title": "Northfields",
+        "distance": 0.6,
+        "unit": "miles"
+      },
+      {
+        "title": "Ealing Broadway",
+        "distance": 0.8,
+        "unit": "miles"
+      },
+      {
+        "title": "Insights Independent School",
+        "distance": 0.4,
+        "unit": "miles"
+      },
+      {
+        "title": "Clifton Lodge School",
+        "distance": 0.4,
+        "unit": "miles"
+      },
+      {
+        "title": "Ealing Independent College",
+        "distance": 0.4,
+        "unit": "miles"
+      },
+      {
+        "title": "St John's Primary School",
+        "distance": 0.5,
+        "unit": "miles"
       }
     ],
     "agent": {
@@ -133,16 +203,16 @@
       "currency": "£"
     },
     "gallery": [
-      "https://lid.zoocdn.com/u/480/360/776bfc45ceef5c487c9583e63c5dd781f1e01613.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/0c7b2e5723db30e2768e657fa2c652ff3109edbe.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/212ad00bebffc88185043c9a74e7d79ebd5c8e25.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/5675cdd13aec040eac8035ffcc9fe5d490e64c95.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/29f086528f2d8568ba76eb99d90359f618e07f60.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/8d7557a6d7b9eb881ac9aefb3517494c47cc3a9e.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/544699fa970a715249c27920abc4bab096839db9.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/50420195d17a8bd2790de0591ac56241f646c661.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/a8044b005a4af6dc4f46893bc5d507456c7a4df7.jpg:p 480w",
-      "https://lid.zoocdn.com/u/480/360/a56ac29c458d40ab323cb7557d474080c327d700.jpg:p 480w"
+      "https://lid.zoocdn.com/u/480/360/776bfc45ceef5c487c9583e63c5dd781f1e01613.jpg",
+      "https://lid.zoocdn.com/u/480/360/0c7b2e5723db30e2768e657fa2c652ff3109edbe.jpg",
+      "https://lid.zoocdn.com/u/480/360/212ad00bebffc88185043c9a74e7d79ebd5c8e25.jpg",
+      "https://lid.zoocdn.com/u/480/360/5675cdd13aec040eac8035ffcc9fe5d490e64c95.jpg",
+      "https://lid.zoocdn.com/u/480/360/29f086528f2d8568ba76eb99d90359f618e07f60.jpg",
+      "https://lid.zoocdn.com/u/480/360/8d7557a6d7b9eb881ac9aefb3517494c47cc3a9e.jpg",
+      "https://lid.zoocdn.com/u/480/360/544699fa970a715249c27920abc4bab096839db9.jpg",
+      "https://lid.zoocdn.com/u/480/360/50420195d17a8bd2790de0591ac56241f646c661.jpg",
+      "https://lid.zoocdn.com/u/480/360/a8044b005a4af6dc4f46893bc5d507456c7a4df7.jpg",
+      "https://lid.zoocdn.com/u/480/360/a56ac29c458d40ab323cb7557d474080c327d700.jpg"
     ],
     "epcRating": null,
     "floorArea": "575 sq. ft",
@@ -176,15 +246,50 @@
       "Double glazing"
     ],
     "coordinates": {
-      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.319468,51.511246,13/400x200@2x.webp?marker=-0.319468%2C51.511246%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1792918203&Key-Pair-Id=K12772E47ES84B&Signature=joY-Qh-D6KmblFhGm04xcncES5zgUnwVGpg6M1ACzplX4WQ9WVseLTCkfD2xWbnNyEyta4IZukv2ykYTAh2vIbptTGxdPuE-kBvLVbKYgaEsBa4sjQ53zq9pCOoBnPtmWtLCCYRV2Te0a2GYFtYAcuq0Ni6YSytyK13QIGAqsakfyK7DI7YeZMJnpUvvos0muH-SIh8W0JylC044zSXU4tEGNoLE34oTnMmeugTi7HHu5C~wtZc9~g8FDDiDMWzpKttAZoXRIpXv0DglXfdhOHFED~zHgZNanJXYPBadzBo8bcO7BlFCHHk2YJVz7qyGCipFptU1h4HvMtPoNAxdEA__ 400w",
+      "googleMapeSource": "https://maps.prod.zoopla.co.uk/styles/portal/static/-0.319468,51.511246,13/400x200@2x.webp?marker=-0.319468%2C51.511246%7Cmap-static-pin-purple-76.png%7Cscale%3A0.5&Expires=1795186034&Key-Pair-Id=K12772E47ES84B&Signature=LETmL7dgEzrNseQCL8laXlgrR2ZGwQ2h6ea7lfHKlPQU-7TOa4MbkOFNtFcXZiDvXgYZo-Hdury9LfFzV~WJkILWmqCbO9j6MYUFP6ehelqLxeugB0WOLtxbsbSu2FKESJgR0FFsKpBCXOWG-B89qbDeB-s4vQpl-WCCHQBuYg9EvRb22yL9aRqzAF-ubap4Tudx2IgSMSau-ANI5aGM40d3xvtu3eGNltyNofqys5zqH-Qa5n0mlXzKlqWyDIWcawMT1lvyJYqBeOQU6MtQ6T3PrlLJ3Mt7idVS06gQKScV189QKNOMxTPGE8awPOvf2tq2A4Mt-1JZ88sxBwn~Eg__ 400w",
       "latitude": 51.511246,
       "longitude": -0.319468
     },
     "nearby": [
       {
-        "title": null,
-        "distance": null,
-        "unit": null
+        "title": "West Ealing",
+        "distance": 0.2,
+        "unit": "miles"
+      },
+      {
+        "title": "Drayton Green",
+        "distance": 0.6,
+        "unit": "miles"
+      },
+      {
+        "title": "Ealing Broadway",
+        "distance": 0.8,
+        "unit": "miles"
+      },
+      {
+        "title": "Hanwell",
+        "distance": 0.8,
+        "unit": "miles"
+      },
+      {
+        "title": "Insights Independent School",
+        "distance": 0.1,
+        "unit": "miles"
+      },
+      {
+        "title": "St John's Primary School",
+        "distance": 0.2,
+        "unit": "miles"
+      },
+      {
+        "title": "Drayton Green Primary School",
+        "distance": 0.3,
+        "unit": "miles"
+      },
+      {
+        "title": "Avenue House School",
+        "distance": 0.4,
+        "unit": "miles"
       }
     ],
     "agent": {
