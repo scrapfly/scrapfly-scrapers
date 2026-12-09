@@ -108,6 +108,8 @@ def _parse_metadata(card) -> tuple[Optional[str], Optional[str], Optional[str]]:
 
 def _parse_location_and_source(loc_raw: str) -> tuple[Optional[str], Optional[str]]:
     """Split 'City, ST • via LinkedIn' into location and job board."""
+    # the text keeps the page's spacing ("San Francisco, CA  (+1 other)      •  via ..."): one space between words
+    loc_raw = " ".join(loc_raw.split())
     if " via " in loc_raw:
         location_part, source_part = loc_raw.split(" via ", 1)
         location = location_part.replace("•", "").strip() or None
