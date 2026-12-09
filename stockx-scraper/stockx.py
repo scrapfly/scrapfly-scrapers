@@ -109,6 +109,9 @@ async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
             continue
         data = parse_nextjs(result)
         _page_results = nested_lookup("results", data)[0]
-        product_previews.extend([edge["node"] for edge in _page_results["edges"] if not edge.get("isAd")])
+        # a later page can list a product of an earlier page again: keep each product once
+        seen = {product.get("id") for product in product_previews}
+        page_products = [edge["node"] for edge in _page_results["edges"] if not edge.get("isAd")]
+        product_previews.extend(product for product in page_products if product.get("id") not in seen)
     log.info("scraped {} products from {}", len(product_previews), url)
     return product_previews
