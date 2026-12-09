@@ -143,6 +143,8 @@ async def scrape_search(query: str, max_pages: int = 10) -> List[Dict]:
                 continue
             data = json.loads(result.content).get("data", {})
             items = data.get("productsList", [])
-            results.extend(items)
+            # the result list can shift between two page requests, so a product can come back on the next page
+            seen = {item.get("id") for item in results}
+            results.extend(item for item in items if item.get("id") not in seen)
     log.success(f"Scraped {len(results)} product listings from search")
     return results
