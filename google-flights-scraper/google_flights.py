@@ -380,7 +380,9 @@ def parse_flights(
             "span[aria-label^='Arrival time']::text"
         ).get()
 
-        price = _find(r"From (\d[\d,]*) \w+ dollars", label) or "0"
+        # null when the card says "Total price is unavailable" (not a price of 0);
+        # any currency word after the number ("US dollars", "euros", "British pounds")
+        price = _find(r"From (\d[\d,]*) ", label)
         duration_label = (
             card.css("div[aria-label^='Total duration']::attr(aria-label)").get() or ""
         )
@@ -424,6 +426,11 @@ def parse_price_insights(response: ScrapeApiResponse) -> Optional[PriceInsights]
         body = ((xhr.get("response") or {}).get("body") or "").strip()
         if body and "GetCalendarGrid" in xhr.get("url", ""):
             calendar_grid_entries.extend(_parse_calendar_response(body))
+    # the calendar is loaded in overlapping parts: keep each date pair once
+    unique_entries = {}
+    for entry in calendar_grid_entries:
+        unique_entries.setdefault((entry["depart"], entry["ret"]), entry)
+    calendar_grid_entries = list(unique_entries.values())
 
     if not any([booking_window, current_level, low, high, savings]):
         if calendar_grid_entries:
