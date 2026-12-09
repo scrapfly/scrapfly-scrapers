@@ -133,7 +133,9 @@ async def scrape_search(
         except ValueError as error:  # a page that came back without listings, e.g. the site's home page
             log.error(f"skipping a page without search results: {error}")
             continue
-        search_data.extend(data)
+        # a listing shown on one page can be listed again on another page: keep its first copy
+        seen = {item["url"] for item in search_data}
+        search_data.extend(item for item in data if item["url"] not in seen)
     log.success(f"scraped {len(search_data)} listings from search pages")
     return search_data
 
