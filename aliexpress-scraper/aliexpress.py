@@ -210,11 +210,16 @@ async def scrape_product_reviews(product_id: str, max_scrape_pages: int = None):
     # create scrape configs for other pages and scrape them concurrently
     log.info(f"scraping reviews pagination of product {product_id}, {max_pages - 1} pages remaining")
     to_scrape = [scrape_config_for_page(page) for page in range(2, max_pages + 1)]
+    # a review page can list again reviews that an earlier page already had: keep each review once
+    seen = {review["evaluationId"] for review in data["reviews"]}
     async for result in SCRAPFLY.concurrent_scrape(to_scrape):
         if isinstance(result, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {result}")
             continue
-        data["reviews"].extend(parse_review_page(result)["reviews"])
+        for review in parse_review_page(result)["reviews"]:
+            if review["evaluationId"] not in seen:
+                seen.add(review["evaluationId"])
+                data["reviews"].append(review)
     log.success(f"scraped {len(data['reviews'])} from review pages")
     data.pop("max_pages")
     return data
