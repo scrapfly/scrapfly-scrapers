@@ -141,8 +141,9 @@ def parse_product(result: ScrapeApiResponse) -> Product:
         discount = selector.xpath("//span[contains(@class,'price-default--discount')]//text()").get()
     pricing = {
         "priceCurrency": "USD $",        
-        "price": float(price.split("$")[-1]) if price else None, # for US localization
-        "originalPrice": float(original_price.split("$")[-1]) if original_price else "No discount",
+        # prices of 1,000 and more carry a thousands separator ("$1,566.69")
+        "price": float(price.split("$")[-1].replace(",", "")) if price else None, # for US localization
+        "originalPrice": float(original_price.split("$")[-1].replace(",", "")) if original_price else "No discount",
         "discount": discount if discount else "No discount",
     }
     delivery = selector.xpath("(//div[@class='dynamic-shipping']//strong/text())[2]").get()
