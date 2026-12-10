@@ -81,7 +81,12 @@ def parse_business_id(response: ScrapeApiResponse):
 def parse_review_data(response: ScrapeApiResponse):
     """parse review data from the JSON response"""
     data = json.loads(response.scrape_result["content"])
-    reviews = data[0]["data"]["business"]["reviews"]["edges"]
+    business = (data[0].get("data") or {}).get("business")
+    if not business:
+        # the API can answer 200 with only an error, e.g. {"errors": [{"message": "503: Service Unavailable"}], "data": null}
+        errors = "; ".join(error.get("message", "") for error in data[0].get("errors") or [])
+        raise ValueError(f"yelp.com's review API answered without review data: {errors or data[0]}")
+    reviews = business["reviews"]["edges"]
     parsed_reviews = []
     for review in reviews:
         result = jmespath.search(
@@ -100,7 +105,7 @@ def parse_review_data(response: ScrapeApiResponse):
             review["node"],
         )
         parsed_reviews.append(result)
-    total_reviews = data[0]["data"]["business"]["reviewCount"]
+    total_reviews = business["reviewCount"]
     return {"reviews": parsed_reviews, "total_reviews": total_reviews}
 
 
