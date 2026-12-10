@@ -265,12 +265,16 @@ async def scrape_search(state: str, city: str, max_pages: Optional[int] = None) 
         to_scrape.append(ScrapeConfig(page_url, render_js=True, **BASE_CONFIG))
 
     log.info("scraping {} property search pages for {}, {}", len(to_scrape), city, state)
+    # a later page can list again properties that an earlier page already had: keep each property once
+    seen = {item.get("property_id") for item in results}
     async for result in SCRAPFLY.concurrent_scrape(to_scrape):
         if isinstance(result, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {result}")
             continue
-        parsed = parse_search(result)
-        results.extend(parsed["properties"])
+        for item in parse_search(result)["properties"]:
+            if not item.get("property_id") or item["property_id"] not in seen:
+                seen.add(item.get("property_id"))
+                results.append(item)
     log.info(f"scraped search of {len(results)} results for {city}, {state}")
     return results
 
