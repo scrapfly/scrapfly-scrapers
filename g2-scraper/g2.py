@@ -125,6 +125,17 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     return search_data
 
 
+def join_paragraphs(paragraphs) -> str:
+    """join the <p> paragraphs of a review answer, with a line break where the page leaves none between them"""
+    text = ""
+    for paragraph in paragraphs:
+        part = "".join(paragraph.xpath(".//text()").getall())
+        if text and part and not text[-1].isspace() and not part[0].isspace():
+            text += "\n\n"
+        text += part
+    return text
+
+
 def parse_review_page(response: ScrapeApiResponse):
     """parse reviews data from G2 company pages"""
     selector = response.selector
@@ -185,17 +196,21 @@ def parse_review_page(response: ScrapeApiResponse):
             ".//div[contains(@class, 'elv-text-lg') and contains(@class, 'elv-font-bold')]/text()"
         ).get()
 
-        # selectors for review likes and dislikes
+        # selectors for review likes and dislikes: a <div> heading followed by the <p> paragraphs on the first page;
+        # the reviews fragment of the following pages (since 2026-12-08) has an <h4> heading and the paragraphs
+        # inside a "Show More" box
         review_likes_parts = review.xpath(
-            ".//section[div[contains(text(), 'What do you like best')]]/p//text()"
-        ).getall()
-        review_likes = "".join(review_likes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
+            ".//section[*[self::div or self::h4][contains(text(), 'What do you like best')]]//p"
+        )
+        review_likes = (
+            join_paragraphs(review_likes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
+        )
 
         review_dislikes_parts = review.xpath(
-            ".//section[div[contains(text(), 'What do you dislike')]]/p//text()"
-        ).getall()
+            ".//section[*[self::div or self::h4][contains(text(), 'What do you dislike')]]//p"
+        )
         review_dislikes = (
-            "".join(review_dislikes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
+            join_paragraphs(review_dislikes_parts).replace("Review collected by and hosted on G2.com.", "").strip()
         )
 
         data.append(
