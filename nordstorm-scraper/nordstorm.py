@@ -78,9 +78,11 @@ def parse_product(data: dict) -> dict:
 
 def update_url_parameter(url, **params):
     """update url query parameter of an url with new values"""
-    current_params = parse_qs(urlparse(url).query)
+    parsed = urlparse(url)
+    current_params = parse_qs(parsed.query)
     updated_query_params = urlencode({**current_params, **params}, doseq=True)
-    return url[: url.find("?")] + "?" + updated_query_params
+    # replace only the query, so a url without "?" keeps its last character
+    return parsed._replace(query=updated_query_params, fragment="").geturl()
 
 
 def find_hidden_data(result: ScrapeApiResponse) -> dict:
