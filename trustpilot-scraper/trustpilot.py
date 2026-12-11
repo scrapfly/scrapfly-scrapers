@@ -8,6 +8,7 @@ import os
 import json
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 from loguru import logger as log
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
@@ -55,6 +56,13 @@ async def scrape_company(urls: List[str]) -> List[Dict]:
     return companies
 
 
+def page_url(url: str, page: int) -> str:
+    """url with its page parameter set to page, the other parameters kept"""
+    parsed = urlparse(url)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "page"]
+    return urlunparse(parsed._replace(query=urlencode(query + [("page", page)])))
+
+
 async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     """scrape trustpilot search pages"""
     # scrape the first search page first
@@ -70,10 +78,7 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
 
     log.info(f"scraping search pagination ({total_pages - 1} more pages)")
     # add the remaining search pages in a scraping list
-    other_pages = [
-        ScrapeConfig(url + f"?page={page_number}", **BASE_CONFIG)
-        for page_number in range(2, total_pages + 1)
-    ]
+    other_pages = [ScrapeConfig(page_url(url, page_number), **BASE_CONFIG) for page_number in range(2, total_pages + 1)]
     # scrape the remaining search pages concurrently
     async for response in SCRAPFLY.concurrent_scrape(other_pages):
         if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
@@ -91,7 +96,8 @@ async def get_reviews_api_url(url: str) -> str:
         ScrapeConfig(url, **BASE_CONFIG)
     )
     buildId = json.loads(response.selector.xpath("//script[@id='__NEXT_DATA__']/text()").get())["buildId"]
-    business_unit = url.split("review/")[-1]
+    # the business unit is the path after "review/", without any query (?languages=all)
+    business_unit = urlparse(url).path.split("review/")[-1]
 
     return f"https://www.trustpilot.com/_next/data/{buildId}/review/{business_unit}.json?sort=recency&businessUnit={business_unit}"
 
