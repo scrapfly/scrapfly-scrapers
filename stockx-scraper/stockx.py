@@ -10,6 +10,7 @@ import math
 import os
 from nested_lookup import nested_lookup
 from typing import Dict, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 
 from loguru import logger as log
 from scrapfly import ScrapeApiResponse, ScrapeConfig, ScrapflyClient, ScrapflyError
@@ -82,6 +83,13 @@ async def scrape_product(url: str) -> Dict:
     return product
 
 
+def page_url(url: str, page: int) -> str:
+    """url with its page parameter set to page, the other parameters kept"""
+    parsed = urlparse(url)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "page"]
+    return urlunparse(parsed._replace(query=urlencode(query + [("page", page)])))
+
+
 async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
     """Scrape StockX search"""
     log.info("scraping search {}", url)
@@ -100,7 +108,7 @@ async def scrape_search(url: str, max_pages: int = 25) -> List[Dict]:
     # then scrape other pages concurrently:
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     _other_pages = [
-        ScrapeConfig(f"{first_page.context['url']}&page={page}", **BASE_CONFIG) 
+        ScrapeConfig(page_url(first_page.context['url'], page), **BASE_CONFIG)
         for page in range(2, total_pages + 1)
     ]
     async for result in SCRAPFLY.concurrent_scrape(_other_pages):
