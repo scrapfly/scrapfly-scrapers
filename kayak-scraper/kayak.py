@@ -174,7 +174,8 @@ async def scrape_flights(
     start_page = page_data.get("pageNumber", 1)
     pages_scraped = 1
 
-    for page_number in range(start_page + 1, start_page + max_pages + 1):
+    # max_pages counts the first page too
+    for page_number in range(start_page + 1, start_page + max_pages):
         if len(all_results) >= filtered_count:
             break
         response = await SCRAPFLY.async_scrape(ScrapeConfig(
