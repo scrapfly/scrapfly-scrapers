@@ -54,7 +54,7 @@ asyncio.run(main())
 함수는 일반 딕셔너리와 리스트를 반환합니다. 샘플 출력의 필드(첫 번째 항목의 최상위 키)는 다음과 같습니다.
 
 - [`results/properties.json`](results/properties.json): `brand`, `id`, `sections`, `contactSections`, `tags`
-- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`
+- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `newBuild`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `cps`
 
 ## Scrapfly 설정
 

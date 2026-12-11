@@ -54,7 +54,7 @@ asyncio.run(main())
 関数はプレーンな辞書とリストを返します。サンプル出力のフィールド（最初の項目のトップレベルのキー）：
 
 - [`results/properties.json`](results/properties.json): `brand`, `id`, `sections`, `contactSections`, `tags`
-- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`
+- [`results/search.json`](results/search.json): `brand`, `id`, `status`, `hasAIEnrichment`, `metadata`, `location`, `hardFacts`, `gallery`, `tracking`, `provider`, `cardProvider`, `newBuild`, `energyClass`, `mainDescription`, `type`, `url`, `portal`, `rawData`, `tags`, `display`, `cps`
 
 ## Scrapfly の設定
 
