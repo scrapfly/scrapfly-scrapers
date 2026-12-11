@@ -11,6 +11,7 @@ import json
 from html import unescape
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
 from loguru import logger as log
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
@@ -117,6 +118,13 @@ def parse_shop_page(response: ScrapeApiResponse) -> Dict:
         log.error(f"Failed to parse JSON from shop page {response.context['url']}: {e}")
         return {}
 
+def search_page_url(url: str, page: int) -> str:
+    """url with its page parameter set to page, the other parameters kept"""
+    parsed = urlparse(url)
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True) if k != "page"]
+    return urlunparse(parsed._replace(query=urlencode(query + [("page", page)])))
+
+
 async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     """scrape product listing data from Etsy search pages"""
     log.info("scraping the first search page")
@@ -143,7 +151,7 @@ async def scrape_search(url: str, max_pages: int = None) -> List[Dict]:
     # add the remaining search pages in a scraping list
     other_pages = [
         ScrapeConfig(
-            url + f"&page={page_number}",
+            search_page_url(url, page_number),
             # the page fills most cards after loading: wait until no "Loading..." placeholder card is left
             wait_for_selector="//div[@data-search-pagination][not(//div[@data-search-skeleton-listing-card])]",
             render_js=True,
