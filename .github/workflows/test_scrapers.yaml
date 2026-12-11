@@ -17,10 +17,12 @@ jobs:
   matrix:
     # one job per test function found in the *-scraper/test.py files (see .github/scripts/test_matrix.py)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       include: ${{ steps.generate.outputs.include }}
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
     - id: generate
       env:
         SCRAPERS: ${{ inputs.scrapers }}
@@ -39,17 +41,15 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.matrix.outputs.include) }}
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
     - name: Set up Python
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
       with:
         python-version: "3.12"
 
     - name: Install Poetry
-      run: |
-        curl -sSL https://install.python-poetry.org | python3 - --version 2.1.3
-        echo "$HOME/.local/bin" >> $GITHUB_PATH
+      run: python3 -m pip install poetry==2.1.3
 
     - name: Install dependencies
       env:
@@ -109,7 +109,7 @@ jobs:
       contents: write
       actions: read
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       with:
         ref: ${{ github.ref_name }}  # the branch as it is now, so the README commit below goes on top of it
 
