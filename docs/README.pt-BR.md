@@ -62,18 +62,6 @@ O selo indica **passing** (todos os testes passaram), **N/M passing** (alguns pa
   </tr>
 
   <tr>
-    <td><a href="../airbnb-scraper/">Airbnb.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-airbnb">How to Scrape Airbnb Listings and Prices (2026)</a></td>
-    <td>
-    <ul>
-        <li><a href="../airbnb-scraper/results/property.json">Property</a></li>
-        <li><a href="../airbnb-scraper/results/search.json">Search</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/airbnb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/airbnb-scraper.svg" alt="airbnb-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../aliexpress-scraper/">Aliexpress.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-aliexpress">How to Scrape Aliexpress.com (2025 Update)</a></td>
     <td>
@@ -540,18 +528,6 @@ O selo indica **passing** (todos os testes passaram), **N/M passing** (alguns pa
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imovelweb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/imovelweb-scraper.svg" alt="imovelweb-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../indeed-scraper/">Indeed.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1080,6 +1056,30 @@ O selo indica **passing** (todos os testes passaram), **N/M passing** (alguns pa
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/zoro-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/zoro-scraper.svg" alt="zoro-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../airbnb-scraper/">Airbnb.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-airbnb">How to Scrape Airbnb Listings and Prices (2026)</a></td>
+    <td>
+    <ul>
+        <li><a href="../airbnb-scraper/results/property.json">Property</a></li>
+        <li><a href="../airbnb-scraper/results/search.json">Search</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/airbnb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/airbnb-scraper.svg" alt="airbnb-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../indeed-scraper/">Indeed.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
+    <td>
+    <ul>
+        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
   </tr>
 
 </table>
