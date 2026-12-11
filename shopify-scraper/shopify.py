@@ -176,7 +176,8 @@ async def check_shopify_stores(store_urls: List[str]) -> List[ShopifyPreflight]:
         if not isinstance(response, ScrapeApiResponse):
             continue
         try:
-            report = parse_preflight(response, by_catalog_url[response.context["url"]])
+            # the requested url: context["url"] is the final one after a redirect (allbirds.com -> www.allbirds.com)
+            report = parse_preflight(response, by_catalog_url[response.scrape_config.url])
             log.info("preflight {} -> {}", report["store_url"], report["outcome"])
             reports.append(report)
         except Exception as e:
