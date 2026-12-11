@@ -377,7 +377,7 @@ async def scrape_serp(query: str, max_pages: int = None, resolve_goto_urls: bool
     """query google search for serp results"""
     results = []
     results_per_page = 10
-    offset = 0 if not max_pages else max_pages * results_per_page  # 10 results per page
+    offset = (max_pages or 1) * results_per_page  # 10 results per page; no page count given: the first page only
     to_scrape = [
         ScrapeConfig(
             f"https://www.google.com/search?hl=en&q={quote(query)}&start={cursor}",
