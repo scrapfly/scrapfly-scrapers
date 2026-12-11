@@ -12,12 +12,14 @@ unless the scraper or the test is listed in .github/test_matrix_exclude.txt.
 import argparse
 import ast
 import json
+import re
 import sys
 import warnings
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 EXCLUDE_FILE = ROOT / ".github" / "test_matrix_exclude.txt"
+SCRAPER_DIR = re.compile(r"[a-z0-9-]+-scraper")
 
 
 def excluded() -> set:
@@ -30,6 +32,8 @@ def discover() -> list:
     """(project_dir, test) for every test function, sorted; a test.py that does not parse fails the build"""
     entries = []
     for test_file in sorted(ROOT.glob("*-scraper/test.py")):
+        if not SCRAPER_DIR.fullmatch(test_file.parent.name):
+            sys.exit(f"test_matrix.py: {test_file.parent.name!r} is not a lowercase <name>-scraper folder name")
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")  # e.g. "\d" in a regex string is only a warning
             tree = ast.parse(test_file.read_text(encoding="utf-8"), filename=str(test_file))

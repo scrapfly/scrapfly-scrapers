@@ -68,30 +68,39 @@ jobs:
         echo "$HOME/.local/bin" >> $GITHUB_PATH
 
     - name: Install dependencies
+      env:
+        PROJECT_DIR: ${{ matrix.project_dir }}
       run: |
-        cd ${{ matrix.project_dir }}
+        cd "$PROJECT_DIR"
         poetry install --no-root
 
     - name: Snapshot the committed results
+      env:
+        PROJECT_DIR: ${{ matrix.project_dir }}
       run: |
         mkdir "$RUNNER_TEMP/committed"
-        if [ -d ${{ matrix.project_dir }}/results ]; then cp -r ${{ matrix.project_dir }}/results/. "$RUNNER_TEMP/committed"; fi
+        if [ -d "$PROJECT_DIR/results" ]; then cp -r "$PROJECT_DIR/results/." "$RUNNER_TEMP/committed"; fi
         touch "$RUNNER_TEMP/test-start"
 
     - name: Run test
       env:
         SCRAPFLY_KEY: ${{ secrets.SCRAPFLY_KEY }}
         SAVE_TEST_RESULTS: "true"
+        PROJECT_DIR: ${{ matrix.project_dir }}
+        TEST: ${{ matrix.test }}
       # 3 script lines: slack_message.py counts them to link the Slack message to pytest's FAILED line of this log
       run: |
-        cd ${{ matrix.project_dir }}
+        cd "$PROJECT_DIR"
         set -o pipefail  # the step fails with pytest, not with tee
-        poetry run pytest test.py -k ${{ matrix.test }} 2>&1 | tee pytest.log
+        poetry run pytest test.py -k "$TEST" 2>&1 | tee pytest.log
 
     - name: Summarize the extracted results
       if: always()
+      env:
+        PROJECT_DIR: ${{ matrix.project_dir }}
+        TEST: ${{ matrix.test }}
       run: |
-        python3 .github/scripts/results_summary.py --dir ${{ matrix.project_dir }} --test ${{ matrix.test }} \
+        python3 .github/scripts/results_summary.py --dir "$PROJECT_DIR" --test "$TEST" \
           --snapshot "$RUNNER_TEMP/committed" --marker "$RUNNER_TEMP/test-start" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Compose the Slack message
@@ -101,10 +110,12 @@ jobs:
       if: failure() && github.event_name == 'schedule'
       env:
         GH_TOKEN: ${{ github.token }}
+        PROJECT_DIR: ${{ matrix.project_dir }}
+        TEST: ${{ matrix.test }}
       run: >-
-        python3 .github/scripts/slack_message.py --repo ${{ github.repository }} --run-id ${{ github.run_id }}
-        --sha ${{ github.sha }} --dir ${{ matrix.project_dir }} --test ${{ matrix.test }}
-        --pytest-log ${{ matrix.project_dir }}/pytest.log >> "$GITHUB_OUTPUT"
+        python3 .github/scripts/slack_message.py --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID"
+        --sha "$GITHUB_SHA" --dir "$PROJECT_DIR" --test "$TEST"
+        --pytest-log "$PROJECT_DIR/pytest.log" >> "$GITHUB_OUTPUT"
 
     - name: Send Slack notification
       # posts the message to the webhook with curl (the action used before, 8398a7/action-slack, is archived and runs on
@@ -157,10 +168,12 @@ jobs:
 
     - name: Order the README tables by the results
       # a commit on the branch only when the order changed (a push with the workflow token starts no other workflow)
+      env:
+        BRANCH: ${{ github.ref_name }}
       run: |
         python3 .github/scripts/docs.py --status ci-status/status.json
         git diff --quiet README.md docs/ && exit 0
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git commit -q -m "Scraper Tests run ${{ github.run_id }}: order the README table by the results" README.md docs/
-        git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:${{ github.ref_name }}
+        git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:"$BRANCH"
