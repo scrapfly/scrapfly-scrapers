@@ -93,7 +93,7 @@ async def test_search_scraping():
 @pytest.mark.flaky(reruns=3, reruns_delay=30)
 async def test_review_scraping():
     # amazon.com asks visitors to sign in to see reviews, amazon.es still lists them on the product page
-    url = "https://www.amazon.es/HP-305XL-Original-Magenta-Amarillo/dp/B08K81325J"
+    url = "https://www.amazon.es/-/en/HP-Original-Cartridge-Compatible-3YM62AE/dp/B087DH9GT3"
     result = await amazon.scrape_reviews(url)
     assert len(result) != 0
     schema = {

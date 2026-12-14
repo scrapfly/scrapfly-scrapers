@@ -30,7 +30,7 @@ async def run():
     output.joinpath("product.json").write_text(json.dumps(product, indent=2, ensure_ascii=False), encoding="utf-8")
 
     # amazon.com asks visitors to sign in to see reviews, amazon.es still lists them on the product page
-    url = "https://www.amazon.es/HP-305XL-Original-Magenta-Amarillo/dp/B08K81325J"
+    url = "https://www.amazon.es/-/en/HP-Original-Cartridge-Compatible-3YM62AE/dp/B087DH9GT3"
     reviews = await amazon.scrape_reviews(url)
     output.joinpath("reviews.json").write_text(json.dumps(reviews, indent=2, ensure_ascii=False), encoding="utf-8")
 
