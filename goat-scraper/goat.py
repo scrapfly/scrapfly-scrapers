@@ -80,6 +80,16 @@ def parse_streamed_product(data: dict) -> dict:
     result["sizeOptions"] = product.get("sizeOptionsList")
     result["sizeRange"] = [option["value"] for option in product.get("sizeOptionsList") or []]
     result["specialDisplayPriceCents"] = (product.get("localizedSpecialDisplayPriceCents") or {}).get("amountUsdCents")
+    # the extra pictures are in additionalPictures on these pages (productTemplateExternalPictures is empty)
+    result["productTemplateExternalPictures"] = product.get("productTemplateExternalPictures") or [
+        {
+            "mainPictureUrl": pic.get("pictureUrl"),
+            "attributionUrl": pic.get("attributionUrl"),
+            "aspect": pic.get("aspect"),
+            "order": i,
+        }
+        for i, pic in enumerate(product.get("additionalPictures") or [], 1)
+    ]
     return result
 
 
