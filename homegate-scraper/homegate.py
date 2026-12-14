@@ -9,6 +9,7 @@ import os
 import json
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
 from typing import Dict, List
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from pathlib import Path
 from loguru import logger as log
 
@@ -72,6 +73,13 @@ async def scrape_properties(urls: List[str]) -> List[Dict]:
     return properties
 
 
+def page_url(url: str, name: str, page: int) -> str:
+    """the search URL with its page query parameter set, the URL's other parameters kept"""
+    parts = urlparse(url)
+    query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key != name]
+    return urlunparse(parts._replace(query=urlencode(query + [(name, page)])))
+
+
 async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int = 10) -> List[Dict]:
     """scrape listing data from homegate search pages"""
     # scrape the first search page first
@@ -89,7 +97,7 @@ async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int 
     log.info("scraping search {} pagination ({} more pages)", url, total_pages - 1)
     # add the remaining search pages in a scraping list
     other_pages = [
-        ScrapeConfig(first_page.context["url"] + f"?ep={page}", unblocker=True)
+        ScrapeConfig(page_url(first_page.context["url"], "ep", page), unblocker=True)
         for page in range(2, total_pages + 1)
     ]
     # scrape the remaining search pages concurrently
