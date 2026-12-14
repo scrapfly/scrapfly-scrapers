@@ -9,6 +9,7 @@ import re
 import json
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 from pathlib import Path
 from loguru import logger as log
 
@@ -207,6 +208,11 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
     return {"search_data": search_data, "max_pages": max_pages}
 
 
+def page_url(url: str, name: str, page: int) -> str:
+    """the search URL with its page query parameter set, the URL's other parameters kept"""
+    parts = urlparse(url)
+    query = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True) if key != name]
+    return urlunparse(parts._replace(query=urlencode(query + [(name, page)])))
 
 
 async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int = 10) -> List[Dict]:
@@ -225,7 +231,7 @@ async def scrape_search(url: str, scrape_all_pages: bool, max_scrape_pages: int 
 
     # scrape the remaining search pages concurrently
     to_scrape = [
-        ScrapeConfig(url + f"?pagenumber={page}", **BASE_CONFIG)
+        ScrapeConfig(page_url(url, "pagenumber", page), **BASE_CONFIG)
         for page in range(2, max_scrape_pages + 1)
     ]
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
