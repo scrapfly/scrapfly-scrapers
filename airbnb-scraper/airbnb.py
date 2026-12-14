@@ -192,6 +192,8 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
     amenities = []
     for group in pdp["amenities"]["seeAllAmenitiesGroups"]:
         for amenity in group["amenities"]:
+            if amenity.get("available") is False:  # the "Not included" group lists what the place does not have
+                continue
             amenities.append(amenity["title"])
 
     images = []
@@ -217,6 +219,15 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
             continue
         hydrated = (((body.get("data") or {}).get("presentation") or {}).get("stayProductDetailPage") or {}).get("sections") or {}
         section_list.extend(hydrated.get("sections") or [])
+    for call in xhr_calls:
+        if "StaysPdpBookItQuery" not in call.get("url", ""):
+            continue
+        # some pages send the price only in the booking box's own request
+        try:
+            book_it = json.loads(call["response"]["body"])["data"]["node"]["pdpPresentation"]["bookIt"]
+        except (KeyError, TypeError, ValueError):
+            continue
+        section_list.append({"sectionComponentType": "BOOK_IT_SIDEBAR", "section": book_it})
 
     for section in section_list:
         kind = section["sectionComponentType"]
@@ -248,7 +259,7 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
                 # nightly rate only appears in the breakdown, e.g. "7 nights x $203.44"
                 for group in (display_price.get("explanationData") or {}).get("priceDetails") or []:
                     for item in group.get("items") or []:
-                        m = re.search(r"nights?\s*x\s*(\$[\d,.]+)", item.get("description") or "")
+                        m = re.search(r"nights?\s*x\s*([$£€][\d,.]+)", item.get("description") or "")
                         if m:
                             price_per_night = m.group(1)
                             break
@@ -259,7 +270,8 @@ def parse_property(response: ScrapeApiResponse) -> AirbnbProperty:
     pdp_location = pdp.get("location") or {}
     if coordinates is None and pdp_location.get("latitude") is not None:
         coordinates = {"lat": pdp_location["latitude"], "lng": pdp_location["longitude"]}
-    location = location or pdp_location.get("subtitle")
+    # hotel listings have no subtitle, they show their street address instead
+    location = location or pdp_location.get("subtitle") or (pdp_location.get("exactAddress") or {}).get("address")
 
     if host is None:
         passport = (pdp.get("hostInfo") or {}).get("passportData") or {}
