@@ -61,6 +61,13 @@ def parse_property(result: ScrapeApiResponse) -> Dict:
             "state": parts[1] if len(parts) > 1 else None,
         })
 
+    # the JSON-LD description is cut ("...<neighborhood>"): take the full text when the page has it
+    # (the buttons inside it are the "Ver dados" phone links)
+    long_text = sel.xpath("//div[@id='longDescription']//text()[not(ancestor::button)]").getall()
+    long_description = " ".join(" ".join(long_text).split())
+    if long_description:
+        out["description"] = long_description
+
     h1 = sel.css("h1::text").get("").strip()
     out["title"] = h1 if h1.lower() != "imovelweb" else None
 
