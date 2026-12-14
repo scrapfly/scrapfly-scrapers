@@ -56,6 +56,7 @@ class LocationSuggestions(TypedDict):
 
 
 SUGGESTION_OPTION = "#autocomplete-results li[role='option']"  # an entry of the search box's suggestions list
+SIGN_IN_DIALOG_CLOSE = "button[aria-label='Dismiss sign-in info.']"  # close button of the sign-in offer dialog
 
 
 def _retype_query_script(query: str) -> str:
@@ -81,6 +82,9 @@ async def search_location_suggestions(query: str) -> LocationSuggestions:
             render_js=True,
             js_scenario=[
                 {"wait_for_selector": {"selector": "input[name='ss']", "timeout": 10000}},
+                # a sign-in offer dialog can open over the search box a few seconds after load: close it when it shows
+                {"wait_for_selector": {"selector": SIGN_IN_DIALOG_CLOSE, "timeout": 5000, "ignore": True}},
+                {"click": {"selector": SIGN_IN_DIALOG_CLOSE, "ignore_if_not_visible": True}},
                 {"click": {"selector": "input[name='ss']", "ignore_if_not_visible": True}},
                 {"fill": {"selector": "input[name='ss']", "value": query}},
                 # wait for the suggestions dropdown (skipped when it does not show), then for the last answer to land
