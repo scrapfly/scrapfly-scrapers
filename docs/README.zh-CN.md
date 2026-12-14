@@ -138,31 +138,6 @@ poetry run pytest test.py                 # 运行该爬虫的测试
   </tr>
 
   <tr>
-    <td><a href="../bookingcom-scraper/">Booking.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-bookingcom">How to Scrape Booking.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="../bookingcom-scraper/results/hotel.json">Hotel pages</a></li>
-        <li><a href="../bookingcom-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../bookingcom-scraper/results/hotel_review.json">Hotel review</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/bookingcom-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/bookingcom-scraper.svg" alt="bookingcom-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../capterra-scraper/">Capterra.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
-    <td>
-    <ul>
-        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
-        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../chatgpt-scraper/">ChatGPT.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-chatgpt">How to Scrape ChatGPT in 2026</a></td>
     <td>
@@ -1080,6 +1055,31 @@ poetry run pytest test.py                 # 运行该爬虫的测试
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../bookingcom-scraper/">Booking.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-bookingcom">How to Scrape Booking.com (2025 Update)</a></td>
+    <td>
+    <ul>
+        <li><a href="../bookingcom-scraper/results/hotel.json">Hotel pages</a></li>
+        <li><a href="../bookingcom-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../bookingcom-scraper/results/hotel_review.json">Hotel review</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/bookingcom-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/bookingcom-scraper.svg" alt="bookingcom-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../capterra-scraper/">Capterra.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
+    <td>
+    <ul>
+        <li><a href="../capterra-scraper/results/category.json">Category</a></li>
+        <li><a href="../capterra-scraper/results/reviews.json">Reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
   </tr>
 
 </table>
