@@ -25,6 +25,8 @@ BASE_CONFIG = {
 
 GRAPHQL_URL = "https://www.expedia.com/graphql"
 PAGE_SIZE = 100
+# cabin_class values and the cabin names expedia's search URL takes for them (a search without one is in economy)
+CABIN_CLASSES = {"economy": None, "premium_economy": "premium", "business": "business", "first": "first"}
 
 
 class Hotel(TypedDict):
@@ -64,7 +66,12 @@ def build_hotel_search_url(destination: str, check_in: str, check_out: str, adul
 
 
 def build_flight_search_url(
-    origin: str, destination: str, departure_date: str, return_date: Optional[str] = None, adults: int = 1
+    origin: str,
+    destination: str,
+    departure_date: str,
+    return_date: Optional[str] = None,
+    adults: int = 1,
+    cabin_class: str = "economy",
 ) -> str:
     origin, destination = origin.upper(), destination.upper()
     departure = datetime.strptime(departure_date, "%Y-%m-%d").strftime("%m/%d/%Y")
@@ -78,6 +85,10 @@ def build_flight_search_url(
         arrival = datetime.strptime(return_date, "%Y-%m-%d").strftime("%m/%d/%Y")
         params["leg2"] = f"from:{destination},to:{origin},departure:{arrival}TANYT"
         params["trip"] = "roundtrip"
+    if cabin_class not in CABIN_CLASSES:
+        raise ValueError(f"cabin_class must be one of {', '.join(CABIN_CLASSES)}, not {cabin_class!r}")
+    if CABIN_CLASSES[cabin_class]:
+        params["options"] = f"cabinclass:{CABIN_CLASSES[cabin_class]}"
     return "https://www.expedia.com/Flights-Search?" + urlencode(params, safe=":,")
 
 
@@ -332,7 +343,7 @@ async def scrape_flight_search(
     origin, destination = origin.upper(), destination.upper()
 
     search_response = await SCRAPFLY.async_scrape(ScrapeConfig(
-        url=build_flight_search_url(origin, destination, departure_date, return_date, adults),
+        url=build_flight_search_url(origin, destination, departure_date, return_date, adults, cabin_class),
         session=session,
         auto_scroll=True,
         wait_for_selector="xhr:graphql",
