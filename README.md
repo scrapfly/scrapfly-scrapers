@@ -62,6 +62,18 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
   </tr>
 
   <tr>
+    <td><a href="./airbnb-scraper/">Airbnb.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-airbnb">How to Scrape Airbnb Listings and Prices (2026)</a></td>
+    <td>
+    <ul>
+        <li><a href="./airbnb-scraper/results/property.json">Property</a></li>
+        <li><a href="./airbnb-scraper/results/search.json">Search</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/airbnb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/airbnb-scraper.svg" alt="airbnb-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="./aliexpress-scraper/">Aliexpress.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-aliexpress">How to Scrape Aliexpress.com (2025 Update)</a></td>
     <td>
@@ -85,6 +97,19 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/allegro-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/allegro-scraper.svg" alt="allegro-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="./amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="./amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="./amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="./amazon-scraper/results/reviews.json">Product reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -135,6 +160,31 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/bing-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/bing-scraper.svg" alt="bing-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="./bookingcom-scraper/">Booking.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-bookingcom">How to Scrape Booking.com (2025 Update)</a></td>
+    <td>
+    <ul>
+        <li><a href="./bookingcom-scraper/results/hotel.json">Hotel pages</a></li>
+        <li><a href="./bookingcom-scraper/results/search.json">Search pages</a></li>
+        <li><a href="./bookingcom-scraper/results/hotel_review.json">Hotel review</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/bookingcom-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/bookingcom-scraper.svg" alt="bookingcom-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="./capterra-scraper/">Capterra.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
+    <td>
+    <ul>
+        <li><a href="./capterra-scraper/results/category.json">Category</a></li>
+        <li><a href="./capterra-scraper/results/reviews.json">Reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -493,18 +543,6 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
   </tr>
 
   <tr>
-    <td><a href="./indeed-scraper/">Indeed.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="./indeed-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="./indeed-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="./instagram-scraper/">Instagram.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-instagram">How to Scrape Instagram in 2025</a></td>
     <td>
@@ -746,18 +784,6 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/rs-online-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/rs-online-scraper.svg" alt="rs-online-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="./seloger-scraper/">Seloger.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-seloger-com-listing-real-estate-ads">How to Scrape Seloger.com - Real Estate Listing Data</a></td>
-    <td>
-    <ul>
-        <li><a href="./seloger-scraper/results/property.json">Property pages</a></li>
-        <li><a href="./seloger-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1033,53 +1059,27 @@ A badge reads **passing** (every test passed), **N/M passing** (some tests passe
   </tr>
 
   <tr>
-    <td><a href="./airbnb-scraper/">Airbnb.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-airbnb">How to Scrape Airbnb Listings and Prices (2026)</a></td>
+    <td><a href="./indeed-scraper/">Indeed.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
     <td>
     <ul>
-        <li><a href="./airbnb-scraper/results/property.json">Property</a></li>
-        <li><a href="./airbnb-scraper/results/search.json">Search</a></li>
+        <li><a href="./indeed-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="./indeed-scraper/results/search.json">Search pages</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/airbnb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/airbnb-scraper.svg" alt="airbnb-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
   </tr>
 
   <tr>
-    <td><a href="./amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td><a href="./seloger-scraper/">Seloger.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-seloger-com-listing-real-estate-ads">How to Scrape Seloger.com - Real Estate Listing Data</a></td>
     <td>
     <ul>
-        <li><a href="./amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="./amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="./amazon-scraper/results/reviews.json">Product reviews</a></li>
+        <li><a href="./seloger-scraper/results/property.json">Property pages</a></li>
+        <li><a href="./seloger-scraper/results/search.json">Search pages</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="./bookingcom-scraper/">Booking.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-bookingcom">How to Scrape Booking.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="./bookingcom-scraper/results/hotel.json">Hotel pages</a></li>
-        <li><a href="./bookingcom-scraper/results/search.json">Search pages</a></li>
-        <li><a href="./bookingcom-scraper/results/hotel_review.json">Hotel review</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/bookingcom-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/bookingcom-scraper.svg" alt="bookingcom-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="./capterra-scraper/">Capterra.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-capterra">How to Scrape Capterra Software Reviews and Listings (2026)</a></td>
-    <td>
-    <ul>
-        <li><a href="./capterra-scraper/results/category.json">Category</a></li>
-        <li><a href="./capterra-scraper/results/reviews.json">Reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/capterra-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/capterra-scraper.svg" alt="capterra-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
   </tr>
 
 </table>
