@@ -322,6 +322,11 @@ async def scrape_hotels(property_ids: List[str]) -> List[MarriottHotel]:
         if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {response}")
             continue
-        results.append(parse_hotel(json.loads(response.content)))
+        data = json.loads(response.content)
+        # a property id marriott does not know comes back without the hotel's data (and a NOT_FOUND error)
+        if not data["data"]["property"].get("basicInformation"):
+            log.error(f"skipping property {data['data']['property'].get('id')}: marriott.com has no hotel data for it")
+            continue
+        results.append(parse_hotel(data))
     log.success("scraped {} hotel details", len(results))
     return results
