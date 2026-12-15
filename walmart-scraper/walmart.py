@@ -109,8 +109,16 @@ async def scrape_products(urls: List[str]) -> List[Dict]:
     # Create a scraping task for each URL
     to_scrape_tasks = [_scrape_product_with_fallback(url) for url in urls]
 
-    # Run all scraping tasks concurrently
-    results = await asyncio.gather(*to_scrape_tasks)
+    # Run all scraping tasks concurrently; a product page that fails (e.g. one the site answers with 404)
+    # is skipped instead of losing the other products of the batch
+    results = []
+    for url, result in zip(urls, await asyncio.gather(*to_scrape_tasks, return_exceptions=True)):
+        if isinstance(result, ScrapflyError):
+            log.error(f"skipping {url}: {result}")
+            continue
+        if isinstance(result, BaseException):
+            raise result
+        results.append(result)
 
     log.success(f"scraped {len(results)} product pages")
     return results
