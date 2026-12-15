@@ -155,6 +155,9 @@ def parse_book(response: ScrapeApiResponse) -> Dict:
     """parse book page and return book data"""
     sel = response.selector
     ld = _find_book_ld_json(sel)
+    # a book id goodreads does not know gives a page without the book's data
+    if not ld and not sel.css('h1[data-testid="bookTitle"]'):
+        raise ValueError(f"goodreads.com has no book data on {response.context['url']}")
     rating = ld.get("aggregateRating") or {}
     authors = ld.get("author") or []
 
@@ -275,7 +278,10 @@ async def scrape_list(url: str, enrich: bool = False) -> List[Dict]:
         book_url = stub.get("url")
         if not book_url:
             continue
-        books.append(await scrape_book(book_url))
+        try:
+            books.append(await scrape_book(book_url))
+        except ValueError as e:  # e.g. a book goodreads no longer has
+            log.error(f"skipping a book: {e}")
     return books
 
 
