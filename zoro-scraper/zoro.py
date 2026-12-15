@@ -10,7 +10,7 @@ import asyncio
 import os
 import json
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 from html import unescape
 import urllib.parse
 from pathlib import Path
@@ -77,7 +77,9 @@ def _timestamp_to_iso(timestamp_ms: int) -> str:
     """Convert millisecond timestamp to ISO format string."""
     if not timestamp_ms:
         return ""
-    return datetime.fromtimestamp(timestamp_ms / 1000).isoformat()
+    # the timestamp is UTC (the page shows it as data-datetime="...Z"), keep it in UTC whatever the
+    # time zone of the computer running the scraper
+    return datetime.fromtimestamp(timestamp_ms / 1000, tz=UTC).replace(tzinfo=None).isoformat()
 
 
 def parse_reviews(xhr_calls: List[Dict]) -> List[ZoroReview]:
