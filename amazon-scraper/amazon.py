@@ -68,7 +68,8 @@ def parse_search(result: ScrapeApiResponse) -> List[ProductPreview]:
         previews.append(
             {
                 "url": url,
-                "title": box.css("div>a>h2::attr(aria-label)").get(),
+                # the h2 label of a sponsored result starts with "Sponsored Ad - ", the visible title does not
+                "title": (box.css("div>a>h2::attr(aria-label)").get() or "").removeprefix("Sponsored Ad - ") or None,
                 # big price text is discounted price
                 "price": box.css(".a-price[data-a-size=xl] .a-offscreen::text").get(),
                 # the struck-through list price next to it is the "real" price
