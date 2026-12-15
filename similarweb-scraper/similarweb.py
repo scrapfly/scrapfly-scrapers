@@ -54,6 +54,10 @@ async def scrape_website(domains: List[str]) -> List[Dict]:
         if isinstance(response, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {response}")
             continue
+        # a website similarweb has no data for is sent to its general /website/ page, which is not about that website
+        if response.scrape_result["url"].split("#")[0].rstrip("/").endswith("/website"):
+            log.error(f"skipping {response.config['url']}: similarweb.com has no page for this website")
+            continue
         website_data = parse_hidden_data(response)["layout"]["data"]
         data.append(website_data)
     log.success(f"scraped {len(data)} website insights from similarweb website pages")
