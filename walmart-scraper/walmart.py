@@ -73,6 +73,8 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
     for stack in item_stacks[1:]:
         if results_stack_id is not None and (stack.get("meta") or {}).get("stackId") == results_stack_id:
             results.extend(stack["items"])
+    # leave out the ad and banner tiles placed between the products (AdPlaceholder, TileTakeOverProductPlaceholder)
+    results = [item for item in results if item.get("__typename") == "Product"]
     # a sponsored tile can repeat a product that is also listed on the same page: keep each product once
     seen = set()
     unique_results = []
