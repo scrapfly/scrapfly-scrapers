@@ -210,6 +210,12 @@ async def scrape_job_search(keyword: str, location: str, max_pages: int = None) 
             log.error("An error occurred while scraping search pagination: {}", e)
             pass
 
+    # a pagination page can start with jobs the page before already listed: keep each job once
+    unique_jobs = {}
+    for job in data:
+        unique_jobs.setdefault(job["jobUrl"], job)
+    data = list(unique_jobs.values())
+
     log.success(f"scraped {len(data)} jobs from Linkedin job search")
     return data
 
