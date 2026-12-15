@@ -604,9 +604,12 @@ def _parse_blog(result: ScrapeApiResponse, original_url: str) -> BlogPost:
     )
     author = sel.css("span.nick ::text, a.blog_author ::text").get()
     date = sel.css("span.se_publishDate ::text, em.se_publishDate ::text").get()
-    images = sel.css(
-        "div.se-title-cover img::attr(src), div.se-main-container .se-module-image img::attr(src)"
-    ).getall()
+    # the src is a blurred 80px placeholder until the picture scrolls into view; data-lazy-src is the picture
+    images = [
+        img.attrib.get("data-lazy-src") or img.attrib.get("src")
+        for img in sel.css("div.se-title-cover img, div.se-main-container .se-module-image img")
+        if img.attrib.get("data-lazy-src") or img.attrib.get("src")
+    ]
     category = sel.css("div.blog2_series a::text").get()
 
     return {
