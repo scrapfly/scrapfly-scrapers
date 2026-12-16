@@ -100,19 +100,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../app-store-scraper/">App Store</a></td>
     <td>-</td>
     <td>
@@ -543,6 +530,18 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
+    <td><a href="../indeed-scraper/">Indeed.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
+    <td>
+    <ul>
+        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../instagram-scraper/">Instagram.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-instagram">How to Scrape Instagram in 2025</a></td>
     <td>
@@ -879,21 +878,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
-        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
-        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
-        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
-        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
     <td>
@@ -1059,15 +1043,16 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../indeed-scraper/">Indeed.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
+    <td><a href="../amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
     <td>
     <ul>
-        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1080,6 +1065,21 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
+        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
+        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
+        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
+        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
   </tr>
 
 </table>
