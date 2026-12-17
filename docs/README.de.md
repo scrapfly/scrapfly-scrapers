@@ -100,6 +100,19 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
+    <td><a href="../amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../app-store-scraper/">App Store</a></td>
     <td>-</td>
     <td>
@@ -183,18 +196,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/chatgpt-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/chatgpt-scraper.svg" alt="chatgpt-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../crunchbase-scraper/results/company.json">Company pages</a></li>
-        <li><a href="../crunchbase-scraper/results/person.json">Investor pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/crunchbase-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/crunchbase-scraper.svg" alt="crunchbase-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -307,19 +308,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/fashionphile-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/fashionphile-scraper.svg" alt="fashionphile-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../g2-scraper/">G2.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
-        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -479,18 +467,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imdb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/imdb-scraper.svg" alt="imdb-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
-    <td>
-    <ul>
-        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
-        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -683,17 +659,6 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
-    <td>
-    <ul>
-        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../pinterest-scraper/">Pinterest.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-pinterest">How to Scrape Pinterest in 2026</a></td>
     <td>
@@ -878,6 +843,21 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
+    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
+        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
+        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
+        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
+        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
     <td>
@@ -1043,16 +1023,40 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
     <td>
     <ul>
-        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
+        <li><a href="../crunchbase-scraper/results/company.json">Company pages</a></li>
+        <li><a href="../crunchbase-scraper/results/person.json">Investor pages</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/crunchbase-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/crunchbase-scraper.svg" alt="crunchbase-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../g2-scraper/">G2.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
+        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
+        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1068,18 +1072,14 @@ Ein Badge zeigt **passing** (alle Tests bestanden), **N/M passing** (einige Test
   </tr>
 
   <tr>
-    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
+    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
     <td>
     <ul>
-        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
-        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
-        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
-        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
-        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
+        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
   </tr>
 
 </table>
