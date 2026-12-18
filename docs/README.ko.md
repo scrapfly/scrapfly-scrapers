@@ -100,19 +100,6 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
-    <td><a href="../amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../app-store-scraper/">App Store</a></td>
     <td>-</td>
     <td>
@@ -470,6 +457,18 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
+    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
+        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../immoscout24-scraper/">Immoscout24.ch</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immoscout24-ch-real-estate-property-data">How to Scrape Immoscout24.ch Real Estate Property Data</a></td>
     <td>
@@ -503,18 +502,6 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imovelweb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/imovelweb-scraper.svg" alt="imovelweb-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../indeed-scraper/">Indeed.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -1023,6 +1010,19 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
+    <td><a href="../amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
     <td>
@@ -1048,15 +1048,15 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
-    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td><a href="../indeed-scraper/">Indeed.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
     <td>
     <ul>
-        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
-        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
     </ul>
     </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
   </tr>
 
   <tr>
