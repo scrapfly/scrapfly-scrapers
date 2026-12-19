@@ -457,18 +457,6 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
-    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
-    <td>
-    <ul>
-        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
-        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../immoscout24-scraper/">Immoscout24.ch</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immoscout24-ch-real-estate-property-data">How to Scrape Immoscout24.ch Real Estate Property Data</a></td>
     <td>
@@ -830,34 +818,6 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
-    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
-        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
-        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
-        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
-        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
-    <td>
-    <ul>
-        <li><a href="../tripadvisor-scraper/results/hotels.json">Hotel pages</a></li>
-        <li><a href="../tripadvisor-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../tripadvisor-scraper/results/location.json">Location pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tripadvisor-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tripadvisor-scraper.svg" alt="tripadvisor-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../trustpilot-scraper/">Trustpilot.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-trustpilot-com-reviews">How to Scrape Trustpilot.com Reviews and Company Data</a></td>
     <td>
@@ -1048,6 +1008,18 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
+    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
+        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../indeed-scraper/">Indeed.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
     <td>
@@ -1072,6 +1044,21 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
   </tr>
 
   <tr>
+    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
+        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
+        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
+        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
+        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
     <td>
@@ -1080,6 +1067,19 @@ Le badge indique **passing** (tous les tests ont réussi), **N/M passing** (cert
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
+    <td>
+    <ul>
+        <li><a href="../tripadvisor-scraper/results/hotels.json">Hotel pages</a></li>
+        <li><a href="../tripadvisor-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../tripadvisor-scraper/results/location.json">Location pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tripadvisor-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tripadvisor-scraper.svg" alt="tripadvisor-scraper-status"></a></td>
   </tr>
 
 </table>
