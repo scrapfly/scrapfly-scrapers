@@ -457,6 +457,18 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
+    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
+        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../immoscout24-scraper/">Immoscout24.ch</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immoscout24-ch-real-estate-property-data">How to Scrape Immoscout24.ch Real Estate Property Data</a></td>
     <td>
@@ -1008,18 +1020,6 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
-    <td><a href="../immobilienscout24-scraper/">Immobilienscout24.de</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-immobilienscout24">How to Scrape Immobilienscout24.de Real Estate Data</a></td>
-    <td>
-    <ul>
-        <li><a href="../immobilienscout24-scraper/results/properties.json">Property pages</a></li>
-        <li><a href="../immobilienscout24-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/immobilienscout24-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/immobilienscout24-scraper.svg" alt="immobilienscout24-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../indeed-scraper/">Indeed.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
     <td>
@@ -1059,17 +1059,6 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
   </tr>
 
   <tr>
-    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
-    <td>
-    <ul>
-        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
     <td>
@@ -1080,6 +1069,17 @@ poetry run pytest test.py                 # 스크레이퍼의 테스트
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tripadvisor-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tripadvisor-scraper.svg" alt="tripadvisor-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../perplexity-scraper/">Perplexity.ai</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-perplexity">How to Scrape Perplexity AI in 2026</a></td>
+    <td>
+    <ul>
+        <li><a href="../perplexity-scraper/results/answer.json">Answer</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/perplexity-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/perplexity-scraper.svg" alt="perplexity-scraper-status"></a></td>
   </tr>
 
 </table>
