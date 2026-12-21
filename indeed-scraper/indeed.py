@@ -77,12 +77,35 @@ async def scrape_search(url: str, max_results: int = 1000) -> List[Dict]:
     return results
 
 
+class JobKeyMismatch(ValueError):
+    """the page opened another job than the requested key (a stale key)"""
+
+
 def parse_job_page(result: ScrapeApiResponse):
     """parse job data from job listing page"""
     match = re.search(r"window\._rootProps\s*=\s*", result.content)
-    if not match:
-        raise ValueError("could not find job data in page")
-    root_props, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+    if match:
+        root_props, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+    else:
+        # job page opened in the search page's two-pane view (/jobs?...&vjk=<key>): same job data in _initialData
+        match = re.search(r"window\._initialData\s*=\s*", result.content)
+        if not match:
+            raise ValueError("could not find job data in page")
+        initial_data, _ = json.JSONDecoder().raw_decode(result.content, match.end())
+        root_props = {
+            "url": initial_data.get("requestPath"),
+            "preloadedVJData": (initial_data.get("autoOpenTwoPaneViewjobResponse") or {}).get("body"),
+        }
+        # the search page auto-opens a job of its own choosing (e.g. its first result) when the vjk key is stale:
+        # never return another job under the requested key
+        requested = urllib.parse.parse_qs(urllib.parse.urlparse(result.context["url"]).query).get("vjk", [None])[0]
+        body = root_props["preloadedVJData"] or {}
+        opened = (
+            ((body.get("jobInfoWrapperModel") or {}).get("jobInfoModel") or {}).get("structuredDataJobSummaryModel")
+            or {}
+        ).get("jobKey")
+        if body and requested and opened != requested:
+            raise JobKeyMismatch(f"indeed.com opened job {opened} instead of {requested}")
     if not root_props.get("preloadedVJData"):
         # the page sometimes comes without its job data (seen in a nightly run), report it instead of a TypeError
         raise ValueError(
@@ -107,11 +130,16 @@ async def scrape_jobs(job_keys: List[str]):
     """scrape job page"""
     log.info(f"scraping {len(job_keys)} job listings")
     results = []
-    urls = [f"https://www.indeed.com/viewjob?jk={job_key}" for job_key in job_keys]
-    to_scrape = [ScrapeConfig(url, render_js=True, **BASE_CONFIG) for url in urls]
+    # /viewjob?jk= now redirects scrapers to indeed's login page (bot detection); the search page opens the
+    # job given in its vjk parameter in its two-pane view and embeds the same job data
+    urls = [f"https://www.indeed.com/jobs?q=jobs&vjk={job_key}" for job_key in job_keys]
+    to_scrape = [ScrapeConfig(url, **BASE_CONFIG) for url in urls]
     async for result in SCRAPFLY.concurrent_scrape(to_scrape):
         if isinstance(result, ScrapflyError):  # a failed request comes back as the error object, not raised
             log.error(f"skipping a page that could not be scraped: {result}")
             continue
-        results.append(parse_job_page(result))
+        try:
+            results.append(parse_job_page(result))
+        except JobKeyMismatch as e:  # a stale key: skip that job like a failed request, keep the others
+            log.error(f"skipping {result.context['url']}: {e}")
     return results
