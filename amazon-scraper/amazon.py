@@ -230,6 +230,17 @@ def parse_images(html: str) -> List[str]:
     return []
 
 
+def parse_rating_count(sel) -> str:
+    """the rating count as "N global ratings", from the ratings histogram or else the review link's label"""
+    count = sel.css("span[data-testid=ratings-histogram-global-ratings]::text").get("").strip()
+    if count:
+        return count
+    # the histogram can sit past the point where the parser gives up on very large pages (e.g. books):
+    # the review link's label ("150,862 Reviews") holds the same number
+    number = sel.css("#acrCustomerReviewText::attr(aria-label)").re_first(r"(\d[\d,.]*)")
+    return f"{number} global ratings" if number else ""
+
+
 def parse_product(result) -> Product:
     """parse Amazon's product page (e.g. https://www.amazon.com/dp/B07KR2N2GF) for essential product data"""
     images = parse_images(result.content)
@@ -242,8 +253,8 @@ def parse_product(result) -> Product:
         "asin": sel.css("input[name=ASIN]::attr(value)").get("").strip(),
         "style": ''.join(sel.css("[id^=inline-twister-expanded-dimension-text] ::text").getall()).strip(),
         "description": '\n'.join(sel.css("#productDescription p span ::text").getall()).strip(),
-        "stars": sel.css("i[data-hook=average-star-rating] ::text").get("").strip(),
-        "rating_count": sel.css("span[data-hook=total-review-count] ::text").get("").strip(),
+        "stars": sel.css("#averageCustomerReviews_feature_div span.a-icon-alt::text").get("").strip(),
+        "rating_count": parse_rating_count(sel),
         "features": [value.strip() for value in sel.css("#feature-bullets li ::text").getall()],
         "images": images,
     }
