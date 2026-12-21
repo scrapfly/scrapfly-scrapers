@@ -12,17 +12,36 @@ on:
         default: ""
   schedule:
     - cron: '0 0 * * *'
+  pull_request:
+    paths:
+      - '*-scraper/**.py'
+      - '*-scraper/pyproject.toml'
+      - '*-scraper/poetry.lock'
 
 jobs:
   matrix:
     # one job per test function found in the *-scraper/test.py files (see .github/scripts/test_matrix.py)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read  # a pull request runs the tests of the scrapers it changes (gh pr diff)
     outputs:
       include: ${{ steps.generate.outputs.include }}
     steps:
     - uses: actions/checkout@v5
     - id: generate
-      run: python3 .github/scripts/test_matrix.py --scrapers "${{ inputs.scrapers }}" --tests "${{ inputs.tests }}" >> "$GITHUB_OUTPUT"
+      env:
+        GH_TOKEN: ${{ github.token }}
+        EVENT: ${{ github.event_name }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+        SCRAPERS: ${{ inputs.scrapers }}
+        TESTS: ${{ inputs.tests }}
+      run: |
+        if [ "$EVENT" = pull_request ]; then
+          SCRAPERS=$(gh pr diff "$PR_NUMBER" --name-only | sed -n 's|^\([^/]*-scraper\)/.*|\1|p' | sort -u | paste -sd,)
+          [ -n "$SCRAPERS" ] || { echo "no scraper folder changed" >&2; exit 1; }
+        fi
+        python3 .github/scripts/test_matrix.py --scrapers "$SCRAPERS" --tests "$TESTS" >> "$GITHUB_OUTPUT"
 
   test:
     needs: matrix
@@ -53,14 +72,27 @@ jobs:
         cd ${{ matrix.project_dir }}
         poetry install --no-root
 
+    - name: Snapshot the committed results
+      run: |
+        mkdir "$RUNNER_TEMP/committed"
+        if [ -d ${{ matrix.project_dir }}/results ]; then cp -r ${{ matrix.project_dir }}/results/. "$RUNNER_TEMP/committed"; fi
+        touch "$RUNNER_TEMP/test-start"
+
     - name: Run test
       env:
         SCRAPFLY_KEY: ${{ secrets.SCRAPFLY_KEY }}
+        SAVE_TEST_RESULTS: "true"
       # 3 script lines: slack_message.py counts them to link the Slack message to pytest's FAILED line of this log
       run: |
         cd ${{ matrix.project_dir }}
         set -o pipefail  # the step fails with pytest, not with tee
         poetry run pytest test.py -k ${{ matrix.test }} 2>&1 | tee pytest.log
+
+    - name: Summarize the extracted results
+      if: always()
+      run: |
+        python3 .github/scripts/results_summary.py --dir ${{ matrix.project_dir }} --test ${{ matrix.test }} \
+          --snapshot "$RUNNER_TEMP/committed" --marker "$RUNNER_TEMP/test-start" >> "$GITHUB_STEP_SUMMARY"
 
     - name: Compose the Slack message
       # "Scraper Tests" linked to the run, the scraper linked to this job's log at the failure, the test linked to its
