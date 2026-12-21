@@ -2,7 +2,6 @@ import json
 import os
 from pathlib import Path
 from cerberus import Validator as _Validator
-from parsel import Selector
 import pytest
 import g2
 import pprint
@@ -95,16 +94,14 @@ async def test_review_scraping():
         )
 
 
-def test_search_total_pages_stop_at_the_last_page_link():
-    # the result count can promise more pages than the site pages through: the last ?page= link caps it
-    class Page:  # the part of a search response parse_search_page reads
-        def __init__(self, html):
-            self.selector = Selector(text=html)
+def test_search_total_pages_stop_where_the_api_stops_serving():
+    class Page:
+        def __init__(self, total):
+            self.content = json.dumps({"results": [], "typeCounts": {"product": total}})
 
-    count = "<span>Products</span><span>(12133)</span>"
-    links = "".join(f'<a href="/search?query=x&page={n}">{n}</a>' for n in (2, 3, 400))
-    assert g2.parse_search_page(Page(count + links))["total_pages"] == 400
-    assert g2.parse_search_page(Page(count))["total_pages"] == 607
+    assert g2.parse_search_api(Page(12133))["total_pages"] == 8
+    assert g2.parse_search_api(Page(45))["total_pages"] == 2
+    assert g2.parse_search_api(Page(0))["total_pages"] == 0
 
 
 @pytest.mark.asyncio

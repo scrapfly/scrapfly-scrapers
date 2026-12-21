@@ -6,12 +6,12 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 """
 
 import os
-import re
+import json
 import math
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 from typing import Dict, List, Literal
 from loguru import logger as log
-from urllib.parse import urljoin
+from urllib.parse import urlparse, parse_qs, urlencode
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -23,80 +23,49 @@ BASE_CONFIG = {
 }
 
 
-def parse_search_page(response: ScrapeApiResponse):
-    """Parse company data from search pages with updated selectors."""
-    try:
-        selector = response.selector
-    except Exception as e:
-        print(f"Failed to create selector: {e}")
-        return {"search_data": [], "total_pages": 0}
+# 30 products per page, as the former search pages listed (the API takes the page size as its limit)
+_SEARCH_API_PAGE_SIZE = 30
+_SEARCH_API_MAX_RESULTS = 220
 
+
+def search_api_url(url: str, page_number: int) -> str:
+    """the search API URL of a G2 search page URL (https://www.g2.com/search?query=...)"""
+    query = parse_qs(urlparse(url).query).get("query", [""])[0]
+    offset = (page_number - 1) * _SEARCH_API_PAGE_SIZE
+    return f"https://search.apps.g2.com/api/search?{urlencode({'q': query, 'limit': _SEARCH_API_PAGE_SIZE, 'offset': offset, 'type': 'product'})}"
+
+
+def parse_search_api(response: ScrapeApiResponse):
+    """parse product listings from the G2 search API JSON"""
+    result = json.loads(response.content)
     data = []
-
-    # Extract total results count
-    total_results_text = selector.xpath("//span[normalize-space(text())='Products']/following-sibling::span[1]/text()").get()
-    if not total_results_text:
-        # the redesigned page shows the count next to its heading: "Search results for <query> (12133)"
-        total_results_text = selector.xpath("//*[@id='main']/h1/following-sibling::*[1]/text()").get()
-    total_results_match = re.search(r"\((\d+)\)", (total_results_text or "").replace(",", ""))
-    total_results = int(total_results_match.group(1)) if total_results_match else 0
-
-    _search_page_size = 20
-    total_pages = math.ceil(total_results / _search_page_size) if total_results else 0
-    # the count can be above what the site pages through (e.g. 607 pages while the last page link is ?page=400)
-    last_page = max(map(int, selector.xpath("//a[contains(@href, '/search?')]/@href").re(r"[?&]page=(\d+)")), default=0)
-    if last_page and total_pages > last_page:
-        total_pages = last_page
-
-    # Main selector for each product card
-    for result in selector.xpath("//section[.//a[contains(@href, '/products/')]]"):
-        name = result.xpath(".//div[contains(@class, 'elv-text-lg')]/text()").get()
-
-        relative_link = result.xpath(".//div[contains(@class, 'elv-text-lg')]/parent::a/@href").get()
-        link = urljoin(response.request.url, relative_link)
-
-        image = result.xpath(".//img[@alt='Product Avatar Image']/@src").get()
-
-        raw_rate = result.xpath(".//span[contains(@class, 'elv-star-wrapper__desc__rating')]/text()").get()
-        rate = float(raw_rate.split("/")[0]) if raw_rate else None
-
-        raw_reviews = result.xpath(".//span[contains(@class, 'elv-star-wrapper__desc__count')]/text()").get()
-        reviews_number = int(raw_reviews.strip("()").replace(",", "")) if raw_reviews else None
-
-        description_parts = result.xpath(".//div[div[contains(text(), 'Product Description')]]/p//text()").getall()
-        if not description_parts:
-            # redesigned card: the description is a clamped text block without a "Product Description" label
-            description_parts = result.xpath(".//div[contains(@class, 'elv-line-clamp')]//text()").getall()
-        description = "".join(description_parts).strip() if description_parts else None
-
-        categories = result.css("a[data-controller=elv--chip-controller] div::text").getall()
-        if not categories:
-            # redesigned card: the category is a plain link next to the rating
-            categories = result.xpath(".//a[contains(@href, '/categories/')]/text()").getall()
-
-        if not name:
+    for item in result.get("results", []):
+        if item.get("type") != "product" or not item.get("title"):
             continue
-
+        description = item.get("description")
         data.append(
             {
-                "name": name.strip() if name else None,
-                "link": link,
-                "image": image,
-                "rate": rate,
-                "reviewsNumber": reviews_number,
-                "description": description if description else None,
-                "categories": [cat.strip() for cat in categories],
+                "name": item["title"].strip(),
+                "link": item.get("url"),
+                "image": item.get("image"),
+                "rate": float(item["rating"]) if item.get("rating") is not None else None,
+                "reviewsNumber": int(item["review_count"]) if item.get("review_count") is not None else None,
+                "description": description.strip() if description else None,
+                "categories": [cat.strip() for cat in item.get("categories") or []],
             }
         )
-
+    total_results = (result.get("typeCounts") or {}).get("product") or 0
+    total_pages = math.ceil(min(total_results, _SEARCH_API_MAX_RESULTS) / _SEARCH_API_PAGE_SIZE)
     return {"search_data": data, "total_pages": total_pages}
 
 
 async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
     """scrape company listings from search pages"""
     log.info(f"scraping search page {url}")
-    first_page = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
-    data = parse_search_page(first_page)
+    # the search page (now /site-search) renders its results in an iframe fed by a JSON API: no rendering needed
+    SEARCH_API_CONFIG = {k: v for k, v in BASE_CONFIG.items() if k != "render_js"}
+    first_page = await SCRAPFLY.async_scrape(ScrapeConfig(search_api_url(url, 1), **SEARCH_API_CONFIG))
+    data = parse_search_api(first_page)
     search_data = data["search_data"]
     total_pages = data["total_pages"]
 
@@ -106,15 +75,15 @@ async def scrape_search(url: str, max_scrape_pages: int = None) -> List[Dict]:
 
     # scrape the remaining search pages concurrently and remove the successful request URLs
     log.info(f"scraping search pagination, remaining ({total_pages - 1}) more pages")
-    remaining_urls = [url + f"&page={page_number}" for page_number in range(2, total_pages + 1)]
-    to_scrape = [ScrapeConfig(url, **BASE_CONFIG) for url in remaining_urls]
+    remaining_urls = [search_api_url(url, page_number) for page_number in range(2, total_pages + 1)]
+    to_scrape = [ScrapeConfig(url, **SEARCH_API_CONFIG) for url in remaining_urls]
     async for response in SCRAPFLY.concurrent_scrape(to_scrape):
         # a failed request comes back as an error object: say so clearly and keep the pages that loaded
         if isinstance(response, ScrapflyError):
             log.error(f"failed to scrape a search page, its results are missing from the result: {response}")
             continue
         try:
-            data = parse_search_page(response)
+            data = parse_search_api(response)
             search_data.extend(data["search_data"])
             # remove the successful requests from the URLs list
             remaining_urls.remove(response.context["url"])
