@@ -159,7 +159,7 @@ async def test_property_scraping():
         urls=[
             "https://www.seloger.com/annonces/achat/appartement/bordeaux-33/193612259.htm",
             "https://www.seloger.com/annonce/achat/nouvelle-aquitaine/gironde-33/bordeaux-33000/267XYAI8HI5K",
-            "https://www.seloger.com/annonce/achat/nouvelle-aquitaine/gironde-33/bordeaux-33000/2678R57E48KZ"
+            "https://www.seloger.com/annonce/achat/nouvelle-aquitaine/gironde-33/bordeaux-33000/26KANTE7SLBP"
         ]
     )
     validator = Validator(property_schema, allow_unknown=True, require_all=False)
