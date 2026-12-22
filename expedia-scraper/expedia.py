@@ -227,8 +227,9 @@ def parse_hotels(page_data: Dict, captured_at: str) -> List[Hotel]:
         if not url:
             # the card link moved into the card's action list
             for action in (listing.get("shoppingJoinListContainer") or {}).get("actions") or []:
-                url = ((action or {}).get("resource") or {}).get("value")
-                if url:
+                value = ((action or {}).get("resource") or {}).get("value")
+                if value and ".Hotel-Information" in value:
+                    url = value
                     break
 
         messages = heading.get("messages") or [{}]
