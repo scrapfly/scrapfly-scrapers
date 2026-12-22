@@ -24,7 +24,7 @@ flight_result_schema = {
     "duration": {"type": "string", "nullable": True},
     "stops": {"type": "string", "nullable": True},
     "price": {"type": "string", "nullable": True},
-    "provider_deal_count": {"type": "integer", "nullable": True},
+    "provider_deal_count": {"type": "integer", "nullable": True, "min": 0},
     "captured_at": {"type": "string"},
 }
 

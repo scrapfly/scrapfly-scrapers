@@ -22,7 +22,7 @@ website_schema = {
     "interests": {
         "type": "dict",
         "schema": {
-            "interestedWebsitesTotalCount": {"type": "integer"},
+            "interestedWebsitesTotalCount": {"type": "integer", "min": 0},
             "topInterestedCategories": {
                 "type": "list",
                 "schema": {"type": "string"}
@@ -39,7 +39,7 @@ website_schema = {
                     "schema": {
                         "domain": {"type": "string"},
                         "icon": {"type": "string"},
-                        "visitsTotalCount": {"type": "integer"},
+                        "visitsTotalCount": {"type": "integer", "min": 0},
                         "categoryId": {"type": "string"},
                         "categoryRank": {"type": "integer", "nullable": True},
                         "affinity": {"type": "float"},
@@ -54,7 +54,7 @@ website_schema = {
         "schema": {
             "organicSearchShare": {"type": "float"},
             "paidSearchShare": {"type": "float"},
-            "keywordsTotalCount": {"type": "float"},
+            "keywordsTotalCount": {"type": "float", "min": 0},
         }
     }
 }

@@ -105,7 +105,7 @@ async def test_search_scraping():
         "subtitles": {"type": "string", "min_presence": 0.01, "nullable": True},
         "shipping": {"type": "string", "nullable": True},
         "rating": {"type": "string", "nullable": True, "nullable": True},
-        "rating_count": {"type": "integer", "nullable": True},
+        "rating_count": {"type": "integer", "nullable": True, "min": 0},
         "price": {"type": "string", "nullable": True},
     }
     validator = DateTimeValidator(schema, allow_unknown=True)

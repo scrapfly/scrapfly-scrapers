@@ -178,9 +178,9 @@ video_schema = {
             "stats": {
                 "type": "dict",
                 "schema": {
-                    "viewCount": {"type": "integer"},
-                    "likeCount": {"type": "integer"},
-                    "commentCount": {"type": "integer", 'nullable': True},
+                    "viewCount": {"type": "integer", "min": 0},
+                    "likeCount": {"type": "integer", "min": 0},
+                    "commentCount": {"type": "integer", 'nullable': True, "min": 0},
                 },
             },
         },

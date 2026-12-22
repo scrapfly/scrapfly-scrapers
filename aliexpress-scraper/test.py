@@ -35,7 +35,7 @@ review_schema = {
     "evaluation_stats": {
         "type": "dict",
         "schema": {
-            "evarageStar": {"type": "float"},
+            "evarageStar": {"type": "float", "min": 0, "max": 5},
             "evarageStarRage": {"type": "float"},
             "fiveStarNum": {"type": "float"},
         }
@@ -57,9 +57,9 @@ async def test_product_scraping():
                 "link": {"type": "string"},
                 "media": {"type": "list", "schema": {"type": "string"}},
                 "rate": {"type": "integer"},
-                "reviews": {"type": "integer"},
-                "soldCount": {"type": "integer"},
-                "availableCount": {"type": "integer", "nullable": True},             
+                "reviews": {"type": "integer", "min": 0},
+                "soldCount": {"type": "integer", "min": 0},
+                "availableCount": {"type": "integer", "nullable": True, "min": 0},
             }
         },
         "pricing": {

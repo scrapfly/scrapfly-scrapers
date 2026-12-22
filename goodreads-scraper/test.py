@@ -34,9 +34,9 @@ BOOK_SCHEMA = {
     "rating": {
         "type": "dict",
         "schema": {
-            "average": {"type": "float", "nullable": True},
-            "ratings_count": {"type": "integer", "nullable": True},
-            "reviews_count": {"type": "integer", "nullable": True},
+            "average": {"type": "float", "nullable": True, "min": 0, "max": 5},
+            "ratings_count": {"type": "integer", "nullable": True, "min": 0},
+            "reviews_count": {"type": "integer", "nullable": True, "min": 0},
         },
     },
 }
@@ -48,10 +48,10 @@ LIST_ITEM_SCHEMA = {
     "author": {"type": "string", "nullable": True},
     "author_url": {"type": "string", "nullable": True},
     "image_url": {"type": "string", "nullable": True},
-    "avg_rating": {"type": "float", "nullable": True},
-    "ratings_count": {"type": "integer", "nullable": True},
+    "avg_rating": {"type": "float", "nullable": True, "min": 0, "max": 5},
+    "ratings_count": {"type": "integer", "nullable": True, "min": 0},
     "score": {"type": "integer", "nullable": True},
-    "votes": {"type": "integer", "nullable": True},
+    "votes": {"type": "integer", "nullable": True, "min": 0},
 }
 
 
@@ -68,11 +68,11 @@ REVIEW_SCHEMA = {
     "review_id": {"type": "string", "minlength": 1},
     "reviewer": {"type": "string", "nullable": True},
     "reviewer_url": {"type": "string", "nullable": True},
-    "rating": {"type": "integer", "nullable": True},
+    "rating": {"type": "integer", "nullable": True, "min": 0, "max": 5},
     "text": {"type": "string", "nullable": True},
     "created_at": {"type": "string", "nullable": True},
     "updated_at": {"type": "string", "nullable": True},
-    "likes": {"type": "integer", "nullable": True},
+    "likes": {"type": "integer", "nullable": True, "min": 0},
     "comments": {"type": "integer", "nullable": True},
     "spoiler": {"type": "boolean", "nullable": True},
 }

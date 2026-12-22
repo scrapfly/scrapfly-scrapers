@@ -56,7 +56,7 @@ preflight_schema = {
             "unexpected_json",
         ],
     },
-    "product_count": {"type": "integer", "nullable": True},
+    "product_count": {"type": "integer", "nullable": True, "min": 0},
     "is_shopify_catalog": {"type": "boolean"},
 }
 

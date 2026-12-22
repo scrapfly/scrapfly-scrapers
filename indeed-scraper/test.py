@@ -21,8 +21,8 @@ async def test_search_scraping():
         "jobLocationCity": {"type": "string"},
         "jobLocationState": {"type": "string"},
         "company": {"type": "string"},
-        "companyRating": {"type": "float"},
-        "companyReviewCount": {"type": "integer"},
+        "companyRating": {"type": "float", "min": 0, "max": 5},
+        "companyReviewCount": {"type": "integer", "min": 0},
         "displayTitle": {"type": "string"},
     }
     validator = Validator(schema, allow_unknown=True)
@@ -66,8 +66,8 @@ async def test_job_scraping():
                     "ratingsModel": {
                         "type": "dict",
                         "schema": {
-                            "count": {"type": "integer"},
-                            "rating": {"type": "float"},
+                            "count": {"type": "integer", "min": 0},
+                            "rating": {"type": "float", "min": 0, "max": 5},
                         },
                     },
                 },

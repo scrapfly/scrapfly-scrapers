@@ -27,7 +27,7 @@ product_schema = {
         "type": "dict",
         "schema": {
             "availabilityStatus": {"type": "string"},
-            "averageRating": {"type": "float"},
+            "averageRating": {"type": "float", "min": 0, "max": 5},
             "brand": {"type": "string"},
             "shortDescription": {"type": "string"},
             "id": {"type": "string"},
@@ -39,14 +39,14 @@ product_schema = {
     "reviews": {
         "type": "dict",
         "schema": {
-            "averageOverallRating": {"type": "float"},
+            "averageOverallRating": {"type": "float", "min": 0, "max": 5},
             "customerReviews": {
                 "type": "list",
                 "schema": {
                     "type": "dict",
                     "schema": {
                         "reviewId": {"type": "string"},
-                        "rating": {"type": "float"},
+                        "rating": {"type": "float", "min": 0, "max": 5},
                         "reviewSubmissionTime": {"type": "string"},
                         "reviewText": {"type": "string"},
                         "reviewTitle": {"type": "string", "nullable": True},
@@ -73,8 +73,8 @@ search_schema = {
     },
     "canonicalUrl": {"type": "string", "nullable": True},
     "classType": {"type": "string", "nullable": True},
-    "averageRating": {"type": "float", "nullable": True},
-    "numberOfReviews": {"type": "integer", "nullable": True},
+    "averageRating": {"type": "float", "nullable": True, "min": 0, "max": 5},
+    "numberOfReviews": {"type": "integer", "nullable": True, "min": 0},
     "salesUnitType": {"type": "string", "nullable": True},
     "sellerId": {"type": "string", "nullable": True},
     "sellerName": {"type": "string", "nullable": True},

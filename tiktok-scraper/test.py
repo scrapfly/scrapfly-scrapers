@@ -17,7 +17,7 @@ def validate_or_fail(item, validator):
 comment_schema = {
     "text": {"type": "string"},
     "comment_language": {"type": "string"},
-    "digg_count": {"type": "integer"},
+    "digg_count": {"type": "integer", "min": 0},
     "reply_comment_total": {"type": "integer"},
     "author_pin": {"type": "boolean"},
     "create_time": {"type": "integer"},
@@ -67,13 +67,13 @@ profile_schema = {
     "stats": {
         "type": "dict",
         "schema": {
-            "followerCount": {"type": "integer"},
-            "followingCount": {"type": "integer"},
+            "followerCount": {"type": "integer", "min": 0},
+            "followingCount": {"type": "integer", "min": 0},
             "heart": {"type": "integer"},
-            "heartCount": {"type": "integer"},
-            "videoCount": {"type": "integer"},
-            "diggCount": {"type": "integer"},
-            "friendCount": {"type": "integer"},
+            "heartCount": {"type": "integer", "min": 0},
+            "videoCount": {"type": "integer", "min": 0},
+            "diggCount": {"type": "integer", "min": 0},
+            "friendCount": {"type": "integer", "min": 0},
         }
     }
 }
@@ -93,11 +93,11 @@ search_schema = {
     "stats": {
         "type": "dict",
         "schema": {
-            "diggCount": {"type": "integer"},
-            "shareCount": {"type": "integer"},
-            "commentCount": {"type": "integer"},
-            "playCount": {"type": "integer"},
-            "collectCount": {"type": "integer"},
+            "diggCount": {"type": "integer", "min": 0},
+            "shareCount": {"type": "integer", "min": 0},
+            "commentCount": {"type": "integer", "min": 0},
+            "playCount": {"type": "integer", "min": 0},
+            "collectCount": {"type": "integer", "min": 0},
         }
     }
 }
@@ -109,11 +109,11 @@ channel_schema = {
     "stats": {
         "type": "dict",
         "schema": {
-            "diggCount": {"type": "integer"},
-            "shareCount": {"type": "integer"},
-            "commentCount": {"type": "integer"},
-            "playCount": {"type": "integer"},
-            "collectCount": {"type": "integer"},
+            "diggCount": {"type": "integer", "min": 0},
+            "shareCount": {"type": "integer", "min": 0},
+            "commentCount": {"type": "integer", "min": 0},
+            "playCount": {"type": "integer", "min": 0},
+            "collectCount": {"type": "integer", "min": 0},
         }
     }
 }

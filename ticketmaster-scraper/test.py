@@ -35,9 +35,9 @@ artist_schema = {
     "artist_name": {"type": "string"},
     "ratingValue": {"type": "float", "nullable": True, "min_presence": 0.1},
     "bestRating": {"type": "integer", "nullable": True, "min_presence": 0.1},
-    "ratingCount": {"type": "integer", "nullable": True, "min_presence": 0.1},
+    "ratingCount": {"type": "integer", "nullable": True, "min_presence": 0.1, "min": 0},
     "genre": {"type": "string", "nullable": True, "min_presence": 0.1},
-    "events_count": {"type": "integer"},
+    "events_count": {"type": "integer", "min": 0},
     "events": {
         "type": "list",
         "schema": {
@@ -67,8 +67,8 @@ discovery_schema = {
             },
         },
     },
-    "events_count": {"type": "integer"},
-    "total_count": {"type": "integer"},
+    "events_count": {"type": "integer", "min": 0},
+    "total_count": {"type": "integer", "min": 0},
 }
 
 

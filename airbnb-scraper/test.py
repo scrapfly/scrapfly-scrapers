@@ -39,8 +39,8 @@ search_schema = {
     "url": {"type": "string", "regex": r"https://www\.airbnb\.com/rooms/\d+"},
     "title": {"type": "string", "nullable": True},
     "room_type": {"type": "string", "nullable": True},
-    "rating": {"type": "float", "nullable": True},
-    "review_count": {"type": "integer", "nullable": True},
+    "rating": {"type": "float", "nullable": True, "min": 0, "max": 5},
+    "review_count": {"type": "integer", "nullable": True, "min": 0},
     "price_total": {"type": "string", "nullable": True, "min_presence": 0.1},
 }
 
@@ -72,8 +72,8 @@ property_schema = {
     },
     "location": {"type": "string", "nullable": True},
     "person_capacity": {"type": "integer", "nullable": True},
-    "rating": {"type": "float", "nullable": True},
-    "review_count": {"type": "integer", "nullable": True},
+    "rating": {"type": "float", "nullable": True, "min": 0, "max": 5},
+    "review_count": {"type": "integer", "nullable": True, "min": 0},
     "price_per_night": {"type": "string", "nullable": True, "min_presence": 0.1},
     "price_total": {"type": "string", "nullable": True, "min_presence": 0.1},
     "reviews": {
@@ -84,7 +84,7 @@ property_schema = {
             "schema": {
                 "id": {"type": "string"},
                 "reviewer": {"type": "string", "nullable": True},
-                "rating": {"type": "integer", "nullable": True},
+                "rating": {"type": "integer", "nullable": True, "min": 0, "max": 5},
                 "date": {"type": "string", "nullable": True},
                 "text": {"type": "string", "nullable": True},
                 "response": {"type": "string", "nullable": True},

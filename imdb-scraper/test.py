@@ -19,8 +19,8 @@ title_schema = {
     "url": {"type": "string"},
     "name": {"type": "string"},
     "type": {"type": "string", "nullable": True},
-    "rating_value": {"type": "float", "nullable": True},
-    "rating_count": {"type": "integer", "nullable": True},
+    "rating_value": {"type": "float", "nullable": True, "min": 0, "max": 10},
+    "rating_count": {"type": "integer", "nullable": True, "min": 0},
     "description": {"type": "string", "nullable": True},
 }
 
@@ -29,7 +29,7 @@ review_schema = {
     "author": {"type": "string", "nullable": True},
     "summary": {"type": "string", "nullable": True},
     "text": {"type": "string", "nullable": True},
-    "rating": {"type": "integer", "nullable": True},
+    "rating": {"type": "integer", "nullable": True, "min": 0, "max": 10},
     "spoiler": {"type": "boolean"},
 }
 
@@ -39,8 +39,8 @@ search_schema = {
     "name": {"type": "string", "nullable": True},
     "type": {"type": "string", "nullable": True},
     "year": {"type": "integer", "nullable": True},
-    "rating_value": {"type": "float", "nullable": True},
-    "rating_count": {"type": "integer", "nullable": True},
+    "rating_value": {"type": "float", "nullable": True, "min": 0, "max": 10},
+    "rating_count": {"type": "integer", "nullable": True, "min": 0},
 }
 
 chart_schema = {
@@ -49,8 +49,8 @@ chart_schema = {
     "url": {"type": "string"},
     "name": {"type": "string", "nullable": True},
     "type": {"type": "string", "nullable": True},
-    "rating_value": {"type": "float", "nullable": True},
-    "rating_count": {"type": "integer", "nullable": True},
+    "rating_value": {"type": "float", "nullable": True, "min": 0, "max": 10},
+    "rating_count": {"type": "integer", "nullable": True, "min": 0},
     "year": {"type": "integer", "nullable": True},
 }
 

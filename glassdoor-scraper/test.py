@@ -109,8 +109,8 @@ async def test_salary_scraping():
     url = "https://www.glassdoor.com/Salary/eBay-Salaries-E7853.htm"
     result = await glassdoor.scrape_salaries(url, max_pages=3)
     schema = {
-        "salaryCount": {"type": "integer", "required": True},
-        "jobTitleCount": {"type": "integer", "required": True},
+        "salaryCount": {"type": "integer", "required": True, "min": 0},
+        "jobTitleCount": {"type": "integer", "required": True, "min": 0},
         "numPages": {"type": "integer", "required": True},
         "results": {
             "type": "list",
@@ -125,7 +125,7 @@ async def test_salary_scraping():
                             "text": {"type": "string", "required": True},
                         }
                     },
-                    "salaryCount": {"type": "integer", "required": True},
+                    "salaryCount": {"type": "integer", "required": True, "min": 0},
                     "basePayStatistics": {
                         "type": "dict",
                         "required": True,
@@ -168,7 +168,7 @@ async def test_review_scraping():
     result = await glassdoor.scrape_reviews(url, max_pages=3)
     schema = {
         "reviewId": {"type": "integer", "required": True},
-        "ratingOverall": {"type": "integer", "required": True},
+        "ratingOverall": {"type": "integer", "required": True, "min": 0, "max": 5},
         "reviewDateTime": {"type": "string", "required": True},
         "summary": {"type": "string", "required": True},
         "pros": {"type": "string", "required": True, "nullable": True},

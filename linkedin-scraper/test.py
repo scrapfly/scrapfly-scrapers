@@ -93,14 +93,14 @@ article_schema = {
     "url": {"type": "string"},
     "publisher": {"type": "string", "nullable": True},
     "name": {"type": "string", "nullable": True},
-    "commentCount": {"type": "integer", "nullable": True},
+    "commentCount": {"type": "integer", "nullable": True, "min": 0},
     "interactionStatistic": {
         "type": "list",
         "schema": {
             "type": "dict",
             "schema": {
                 "interactionType": {"type": "string"},
-                "userInteractionCount": {"type": "integer"}
+                "userInteractionCount": {"type": "integer", "min": 0}
             }
         }
     },
