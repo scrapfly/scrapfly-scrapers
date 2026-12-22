@@ -95,8 +95,6 @@ DETAIL_FIELDS = [
     "name", "gender", "description", "model", "condition", "primaryCategory",
     "browseVerticals", "categories", "variants", "primaryTitle", "secondaryTitle",
 ]
-# product pages are plain HTML with the cache embedded: no JavaScript rendering needed
-DETAIL_CONFIG = {**BASE_CONFIG, "render_js": False, "auto_scroll": False}
 
 
 def parse_product_details(result: ScrapeApiResponse, url_key: str) -> Dict:
@@ -113,12 +111,14 @@ def parse_product_details(result: ScrapeApiResponse, url_key: str) -> Dict:
 async def fetch_product_details(key: str) -> Dict:
     """details of one product page, {} when it could not be scraped or read"""
     try:
-        result = await SCRAPFLY.async_scrape(ScrapeConfig(f"https://stockx.com/{key}", **DETAIL_CONFIG))
+        # product pages are plain HTML with the cache embedded: no JavaScript rendering needed
+        config = {**BASE_CONFIG, "render_js": False, "auto_scroll": False}
+        result = await SCRAPFLY.async_scrape(ScrapeConfig(f"https://stockx.com/{key}", **config))
         details = parse_product_details(result, key)
     except Exception as e:  # ScrapflyError, or a page without a readable cache: retried by the caller
         log.error(f"could not get product details of {key}: {e}")
         return {}
-    if "name" not in details and not details.get("secondaryTitle"):
+    if "name" not in details and not details.get("primaryTitle"):
         log.error(f"no product details found in the page of {key}")
         return {}
     return details
@@ -126,11 +126,10 @@ async def fetch_product_details(key: str) -> Dict:
 
 def merge_product_details(preview: Dict, details: Dict) -> None:
     for field in DETAIL_FIELDS:
-        if field in details:
+        if details.get(field) is not None:
             preview[field] = details[field]
-    if "name" not in details and details.get("secondaryTitle"):
-        # the name has always been the colorway, published as the secondary title
-        preview["name"] = details["secondaryTitle"]
+    if "name" not in details and details.get("primaryTitle"):
+        preview["name"] = details["primaryTitle"]
     for field in ("conditions", "media"):  # complete nested preview objects
         if isinstance(details.get(field), dict) and isinstance(preview.get(field), dict):
             for k, v in details[field].items():
@@ -148,7 +147,7 @@ async def add_product_details(products: List[Dict], max_details: int = None) -> 
     if max_details is not None and len(keys) > max_details:
         log.warning("product details limited to {} of {} products", max_details, len(keys))
         keys = keys[:max_details]
-    semaphore = asyncio.Semaphore(SCRAPFLY.max_concurrency)
+    semaphore = asyncio.Semaphore(5)
 
     async def fetch(key: str):
         async with semaphore:
