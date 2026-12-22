@@ -326,115 +326,134 @@
   },
   "employees": [
     {
-      "name": "Andrew Romanovich",
-      "linkedin": "andrew-romanovich-221893b4",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
+      "name": "Elon Musk",
+      "location": [
+        "Austin",
+        "Texas",
+        "United States",
+        "North America"
       ],
-      "job_departments": [
-        "management"
+      "education": [
+        {
+          "school": "University of Pennsylvania",
+          "subject": "Physics"
+        },
+        {
+          "school": "Wharton School of the University of Pennsylvania",
+          "subject": "Business"
+        }
+      ],
+      "past_jobs": [
+        {
+          "title": "CEO",
+          "organization": "X (formerly Twitter)"
+        },
+        {
+          "title": "Co Founder",
+          "organization": "OpenAI"
+        },
+        {
+          "title": "Co Founder, Chairman & CEO",
+          "organization": "PayPal"
+        }
       ]
     },
     {
-      "name": "Anthony (A.J.) Graybill",
-      "linkedin": "ajgraybill",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
+      "name": "Karm Budhiraj",
+      "location": [],
+      "education": [],
+      "past_jobs": []
+    },
+    {
+      "name": "Lothar Thommes",
+      "location": [],
+      "education": [],
+      "past_jobs": []
+    },
+    {
+      "name": "Lars Moravy",
+      "location": [
+        "Oakland",
+        "California",
+        "United States",
+        "North America"
       ],
-      "job_departments": [
-        "management",
-        "operations"
+      "education": [
+        {
+          "school": "Northwestern University",
+          "subject": "Manufacturing Engineering"
+        },
+        {
+          "school": "Northwestern University",
+          "subject": "Mechanical Engineering"
+        }
+      ],
+      "past_jobs": []
+    },
+    {
+      "name": "Laurie Shelby",
+      "location": [
+        "Austin",
+        "Texas",
+        "United States",
+        "North America"
+      ],
+      "education": [
+        {
+          "school": "Virginia Commonwealth University School of Medicine",
+          "subject": "Occupational Health and Industrial Hygiene"
+        },
+        {
+          "school": "Radford University",
+          "subject": "Chemistry"
+        }
+      ],
+      "past_jobs": [
+        {
+          "title": "Vice President EHS",
+          "organization": "Alcoa"
+        },
+        {
+          "title": "EHS Director",
+          "organization": "Alcoa"
+        },
+        {
+          "title": "EHS audit manager",
+          "organization": "Alcoa"
+        }
       ]
     },
     {
-      "name": "Ashley Gustafson",
-      "linkedin": "ashley-gustafson-62b33560",
-      "job_levels": [
-        "l_200_manager",
-        "l_500_exec"
-      ],
-      "job_departments": [
-        "management",
-        "operations"
-      ]
+      "name": "Nagesh Saldi",
+      "location": [],
+      "education": [],
+      "past_jobs": []
     },
     {
-      "name": "Beau Snyder",
-      "linkedin": "beau-snyder-b71b0aa1",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
-      ],
-      "job_departments": [
-        "management"
-      ]
+      "name": "Troy Jones",
+      "location": [],
+      "education": [],
+      "past_jobs": []
     },
     {
-      "name": "Emilie Bruce",
-      "linkedin": "emilie-bruce-13904710",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
+      "name": "Vaibhav Taneja",
+      "location": [
+        "Cupertino",
+        "California",
+        "United States",
+        "North America"
       ],
-      "job_departments": [
-        "management",
-        "operations"
-      ]
-    },
-    {
-      "name": "Eric Mack",
-      "linkedin": "eric-mack-a27954",
-      "job_levels": [
-        "l_300_director",
-        "l_500_exec"
+      "education": [
+        {
+          "school": "The Institute of Chartered Accountants of India",
+          "subject": "Accounting"
+        },
+        {
+          "school": "The University of Delhi",
+          "subject": null
+        }
       ],
-      "job_departments": [
-        "management"
-      ]
-    },
-    {
-      "name": "Filipe Henrique",
-      "linkedin": "filipe-henrique-667301102",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
-      ],
-      "job_departments": [
-        "management"
-      ]
-    },
-    {
-      "name": "Jaime Bodiford",
-      "linkedin": "jaimebodiford",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
-      ],
-      "job_departments": [
-        "human_resources"
-      ]
-    },
-    {
-      "name": "Jt Boone",
-      "linkedin": "jt-boone-62364411",
-      "job_levels": [
-        "l_100_individual",
-        "l_500_exec"
-      ],
-      "job_departments": [
-        "legal",
-        "management"
-      ]
-    },
-    {
-      "name": "Landon Moore",
-      "linkedin": "landon-moore-846b32144",
-      "job_levels": [
-        "l_500_exec"
-      ],
-      "job_departments": null
+      "past_jobs": []
     }
   ]
 }
