@@ -5,6 +5,7 @@ https://scrapfly.io/blog/how-to-scrape-crunchbase/
 To run this scraper set env variable $SCRAPFLY_KEY with your scrapfly API key:
 $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 """
+
 from datetime import datetime
 import gzip
 import json
@@ -46,7 +47,7 @@ def parse_company(result: ScrapeApiResponse) -> CompanyData:
     # Organization data can be found in this cache:
     data_cache_key = next(key for key in cache_keys if "entities/organizations/" in key)
     # Some employee/contact data can be found in this key:
-    people_cache_key = next(key for key in cache_keys if "/data/searches/contacts" in key)
+    people_cache_key = next(key for key in cache_keys if "/data/searches/people" in key)
 
     organization = app_state_data["HttpState"][data_cache_key]["data"]
     employees = app_state_data["HttpState"][people_cache_key]["data"]
@@ -60,7 +61,7 @@ async def scrape_company(url: str, _retries: int = 0) -> CompanyData:
     """scrape crunchbase company page for organization and employee data"""
     # note: we use /people tab because it contains the most data:
     log.info(f"scraping company: {url}")
-    try:    
+    try:
         result = await SCRAPFLY.async_scrape(ScrapeConfig(url, **BASE_CONFIG))
     except:
         while _retries <= 2:
@@ -79,7 +80,7 @@ async def scrape_person(url: str, _retries: int = 0) -> Dict:
             log.debug("retrying failed request")
             return await scrape_person(url, _retries=_retries + 1)
         raise  # still failing after the retries: report the scrape error itself
-    return parse_person(result)            
+    return parse_person(result)
 
 
 def parse_person(result: ScrapeApiResponse) -> Dict:
@@ -119,7 +120,7 @@ async def discover_target(target: Literal["organizations", "people"], min_last_m
     """
     discover all crunchbase urls for a given target (organizations or people)
     using crunchbase sitemaps.
-    
+
     The min_last_modified field can be used to discover only recently updated targets
     """
     sitemap_urls = await _scrape_sitemap_index()
@@ -252,16 +253,28 @@ def _reduce_employee_dataset(data: Dict) -> List[Dict]:
     """Reduce employee dataset to a smaller subset of the most important fields"""
     parsed = []
     for person in data["entities"]:
+        related = person.get("related_entities") or {}
+        degrees = (related.get("degree.has_degree.forward") or {}).get("entities") or []
+        jobs = (related.get("job.has_past_job.forward") or {}).get("entities") or []
         parsed.append(
-            jmespath.search(
-                """{
-                name: properties.name,    
-                linkedin: properties.linkedin,
-                job_levels: properties.job_levels,
-                job_departments: properties.job_departments
-            }""",
-                person,
-            )
+            {
+                "name": person["properties"]["identifier"]["value"],
+                "location": [loc["value"] for loc in person["properties"].get("location_identifiers") or []],
+                "education": [
+                    {
+                        "school": (d["properties"].get("school_identifier") or {}).get("value"),
+                        "subject": d["properties"].get("subject"),
+                    }
+                    for d in degrees
+                ],
+                "past_jobs": [
+                    {
+                        "title": j["properties"].get("title"),
+                        "organization": (j["properties"].get("organization_identifier") or {}).get("value"),
+                    }
+                    for j in jobs
+                ],
+            }
         )
     return parsed
 

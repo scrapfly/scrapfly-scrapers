@@ -31,9 +31,27 @@ async def test_company_scraping():
                 "type": "dict",
                 "schema": {
                     "name": {"type": "string"},
-                    "linkedin": {"type": "string"},
-                    "job_departments": {"type": "list", "schema": {"type": "string"}, "nullable": True},
-                    "job_levels": {"type": "list", "schema": {"type": "string"}},
+                    "location": {"type": "list", "schema": {"type": "string"}},
+                    "education": {
+                        "type": "list",
+                        "schema": {
+                            "type": "dict",
+                            "schema": {
+                                "school": {"type": "string", "nullable": True},
+                                "subject": {"type": "string", "nullable": True},
+                            },
+                        },
+                    },
+                    "past_jobs": {
+                        "type": "list",
+                        "schema": {
+                            "type": "dict",
+                            "schema": {
+                                "title": {"type": "string", "nullable": True},
+                                "organization": {"type": "string", "nullable": True},
+                            },
+                        },
+                    },
                 },
             },
         },
@@ -67,7 +85,7 @@ async def test_company_scraping():
     validator = Validator(schema, allow_unknown=True)
     validate_or_fail(result, validator)
     if os.getenv("SAVE_TEST_RESULTS") == "true":
-        (Path(__file__).parent / 'results/company.json').write_text(json.dumps(result, indent=2, ensure_ascii=False))
+        (Path(__file__).parent / "results/company.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 @pytest.mark.asyncio
@@ -175,4 +193,4 @@ async def test_person_scraping():
     validator = Validator(schema, allow_unknown=True)
     validate_or_fail(result, validator)
     if os.getenv("SAVE_TEST_RESULTS") == "true":
-        (Path(__file__).parent / 'results/person.json').write_text(json.dumps(result, indent=2, ensure_ascii=False))
+        (Path(__file__).parent / "results/person.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
