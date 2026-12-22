@@ -253,7 +253,7 @@ def parse_product(result) -> Product:
         "asin": sel.css("input[name=ASIN]::attr(value)").get("").strip(),
         "style": ''.join(sel.css("[id^=inline-twister-expanded-dimension-text] ::text").getall()).strip(),
         "description": '\n'.join(sel.css("#productDescription p span ::text").getall()).strip(),
-        "stars": sel.css("#averageCustomerReviews_feature_div span.a-icon-alt::text").get("").strip(),
+        "stars": sel.css("#averageCustomerReviews span.a-icon-alt::text").get("").strip(),
         "rating_count": parse_rating_count(sel),
         "features": [value.strip() for value in sel.css("#feature-bullets li ::text").getall()],
         "images": images,
