@@ -20,7 +20,7 @@ StockX.com의 상품 목록 데이터 수집용 예제 스크레이퍼로, [Scra
 ## 함수
 
 - `scrape_product(url)` → `Dict`: scrape a single stockx product page for product data
-- `scrape_search(url, max_pages=25)` → `List[Dict]`: Scrape StockX search
+- `scrape_search(url, max_pages=25, with_details=True, max_details=None)` → `List[Dict]`: Scrape StockX search. with_details adds one product page scrape per result (capped by max_details when set)
 
 이 함수들은 `async`입니다. `asyncio.run(...)`으로 실행하거나 `await`로 호출하세요.
 

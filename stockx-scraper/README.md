@@ -20,7 +20,7 @@ Example scraper that collects product listing data from StockX.com, written in P
 ## Functions
 
 - `scrape_product(url)` → `Dict`: scrape a single stockx product page for product data
-- `scrape_search(url, max_pages=25)` → `List[Dict]`: Scrape StockX search
+- `scrape_search(url, max_pages=25, with_details=True, max_details=None)` → `List[Dict]`: Scrape StockX search. with_details adds one product page scrape per result (capped by max_details when set)
 
 The functions are `async`: run them with `asyncio.run(...)` or `await` them.
 
