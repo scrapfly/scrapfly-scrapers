@@ -32,16 +32,16 @@ review_schema = {
             "full": {"type": "string"}
         }
     },
-    "rating": {"type": "integer"},
+    "rating": {"type": "integer", "min": 0, "max": 5},
     "author": {
         "type": "dict",
         "schema": {
             "encid": {"type": "string"},
             "displayName": {"type": "string"},
             "displayLocation": {"type": "string"},
-            "reviewCount": {"type": "integer"},
-            "friendCount": {"type": "integer"},
-            "businessPhotoCount": {"type": "integer"},
+            "reviewCount": {"type": "integer", "min": 0},
+            "friendCount": {"type": "integer", "min": 0},
+            "businessPhotoCount": {"type": "integer", "min": 0},
         }
     },
     "business": {
@@ -72,8 +72,8 @@ search_schema = {
         "type": "dict",
         "schema": {
             "name": {"type": "string"},
-            "rating": {"type": "float", "nullable": True},
-            "reviewCount": {"type": "integer", "nullable": True},
+            "rating": {"type": "float", "nullable": True, "min": 0, "max": 5},
+            "reviewCount": {"type": "integer", "nullable": True, "min": 0},
             "phone": {"type": "string", "nullable": True},
             "businessAttributes": {
                 "type": "dict",

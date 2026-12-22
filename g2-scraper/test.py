@@ -47,7 +47,7 @@ review_schema = {
         "type": "dict",
         "schema": {
             "reviewData": {"type": "string"},
-            "reviewRate": {"type": "float"},
+            "reviewRate": {"type": "float", "min": 0, "max": 5},
             "reviewTitle": {"type": "string"},
             "reviewLikes": {"type": "string"},
             "reviewDilikes": {"type": "string"},
@@ -60,14 +60,14 @@ search_schema = {
     "link": {"type": "string"},
     "image": {"type": "string", "nullable": True},
     "rate": {"type": "float", "nullable": True},
-    "reviewsNumber": {"type": "integer", "nullable": True},
+    "reviewsNumber": {"type": "integer", "nullable": True, "min": 0},
 }
 
 alternatives_schema = {
     "name": {"type": "string"},
     "link": {"type": "string"},
     "ranking": {"type": "integer"},
-    "numberOfReviews": {"type": "integer"},
+    "numberOfReviews": {"type": "integer", "min": 0},
     "rate": {"type": "float"},
     "description": {"type": "string"},
 }

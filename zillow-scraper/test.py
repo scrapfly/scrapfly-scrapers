@@ -51,8 +51,8 @@ async def test_property_scraping():
         "homeStatus": {"type": "string"},
         "price": {"type": "integer"},
         "yearBuilt": {"type": "integer"},
-        "pageViewCount": {"type": "integer"},
-        "favoriteCount": {"type": "integer"},
+        "pageViewCount": {"type": "integer", "min": 0},
+        "favoriteCount": {"type": "integer", "min": 0},
         "daysOnZillow": {"type": "integer"},
     }
     validator = Validator(schema, allow_unknown=True)

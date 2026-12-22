@@ -32,12 +32,12 @@ company_schema = {
             "id": {"type": "string"},
             "displayName": {"type": "string"},
             "identifyingName": {"type": "string"},
-            "numberOfReviews": {"type": "integer"},
-            "trustScore": {"type": "float"},
+            "numberOfReviews": {"type": "integer", "min": 0},
+            "trustScore": {"type": "float", "min": 0, "max": 5},
             "websiteUrl": {"type": "string"},
             "websiteTitle": {"type": "string"},
             "profileImageUrl": {"type": "string"},
-            "stars": {"type": "float"},
+            "stars": {"type": "float", "min": 0, "max": 5},
         },
     },
     "reviews": {
@@ -49,9 +49,9 @@ company_schema = {
                 "filtered": {"type": "boolean"},
                 "pending": {"type": "boolean"},
                 "text": {"type": "string"},
-                "rating": {"type": "integer"},
+                "rating": {"type": "integer", "min": 0, "max": 5},
                 "title": {"type": "string"},
-                "likes": {"type": "integer"},
+                "likes": {"type": "integer", "min": 0},
             },
         },
     },
@@ -59,12 +59,12 @@ company_schema = {
 
 search_schema = {
     "businessUnitId": {"type": "string"},
-    "stars": {"type": "float"},
+    "stars": {"type": "float", "min": 0, "max": 5},
     "identifyingName": {"type": "string"},
     "displayName": {"type": "string"},
     "logoUrl": {"type": "string"},
-    "numberOfReviews": {"type": "integer"},
-    "trustScore": {"type": "float"},
+    "numberOfReviews": {"type": "integer", "min": 0},
+    "trustScore": {"type": "float", "min": 0, "max": 5},
     "location": {
         "type": "dict",
         "schema": {
@@ -87,16 +87,16 @@ search_schema = {
 review_schema = {
     "id": {"type": "string"},
     "text": {"type": "string"},
-    "rating": {"type": "integer"},
+    "rating": {"type": "integer", "min": 0, "max": 5},
     "title": {"type": "string"},
-    "likes": {"type": "integer"},
+    "likes": {"type": "integer", "min": 0},
     "consumer": {
         "type": "dict",
         "schema": {
             "id": {"type": "string"},
             "displayName": {"type": "string"},
             "imageUrl": {"type": "string", "nullable": True},
-            "numberOfReviews": {"type": "integer"},
+            "numberOfReviews": {"type": "integer", "min": 0},
             "countryCode": {"type": "string"},
         },
     },

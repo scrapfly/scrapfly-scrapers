@@ -48,7 +48,7 @@ company_schema = {
                         "__typename": {"type": "string"},
                         "optionId": {"type": "string"},
                         "name": {"type": "string"},
-                        "count": {"type": "integer"},
+                        "count": {"type": "integer", "min": 0},
                     }
                 }
             },
@@ -60,7 +60,7 @@ company_schema = {
                         "__typename": {"type": "string"},
                         "optionId": {"type": "string"},
                         "name": {"type": "string"},
-                        "count": {"type": "integer"},
+                        "count": {"type": "integer", "min": 0},
                     }
                 }
             }

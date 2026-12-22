@@ -47,8 +47,8 @@ async def test_product_scraping():
         "name": {"type": "string"},
         "asin": {"type": "string"},
         "description": {"type": "string", "min_presence": 0.01},
-        "stars": {"type": "string"},
-        "rating_count": {"type": "string"},
+        "stars": {"type": "string", "regex": r"([0-4]([.,]\d)?|5([.,]0)?) .*"},
+        "rating_count": {"type": "string", "regex": r"\d[\d,.]* .*"},
         "style": {"type": "string", "nullable": True},
         "features": {"type": "list", "schema": {"type": "string"}},
         "images": {"type": "list", "schema": {"type": "string", "regex": "https://.*media-amazon.com.*"}},
@@ -76,8 +76,8 @@ async def test_search_scraping():
         "title": {"type": "string"},
         "price": {"type": "string", "nullable": True},
         "real_price": {"type": "string", "nullable": True, "min_presence": 0.1},
-        "rating": {"type": "float", "nullable": True, "min_presence": 0.2},
-        "rating_count": {"type": "integer", "nullable": True, "min_presence": 0.2},
+        "rating": {"type": "float", "nullable": True, "min_presence": 0.2, "min": 0, "max": 5},
+        "rating_count": {"type": "integer", "nullable": True, "min_presence": 0.2, "min": 0},
     }
     validator = Validator(schema, allow_unknown=True)
     for product in result:
@@ -101,7 +101,7 @@ async def test_review_scraping():
         "title": {"type": "string"},
         "location_and_date": {"type": "string"},
         "verified": {"type": "boolean"},
-        "rating": {"type": "float"},
+        "rating": {"type": "float", "min": 0, "max": 5},
     }
     validator = Validator(schema, allow_unknown=True)
     for review in result:

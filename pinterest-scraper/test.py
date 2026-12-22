@@ -28,7 +28,7 @@ pin_schema = {
     "board_url": {"type": "string", "nullable": True},
     "owner": {"type": "string", "nullable": True},
     "domain": {"type": "string", "nullable": True},
-    "save_count": {"type": "integer", "nullable": True},
+    "save_count": {"type": "integer", "nullable": True, "min": 0},
     "created_at": {"type": "string", "nullable": True},
 }
 

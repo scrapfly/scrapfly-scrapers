@@ -30,7 +30,7 @@ product_schema = {
         },
     },
     "description": {"type": "string"},
-    "likeCount": {"type": "integer"},
+    "likeCount": {"type": "integer", "min": 0},
     "path": {"type": "string"},
     "measurementFormatted": {"type": "string"},
     "unit": {"type": "string"},
@@ -64,7 +64,7 @@ search_schema = {
     "name": {"type": "string"},
     "description": {"type": "string"},
     "country": {"type": "string"},
-    "likes": {"type": "integer"},
+    "likes": {"type": "integer", "min": 0},
     "link": {"type": "string"},
     "pictures": {"type": "list", "schema": {"type": "string"}},
     "price": {

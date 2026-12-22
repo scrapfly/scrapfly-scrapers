@@ -21,7 +21,7 @@ listing_schema = {
     "image": {"type": "string", "nullable": True},
     "price": {"type": "number", "nullable": True},
     "currency": {"type": "string", "nullable": True},
-    "offer_count": {"type": "integer", "nullable": True},
+    "offer_count": {"type": "integer", "nullable": True, "min": 0},
     "shop_name": {"type": "string", "nullable": True},
 }
 
@@ -29,7 +29,7 @@ offer_schema = {
     "shop_name": {"type": "string", "nullable": True},
     "shop_url": {"type": "string", "nullable": True},
     "shop_rating": {"type": "string", "nullable": True},
-    "shop_rating_count": {"type": "integer", "nullable": True},
+    "shop_rating_count": {"type": "integer", "nullable": True, "min": 0},
     "price": {"type": "number", "nullable": True},
     "currency": {"type": "string", "nullable": True},
     "delivery_info": {"type": "string", "nullable": True},
@@ -44,12 +44,12 @@ product_schema = {
     "url": {"type": "string"},
     "image": {"type": "string", "nullable": True},
     "description": {"type": "string", "nullable": True},
-    "rating": {"type": "number", "nullable": True},
-    "rating_count": {"type": "integer", "nullable": True},
+    "rating": {"type": "number", "nullable": True, "min": 0, "max": 5},
+    "rating_count": {"type": "integer", "nullable": True, "min": 0},
     "low_price": {"type": "number", "nullable": True},
     "high_price": {"type": "number", "nullable": True},
     "currency": {"type": "string", "nullable": True},
-    "offer_count": {"type": "integer", "nullable": True},
+    "offer_count": {"type": "integer", "nullable": True, "min": 0},
     "offers": {
         "type": "list",
         "schema": {"type": "dict", "schema": offer_schema},
@@ -60,7 +60,7 @@ manufacturer_schema = {
     "name": {"type": "string", "nullable": True},
     "description": {"type": "string", "nullable": True},
     "url": {"type": "string"},
-    "result_count": {"type": "integer", "nullable": True},
+    "result_count": {"type": "integer", "nullable": True, "min": 0},
     "products": {
         "type": "list",
         "schema": {"type": "dict", "schema": listing_schema},

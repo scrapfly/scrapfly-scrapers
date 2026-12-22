@@ -33,7 +33,7 @@ def validate_or_fail(item, validator):
 review_schema = {
     "id": {"type": "string"},
     "topicType": {"type": "string"},
-    "rating": {"type": "integer"},
+    "rating": {"type": "integer", "min": 0, "max": 5},
     "title": {"type": "string"},
     "text": {"type": "string"},
     "author": {"type": "string", "nullable": True},
@@ -120,8 +120,8 @@ search_schema = {
     "sku": {"type": "string"},
     "price": {"type": "string", "regex": r"\d+\.\d{2}"},
     "original_price": {"type": "string", "regex": r"\d+\.\d{2}", "nullable": True},
-    "rating": {"type": "string", "nullable": True, "regex": r"\d+\.*\d*"},
-    "rating_count": {"type": "integer", "nullable": True},
+    "rating": {"type": "string", "nullable": True, "regex": r"([0-4](\.\d+)?|5(\.0+)?)"},
+    "rating_count": {"type": "integer", "nullable": True, "min": 0},
 }
 
 

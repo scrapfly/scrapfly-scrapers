@@ -22,8 +22,8 @@ app_schema = {
     "developer": {"type": "string", "nullable": True},
     "genre": {"type": "string", "nullable": True},
     "installs": {"type": "string", "nullable": True},
-    "score": {"type": "float", "nullable": True},
-    "ratings": {"type": "integer", "nullable": True},
+    "score": {"type": "float", "nullable": True, "min": 0, "max": 5},
+    "ratings": {"type": "integer", "nullable": True, "min": 0},
     "icon": {"type": "string", "nullable": True},
     "free": {"type": "boolean", "nullable": True},
     "price": {"type": "float", "nullable": True},
@@ -36,7 +36,7 @@ review_schema = {
     "reviewId": {"type": "string"},
     "userName": {"type": "string", "nullable": True},
     "content": {"type": "string", "nullable": True},
-    "score": {"type": "integer", "nullable": True},
+    "score": {"type": "integer", "nullable": True, "min": 0, "max": 5},
     "at": {"type": "integer", "nullable": True},
 }
 
@@ -44,7 +44,7 @@ search_schema = {
     "appId": {"type": "string"},
     "title": {"type": "string", "nullable": True},
     "developer": {"type": "string", "nullable": True},
-    "score": {"type": "float", "nullable": True},
+    "score": {"type": "float", "nullable": True, "min": 0, "max": 5},
     "icon": {"type": "string", "nullable": True},
     "free": {"type": "boolean", "nullable": True},
     "price": {"type": "float", "nullable": True},

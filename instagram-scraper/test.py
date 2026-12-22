@@ -25,8 +25,8 @@ async def test_user_scraping():
         "username": {"type": "string"},
         "id": {"type": "string"},
         "bio": {"type": "string"},
-        "followers": {"type": "integer"},
-        "follows": {"type": "integer"},
+        "followers": {"type": "integer", "min": 0},
+        "follows": {"type": "integer", "min": 0},
         "is_private": {"type": "boolean"},
         "is_verified": {"type": "boolean"},
         "is_memorialized": {"type": "boolean"},
@@ -59,9 +59,9 @@ async def test_post_scraping():
         "shortcode": {"type": "string"},
         "src": {"type": "string"},
         "src_attached": {"type": "list", "schema": {"type": "string"}},
-        "likes": {"type": "integer"},
+        "likes": {"type": "integer", "min": 0},
         "taken_at": {"type": "integer"},
-        "comments_count": {"type": "integer"},
+        "comments_count": {"type": "integer", "min": 0},
         "captions": {"type": "list", "schema": {"type": "string"}},
         "comments": {
             "type": "list",
@@ -93,7 +93,7 @@ async def test_user_post_scraping():
         "src": {"type": "string"},
         "owner": {"type": "string"},
         "owner_id": {"type": "string"},
-        "carousel_media_count": {"type": "integer", "nullable": True},
+        "carousel_media_count": {"type": "integer", "nullable": True, "min": 0},
     }
 
     posts_all = []
@@ -118,7 +118,7 @@ async def test_post_comments_scraping():
         "owner": {"type": "string"},
         "owner_id": {"type": "string"},
         "owner_verified": {"type": "boolean"},
-        "likes": {"type": "integer"},
+        "likes": {"type": "integer", "min": 0},
     }
     assert len(result) > 30
     validator = Validator(schema, allow_unknown=True)

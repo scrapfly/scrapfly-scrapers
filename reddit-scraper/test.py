@@ -40,8 +40,8 @@ post_schema = {
             "publishingDate": {"type": "string"},
             "postTitle": {"type": "string"},
             "postLink": {"type": "string", "nullable": True},
-            "commentCount": {"type": "integer"},
-            "upvoteCount": {"type": "integer"},
+            "commentCount": {"type": "integer", "min": 0},
+            "upvoteCount": {"type": "integer", "min": 0},
             "attachmentType": {"type": "string"},
             "attachmentLink": {"type": "string", "nullable": True},
         }
@@ -97,7 +97,7 @@ subreddit_schema = {
                 "postId": {"type": "string"},
                 "postLabel": {"type": "string", "nullable": True},
                 "postUpvotes": {"type": "integer"},
-                "commentCount": {"type": "integer"},
+                "commentCount": {"type": "integer", "min": 0},
                 "attachmentType": {"type": "string"},
                 "attachmentLink": {"type": "string", "nullable": True},
             }
@@ -114,7 +114,7 @@ user_post_schema = {
     "postTitle": {"type": "string"},
     "postSubreddit": {"type": "string"},
     "publishingDate": {"type": "string"},
-    "commentCount": {"type": "integer"},
+    "commentCount": {"type": "integer", "min": 0},
     "postScore": {"type": "integer"},
     "attachmentType": {"type": "string"},
     "attachmentLink": {"type": "string", "nullable": True}

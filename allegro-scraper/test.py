@@ -64,7 +64,7 @@ product_schema = {
                 "schema": {
                     "total": {"type": "integer"},
                     "deleted": {"type": "integer"},
-                    "reviews": {"type": "integer"},
+                    "reviews": {"type": "integer", "min": 0},
                 },
             },
         },
@@ -97,7 +97,7 @@ product_schema = {
                 "source": {"type": "string"},
                 "author": {"type": "string"},
                 "seller": {"type": "string"},
-                "rating": {"type": "integer"},
+                "rating": {"type": "integer", "min": 0, "max": 5},
                 "content": {"type": "string", "nullable": True},
                 "pros": {"type": "string", "nullable": True},
                 "cons": {"type": "string", "nullable": True},

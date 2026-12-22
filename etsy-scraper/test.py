@@ -100,7 +100,7 @@ search_schema = {
     "seller": {"type": "string", "nullable": True},
     "listingType": {"type": "string"},
     "productRate": {"type": "float", "nullable": True},
-    "numberOfReviews": {"type": "integer", "nullable": True},
+    "numberOfReviews": {"type": "integer", "nullable": True, "min": 0},
     "freeShipping": {"type": "string"},
     "productPrice": {"type": "float"},
     "priceCurrency": {"type": "string"},
