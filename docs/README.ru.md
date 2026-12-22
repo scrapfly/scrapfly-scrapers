@@ -100,6 +100,19 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
+    <td><a href="../amazon-scraper/">Amazon.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
+        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../app-store-scraper/">App Store</a></td>
     <td>-</td>
     <td>
@@ -295,6 +308,19 @@ poetry run pytest test.py                 # тесты скрапера
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/fashionphile-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/fashionphile-scraper.svg" alt="fashionphile-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../g2-scraper/">G2.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
+        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -502,6 +528,33 @@ poetry run pytest test.py                 # тесты скрапера
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/imovelweb-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/imovelweb-scraper.svg" alt="imovelweb-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../indeed-scraper/">Indeed.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
+    <td>
+    <ul>
+        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
+        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
+  </tr>
+
+  <tr>
+    <td><a href="../instagram-scraper/">Instagram.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-instagram">How to Scrape Instagram in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../instagram-scraper/results/user.json">User data</a></li>
+        <li><a href="../instagram-scraper/results/all-user-posts.json">All user posts</a></li>
+        <li><a href="../instagram-scraper/results/multi-image-post.json">Multi image post</a></li>
+        <li><a href="../instagram-scraper/results/video-post.json">Video Post</a></li>
+        <li><a href="../instagram-scraper/results/post-comments.json">Post comments</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/instagram-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/instagram-scraper.svg" alt="instagram-scraper-status"></a></td>
   </tr>
 
   <tr>
@@ -815,6 +868,21 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
+    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
+        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
+        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
+        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
+        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../tripadvisor-scraper/">Tripadvisor.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tripadvisor">How to Scrape TripAdvisor.com (2025 Updated)</a></td>
     <td>
@@ -980,19 +1048,6 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
-    <td><a href="../amazon-scraper/">Amazon.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-amazon">How to Scrape Amazon.com Product Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../amazon-scraper/results/product.json">Product pages</a></li>
-        <li><a href="../amazon-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../amazon-scraper/results/reviews.json">Product reviews</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/amazon-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/amazon-scraper.svg" alt="amazon-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
     <td>
@@ -1005,46 +1060,6 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
-    <td><a href="../g2-scraper/">G2.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
-        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../indeed-scraper/">Indeed.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-indeedcom">How to Scrape Indeed.com (2025 Update)</a></td>
-    <td>
-    <ul>
-        <li><a href="../indeed-scraper/results/jobs.json">Job pages</a></li>
-        <li><a href="../indeed-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/indeed-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/indeed-scraper.svg" alt="indeed-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../instagram-scraper/">Instagram.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-instagram">How to Scrape Instagram in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../instagram-scraper/results/user.json">User data</a></li>
-        <li><a href="../instagram-scraper/results/all-user-posts.json">All user posts</a></li>
-        <li><a href="../instagram-scraper/results/multi-image-post.json">Multi image post</a></li>
-        <li><a href="../instagram-scraper/results/video-post.json">Video Post</a></li>
-        <li><a href="../instagram-scraper/results/post-comments.json">Post comments</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/instagram-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/instagram-scraper.svg" alt="instagram-scraper-status"></a></td>
-  </tr>
-
-  <tr>
     <td><a href="../seloger-scraper/">Seloger.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-seloger-com-listing-real-estate-ads">How to Scrape Seloger.com - Real Estate Listing Data</a></td>
     <td>
@@ -1054,21 +1069,6 @@ poetry run pytest test.py                 # тесты скрапера
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../tiktok-scraper/">TikTok.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-tiktok-python-json">How To Scrape TikTok in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../tiktok-scraper/results/comments.json">Comment data</a></li>
-        <li><a href="../tiktok-scraper/results/posts.json">Post data</a></li>
-        <li><a href="../tiktok-scraper/results/profiles.json">Profile data</a></li>
-        <li><a href="../tiktok-scraper/results/channel.json">Channel data</a></li>
-        <li><a href="../tiktok-scraper/results/search.json">Search data</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/tiktok-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/tiktok-scraper.svg" alt="tiktok-scraper-status"></a></td>
   </tr>
 
   <tr>
