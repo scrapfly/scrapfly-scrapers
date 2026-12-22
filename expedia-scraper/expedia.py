@@ -223,11 +223,19 @@ def parse_hotels(page_data: Dict, captured_at: str) -> List[Hotel]:
             elif "$" in value:
                 total_price = value
 
+        url = ((listing.get("cardLink") or {}).get("resource") or {}).get("value")
+        if not url:
+            # the card link moved into the card's action list
+            for action in (listing.get("shoppingJoinListContainer") or {}).get("actions") or []:
+                url = ((action or {}).get("resource") or {}).get("value")
+                if url:
+                    break
+
         messages = heading.get("messages") or [{}]
         hotels.append({
             "hotel_id": hotel_id,
             "name": heading.get("heading"),
-            "url": ((listing.get("cardLink") or {}).get("resource") or {}).get("value"),
+            "url": url,
             "nightly_price": nightly_price,
             "total_price": total_price,
             "star_rating": star_ratings.get(hotel_id),
