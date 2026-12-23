@@ -35,6 +35,8 @@ poetry run pytest test.py                 # the scraper's tests
 
 Each scraper folder's README lists what it scrapes.
 
+After refreshing a scraper's results, run `python3 .github/scripts/mask_results.py` from the repository root to mask the emails and phone numbers in them before committing.
+
 ## List of Scrapers
 Below is the list of available web scrapers for the supported domains along with their scrape guide, sample datasets, and status. 👇  
 The status comes from the nightly test run, which also orders the table: scrapers whose tests pass come first, failing and untested ones last.  
