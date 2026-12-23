@@ -8,6 +8,7 @@ $ export $SCRAPFLY_KEY="your key from https://scrapfly.io/dashboard"
 import os
 import re
 from typing import Callable, Dict, List, Literal, Optional
+from urllib.parse import quote
 from loguru import logger as log
 from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
@@ -109,6 +110,17 @@ async def scrape_paginated(
     return data
 
 
+def parse_bookmarks(selector) -> Dict:
+    """parse the community menu links (Wiki, YouTube, Discord...)"""
+    bookmarks = {}
+    for item in selector.xpath("//div[faceplate-tracker[@source='community_menu']]/faceplate-tracker"):
+        name = item.xpath(".//a/span/span/span/text()").get()
+        link = item.xpath(".//a/@href").get()
+        if name and link:
+            bookmarks[name.strip()] = link
+    return bookmarks
+
+
 def parse_subreddit(response: ScrapeApiResponse) -> Dict:
     """parse subreddit info and post cards from HTML"""
     selector = response.selector
@@ -117,12 +129,7 @@ def parse_subreddit(response: ScrapeApiResponse) -> Dict:
     weekly_active = selector.xpath("//shreddit-subreddit-header/@weekly-active-users").get()
     rank = selector.xpath("//strong[@id='position']/text()").get()
 
-    bookmarks = {}
-    for item in selector.xpath("//div[faceplate-tracker[@source='community_menu']]/faceplate-tracker"):
-        name = item.xpath(".//a/span/span/span/text()").get()
-        link = item.xpath(".//a/@href").get()
-        if name and link:
-            bookmarks[name] = link
+    bookmarks = parse_bookmarks(selector)
 
     posts = []
     for article in selector.xpath("//article[@data-post-id]"):
@@ -183,6 +190,22 @@ async def scrape_subreddit(subreddit_id: str, max_pages: int = None) -> Dict:
     data = parse_subreddit(response)
     subreddit_data = {"info": data["info"], "posts": data["post_data"]}
     cursor = data["cursor"]
+
+    if not subreddit_data["info"]["bookmarks"]:
+        # the community menu is lazy-loaded from the right rail partial, whose URL the first page gives
+        rail_src = response.selector.xpath("//faceplate-partial[@id='subreddit-right-rail__partial']/@src").get()
+        rail_url = (
+            absolute_url(rail_src)
+            if rail_src
+            else f"{REDDIT_URL}/svc/shreddit/feeds/subreddit-right-rail?name={quote(subreddit_id)}&refresh=1"
+        )
+        try:
+            rail = await _scrape_waiting_for(rail_url, "//faceplate-tracker[@source='community_menu']", attempts=1)
+            subreddit_data["info"]["bookmarks"] = parse_bookmarks(rail.selector)
+        except ScrapflyError as e:
+            log.warning(f"could not scrape the community menu of r/{subreddit_id}: {e}")
+        if not subreddit_data["info"]["bookmarks"]:
+            log.warning(f"no community menu found for r/{subreddit_id}")
 
     # the first page counts toward max_pages
     while cursor and (max_pages is None or max_pages > 1):
