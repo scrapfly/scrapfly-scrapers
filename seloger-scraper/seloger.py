@@ -125,7 +125,7 @@ def parse_property_page(result: ScrapeApiResponse):
         raise ValueError("Could not find script tag containing '__UFRN_LIFECYCLE_SERVERREQUEST__'")
     pattern = r'window\["__UFRN_LIFECYCLE_SERVERREQUEST__"\]=JSON\.parse\("(.+)"\);?'
 
-    match = re.search(pattern, script_text, re.DOTALL)
+    match = re.search(pattern, target_script, re.DOTALL)
     if not match:
         raise ValueError("Could not extract JSON string from script tag")
     json_str_escaped = match.group(1)
