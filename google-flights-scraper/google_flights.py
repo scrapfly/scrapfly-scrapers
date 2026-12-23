@@ -377,9 +377,9 @@ def parse_flights(
         dep_time = dep_full or card.css(
             "span[aria-label^='Departure time']::text"
         ).get()
-        arr_time = _arrival_with_suffix(dep_full, arr_full) or card.css(
-            "span[aria-label^='Arrival time']::text"
-        ).get()
+        arr_time = _arrival_with_suffix(dep_full, arr_full) or "".join(
+            card.css("span[aria-label^='Arrival time'][role='text'] ::text").getall()
+        ).strip() or None
 
         # null when the card says "Total price is unavailable" (not a price of 0);
         # any currency word after the number ("US dollars", "euros", "British pounds")
