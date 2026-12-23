@@ -199,6 +199,18 @@ poetry run pytest test.py                 # 运行该爬虫的测试
   </tr>
 
   <tr>
+    <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
+    <td>
+    <ul>
+        <li><a href="../crunchbase-scraper/results/company.json">Company pages</a></li>
+        <li><a href="../crunchbase-scraper/results/person.json">Investor pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/crunchbase-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/crunchbase-scraper.svg" alt="crunchbase-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../dhl-scraper/">DHL</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-dhl">How to Scrape DHL Parcel Tracking Data in 2026</a></td>
     <td>
@@ -776,6 +788,18 @@ poetry run pytest test.py                 # 运行该爬虫的测试
   </tr>
 
   <tr>
+    <td><a href="../seloger-scraper/">Seloger.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-seloger-com-listing-real-estate-ads">How to Scrape Seloger.com - Real Estate Listing Data</a></td>
+    <td>
+    <ul>
+        <li><a href="../seloger-scraper/results/property.json">Property pages</a></li>
+        <li><a href="../seloger-scraper/results/search.json">Search pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../shopify-scraper/">Shopify stores</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-shopify-stores">How to Scrape Shopify Stores for Products, Prices, and Variants</a></td>
     <td>
@@ -1045,30 +1069,6 @@ poetry run pytest test.py                 # 运行该爬虫的测试
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/zoro-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/zoro-scraper.svg" alt="zoro-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../crunchbase-scraper/">Crunchbase.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-crunchbase">How to Scrape Crunchbase in 2025</a></td>
-    <td>
-    <ul>
-        <li><a href="../crunchbase-scraper/results/company.json">Company pages</a></li>
-        <li><a href="../crunchbase-scraper/results/person.json">Investor pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/crunchbase-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/crunchbase-scraper.svg" alt="crunchbase-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../seloger-scraper/">Seloger.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-seloger-com-listing-real-estate-ads">How to Scrape Seloger.com - Real Estate Listing Data</a></td>
-    <td>
-    <ul>
-        <li><a href="../seloger-scraper/results/property.json">Property pages</a></li>
-        <li><a href="../seloger-scraper/results/search.json">Search pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/seloger-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/seloger-scraper.svg" alt="seloger-scraper-status"></a></td>
   </tr>
 
   <tr>
