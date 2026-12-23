@@ -20,10 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 # Lines GitHub prints at the top of the "Run test" step's log before pytest's own output: "Run cd <dir>" (the group
-# header), the 3 lines of the step's script, "shell:", "env:", the 8 variables (SCRAPFLY_KEY, SAVE_TEST_RESULTS and pythonLocation,
+# header), the 3 lines of the step's script, "shell:", "env:", the 10 variables (SCRAPFLY_KEY, SAVE_TEST_RESULTS, PROJECT_DIR, TEST, and pythonLocation,
 # PKG_CONFIG_PATH, Python_ROOT_DIR, Python2_ROOT_DIR, Python3_ROOT_DIR and LD_LIBRARY_PATH from setup-python v6) and
 # "##[endgroup]". Update it when that step or its env changes.
-STEP_HEADER_LINES = 15
+STEP_HEADER_LINES = 17
 SUMMARY = re.compile(r"^(FAILED|ERROR) \S")  # pytest's "short test summary info" lines (not "ERROR    logger:...")
 
 
