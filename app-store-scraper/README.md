@@ -14,7 +14,7 @@ Example scraper that collects app data from apps.apple.com and itunes.apple.com 
 ## What it scrapes
 
 - App metadata (iTunes lookup API, with apps.apple.com fallback)
-- App reviews (iTunes customer reviews RSS feed)
+- App reviews (iTunes customer reviews RSS feed; when it is empty, the apps.apple.com reviews page: up to 10 reviews, with no `userUrl`, `version`, `voteSum`, `voteCount` or `url`)
 
 ## Functions
 
