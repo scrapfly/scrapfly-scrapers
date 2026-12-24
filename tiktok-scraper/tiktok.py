@@ -108,47 +108,45 @@ def parse_comments(response: ScrapeApiResponse) -> List[Dict]:
 async def scrape_comments(post_url: str) -> List[Dict]:
     """scrape comments from tiktok posts from xhr call parsing"""
     log.info("scraping the post page for the comment data")
+    open_comments_script = """
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const xpath = xp => document.evaluate(xp, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+        const start = Date.now();
+        const clicked = [];
+        while (Date.now() - start < 25000) {
+            if (xpath("//*[@data-e2e='comment-level-1']")) {
+                await wait(1000);
+                return {ok: true, clicked, count: document.querySelectorAll("[data-e2e='comment-level-1']").length};
+            }
+            const tab = xpath("//span[@data-testid='tux-web-text' and text()='Comments']");
+            if (tab && !clicked.includes('tab')) {
+                tab.click();
+                clicked.push('tab');
+                await wait(1500);
+                continue;
+            }
+            const icon = xpath("//*[@data-e2e='comment-icon']");
+            if (icon && !clicked.includes('icon')) {
+                icon.click();
+                clicked.push('icon');
+                await wait(1500);
+                continue;
+            }
+            await wait(500);
+        }
+        return {ok: false, clicked, title: document.title};
+    """
     response = await SCRAPFLY.async_scrape(
         ScrapeConfig(
             post_url,
             **BASE_CONFIG,
             render_js=True,
             rendering_stage="complete",
-            # click the comment icon to load the comments and trigger the API call
+            timeout=120000,
+            retry=False,
+            # open the comments tab/panel to trigger the /api/comment/list/ XHR call
             js_scenario=[
-                # the video page often needs more than 15s (the longest single wait) to show the comment icon,
-                # so wait for it twice: the first wait is allowed to time out
-                {
-                    "wait_for_selector": {
-                        "selector": "//*[@data-e2e='comment-icon']",
-                        "state": "visible",
-                        "timeout": 15000,
-                        "ignore": True,
-                    }
-                },
-                {
-                    "wait_for_selector": {
-                        "selector": "//*[@data-e2e='comment-icon']",
-                        "state": "visible",
-                        "timeout": 15000,
-                    }
-                },
-                {"click": {"selector": "//*[@data-e2e='comment-icon']"}},
-                {
-                    "wait_for_selector": {
-                        "selector": "//span[@data-testid='tux-web-text' and text()='Comments']",
-                        "state": "visible",
-                        "timeout": 15000,
-                    }
-                },
-                {"click": {"selector": "//span[@data-testid='tux-web-text' and text()='Comments']"}},
-                {
-                    "wait_for_selector": {
-                        "selector": "//*[@data-e2e='comment-level-1']",
-                        "state": "visible",
-                        "timeout": 15000,
-                    }
-                },
+                {"execute": {"script": open_comments_script, "timeout": 35000}},
             ],
         )
     )
@@ -222,35 +220,70 @@ def parse_search(response: ScrapeApiResponse) -> List[Dict]:
 
 async def scrape_search(keyword: str) -> List[Dict]:
     """scrape tiktok search data by scrolling the search page"""
-    # js code for scrolling down with maximum 15 scrolls. It stops at the end without using the full iterations
-    js_scenario = [
-        {"wait_for_selector": {"selector": "main", "state": "visible", "timeout": 10000}},
-        {
-            "execute": {
-                "script": "const wait = ms => new Promise(r => setTimeout(r, ms)); const container = document.querySelector('main') || document.scrollingElement || document.body; for (let i = 0; i < 10; i++) { if (container.clientHeight + container.scrollTop >= container.scrollHeight - 10) break; container.scrollTo(0, container.scrollHeight); await wait(3000); }",
-                "timeout": 35000,
+    scroll_script = """
+        const wait = ms => new Promise(r => setTimeout(r, ms));
+        const start = Date.now();
+        // wait for search items to render; abort early if a login wall blocks search
+        while (Date.now() - start < 15000) {
+            if (document.querySelector("[data-e2e='search_top-item'], [data-e2e='search-card-desc']")) break;
+            if (document.querySelector("#loginModalContentContainer")) {
+                return {blocked: true};
             }
-        },
+            await wait(500);
+        }
+        if (!document.querySelector("[data-e2e='search_top-item'], [data-e2e='search-card-desc']")) {
+            return {blocked: true};
+        }
+        const main = document.querySelector('main');
+        const page = document.scrollingElement || document.body;
+        const target = (main && main.scrollHeight > main.clientHeight + 50) ? main : page;
+        const heights = [target.scrollHeight];
+        let idle = 0;
+        for (let i = 0; i < 10 && idle < 2 && Date.now() - start < 29000; i++) {
+            if (target === page) {
+                window.scrollBy(0, -400);
+                await wait(300);
+                window.scrollTo(0, page.scrollHeight);
+            } else {
+                target.scrollTop = Math.max(0, target.scrollTop - 400);
+                await wait(300);
+                target.scrollTop = target.scrollHeight;
+            }
+            await wait(2500);
+            const h = target.scrollHeight;
+            heights.push(h);
+            idle = h > heights[heights.length - 2] ? 0 : idle + 1;
+        }
+        return heights;
+    """
+    js_scenario = [
+        {"execute": {"script": scroll_script, "timeout": 35000}},
     ]
     url = f"https://www.tiktok.com/search?q={quote(keyword)}"
     log.info(f"scraping search page with the URL {url} for search data")
-    response = await SCRAPFLY.async_scrape(
-        ScrapeConfig(
-            url,
-            unblocker=True,
-            proxy_pool="public_residential_pool",
-            country="AU",
-            wait_for_selector="//div[@data-e2e='search_top-item']",
-            render_js=True,
-            auto_scroll=True,
-            retry=False,
-            timeout=120000,
-            rendering_wait=15000,
-            js_scenario=js_scenario,
-            debug=True,
+    data: List[Dict] = []
+    # TikTok intermittently gates search behind a login modal or captcha depending on IP/session;
+    # retry with a fresh residential proxy when no search results are returned
+    for attempt in range(1, 5):
+        response = await SCRAPFLY.async_scrape(
+            ScrapeConfig(
+                url,
+                unblocker=True,
+                proxy_pool="public_residential_pool",
+                country="AU",
+                render_js=True,
+                auto_scroll=True,
+                retry=False,
+                timeout=120000,
+                rendering_wait=5000,
+                js_scenario=js_scenario,
+                debug=True,
+            )
         )
-    )
-    data = parse_search(response)
+        data = parse_search(response)
+        if data:
+            break
+        log.warning(f"search attempt {attempt} returned 0 results for keyword: {keyword}, retrying")
     log.success(f"scraped {len(data)} search results for keyword: {keyword}")
     return data
 
