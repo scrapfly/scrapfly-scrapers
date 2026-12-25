@@ -291,7 +291,8 @@ def parse_review_page(response: ScrapeApiResponse) -> List[Review]:
         review_body = card.xpath('.//div[contains(@class,"!mt-4")]/p[1]').xpath("string(.)").get()
 
         pros = cons = None
-        for section in card.css(".space-y-2"):
+        space = "contains(concat(' ', normalize-space(@class), ' '), ' space-y-2 ')"
+        for section in card.xpath(f".//*[{space}][not(.//*[{space}])]"):
             icon_title = section.css("title::text").get()
             if icon_title == "Positive icon":
                 pros = section.css("p").xpath("string(.)").get()
