@@ -333,11 +333,21 @@ def parse_date(box) -> str:
     return match.group(0) if match else None
 
 
+def parse_published(response: ScrapeApiResponse):
+    """the publication date the destination page declares in its JSON-LD, if any"""
+    for script in response.selector.xpath("//script[@type='application/ld+json']/text()").getall():
+        match = re.search(r'"datePublished"\s*:\s*"([^"]+)"', script)
+        if match:
+            return match.group(1)
+    return None
+
+
 async def resolve_goto_redirects(results: List[Dict]) -> List[Dict]:
     """resolve Google's /goto?url= redirects into the real destination URLs"""
 
     # dedupe: the same redirect can show up on more than one page
     resolved = {result["url"]: None for result in results if GOTO_PREFIX in result["url"]}
+    published = {}
     if not resolved:
         return results
 
@@ -363,12 +373,15 @@ async def resolve_goto_redirects(results: List[Dict]) -> List[Dict]:
             log.warning(f"goto URL did not redirect: {requested}")
             continue
         resolved[requested] = destination
+        published[requested] = parse_published(response)
 
     for result in results:
-        destination = resolved.get(result["url"])
+        goto = result["url"]
+        destination = resolved.get(goto)
         if destination:
             result["url"] = destination
             result["domain"] = parse_domain(destination)
+            result["date"] = result["date"] or published.get(goto)
     log.success(f"resolved {sum(1 for url in resolved.values() if url)}/{len(resolved)} goto URLs")
     return results
 
