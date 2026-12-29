@@ -248,6 +248,7 @@ async def test_channel_scraping():
     validator = Validator(channel_schema, allow_unknown=True)
     for i in channel_data:
         validate_or_fail(i, validator)
+    assert len(channel_data) == 1
 
 
 @pytest.mark.asyncio
