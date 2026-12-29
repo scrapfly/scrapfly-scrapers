@@ -11,7 +11,7 @@ import datetime
 from typing import Dict, List, Optional
 from urllib.parse import quote
 from loguru import logger as log
-from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse
+from scrapfly import ScrapeConfig, ScrapflyClient, ScrapeApiResponse, ScrapflyError
 
 SCRAPFLY = ScrapflyClient(key=os.environ["SCRAPFLY_KEY"])
 
@@ -216,7 +216,9 @@ def parse_event(response: ScrapeApiResponse) -> List[Dict]:
     parsed_events = []
     for event in events_by_id.values():
         event_place = event.get("event_place") or {}
-        place_name = (event_place.get("contextual_name") or "").strip() or (event_place.get("name") or "").strip() or None
+        place_name = (event_place.get("contextual_name") or "").strip()
+        if not place_name and not event.get("is_online"):
+            place_name = (event_place.get("name") or "").strip()
         # online events have no place name (event pages give them an empty "Online event" place)
         location = place_name or ("Online Event" if event.get("is_online") else "")
         raw_title = event.get("name")
@@ -238,7 +240,7 @@ def parse_event(response: ScrapeApiResponse) -> List[Dict]:
         }
 
         if event_place:
-            parsed_event["location_details"] = {"name": place_name, "id": event_place.get("id")}
+            parsed_event["location_details"] = {"name": place_name or None, "id": event_place.get("id")}
         cover = event.get("cover_photo") or (event.get("cover_media_renderer") or {}).get("cover_photo") or {}
         if photo := cover.get("photo"):
             parsed_event["cover_photo"] = {
@@ -263,14 +265,20 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
     # build events URL with location
     url = f"https://www.facebook.com/events/search?q={quote(event_name)}"
     events = []
-    best_rank = (-1, -1)
+    seen_degraded = False
     for attempt in range(attempts):
-        result = await SCRAPFLY.async_scrape(
-            ScrapeConfig(
-                url=url,
-                **BASE_CONFIG,
+        try:
+            result = await SCRAPFLY.async_scrape(
+                ScrapeConfig(
+                    url=url,
+                    **BASE_CONFIG,
+                )
             )
-        )
+        except ScrapflyError as error:
+            if not events:
+                raise
+            log.warning(f"event search retry failed (attempt {attempt + 1}), keeping {len(events)} events: {error}")
+            continue
 
         # Parse events from the response
         candidate = parse_event(result)
@@ -278,31 +286,21 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
         # "This page isn't available right now" error view, though the next load finds the full list
         is_unavailable = bool(
             result.selector.xpath(
-                '//*[@role="main"]'
-                '[.//h2[normalize-space(.)="This page isn\'t available right now"]'
-                ' and .//*[@role="button"][@aria-label="Reload page"]]'
+                '//*[@role="main"]//h2[starts-with(normalize-space(.), "This page isn")]'
+                '[contains(., "available right now")]'
             )
         )
         is_no_results = not candidate and "find any results" in result.content
-        is_degraded = is_unavailable or is_no_results
-        if not is_degraded and not candidate:
-            log.warning(
-                f"facebook event search returned 0 events without a retryable error marker (attempt {attempt + 1}), stopping"
-            )
-            break
-        # rank healthy responses above degraded ones, then prefer more events within the same class
-        rank = (0 if is_degraded else 1, len(candidate))
-        if rank > best_rank:
+        if candidate and not is_unavailable:
             events = candidate
-            best_rank = rank
-        if not is_degraded:
             break
-        if attempt + 1 == attempts:
+        if not (is_unavailable or is_no_results or seen_degraded):
+            log.warning(f"event search returned 0 events without a known error page (attempt {attempt + 1})")
             break
-        reason = "unavailable page" if is_unavailable else "no-results page"
-        log.warning(
-            f"facebook answered the search with its {reason} ({len(candidate)} events, attempt {attempt + 1}), retrying"
-        )
+        seen_degraded = True
+        if len(candidate) > len(events):
+            events = candidate
+        log.warning(f"event search got a degraded page ({len(candidate)} events, attempt {attempt + 1})")
 
     # facebook does not always send the event details (date, place) with the search results,
     # in that case they are read from each event's own page
