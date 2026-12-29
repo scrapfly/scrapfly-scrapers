@@ -12,6 +12,12 @@ on:
         default: ""
   schedule:
     - cron: '0 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - "*-scraper/**.py"
+      - "*-scraper/pyproject.toml"
+      - "*-scraper/poetry.lock"
   pull_request:
     paths:
       - '*-scraper/**.py'
@@ -33,18 +39,34 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
         EVENT: ${{ github.event_name }}
+        BEFORE: ${{ github.event.before }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
         SCRAPERS: ${{ inputs.scrapers }}
         TESTS: ${{ inputs.tests }}
       run: |
+        set -euo pipefail
         if [ "$EVENT" = pull_request ]; then
           SCRAPERS=$(gh pr diff "$PR_NUMBER" --name-only | sed -n 's|^\([^/]*-scraper\)/.*|\1|p' | sort -u | paste -sd,)
           [ -n "$SCRAPERS" ] || { echo "no scraper folder changed" >&2; exit 1; }
+        elif [ "$EVENT" = push ]; then
+          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$BEFORE"
+          SCRAPERS=$(git diff --no-renames --name-only "$BEFORE" "$GITHUB_SHA" -- \
+            ":(glob)*-scraper/**/*.py" ":(glob)*-scraper/pyproject.toml" ":(glob)*-scraper/poetry.lock" |
+            sed -n 's|^\([a-z0-9-]*-scraper\)/.*|\1|p' | sort -u |
+            while read -r dir; do
+              if [ -f "$dir/test.py" ]; then echo "$dir"; fi
+            done | paste -sd,)
+          if [ -z "$SCRAPERS" ]; then
+            echo "include=[]" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
         fi
         python3 .github/scripts/test_matrix.py --scrapers "$SCRAPERS" --tests "$TESTS" >> "$GITHUB_OUTPUT"
 
   test:
     needs: matrix
+    if: needs.matrix.outputs.include != '[]'
     runs-on: ubuntu-latest
     permissions:
       contents: read

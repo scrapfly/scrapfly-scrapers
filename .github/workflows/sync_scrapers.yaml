@@ -1,0 +1,73 @@
+name: Synchronize scraper repositories
+
+on:
+  workflow_run:
+    workflows: ["Scraper Tests"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: read
+
+jobs:
+  dispatch:
+    if: >-
+      github.repository == 'scrapfly/scrapfly-scrapers' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.path == '.github/workflows/test_scrapers.yaml' &&
+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Select scrapers with successful tests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" |
+            jq -rs '[.[].jobs[] | .conclusion as $result |
+              (.name | capture("^test \\((?<source>[a-z0-9-]+-scraper), test_[^)]*\\)$")) + {result: $result}]
+              | group_by(.source)[] | select(all(.result == "success")) | .[0].source' > "$RUNNER_TEMP/scrapers"
+      - name: Start verified updates on main
+        env:
+          GH_TOKEN: ${{ secrets.SCRAPER_SYNC_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          # Each destination verifies the run, revision and complete test set before writing.
+          failed=0
+          while read -r source; do
+            case "$source" in
+              bestbuy-scraper) target=best-buy-scraper ;;
+              bookingcom-scraper) target=booking-com-scraper ;;
+              google-scraper) target=google-search-scraper ;;
+              nordstorm-scraper) target=nordstrom-scraper ;;
+              realtorcom-scraper) target=realtor-scraper ;;
+              twitter-scraper) target=x-twitter-scraper ;;
+              airbnb-scraper|airfrance-scraper|aliexpress-scraper|allegro-scraper|amazon-scraper) target=$source ;;
+              app-store-scraper|autoscout24-scraper|bing-scraper|capterra-scraper|chatgpt-scraper) target=$source ;;
+              crunchbase-scraper|dhl-scraper|digikey-scraper|domaincom-scraper|ebay-scraper) target=$source ;;
+              emirates-scraper|etsy-scraper|expedia-scraper|facebook-scraper|fashionphile-scraper) target=$source ;;
+              g2-scraper|glassdoor-scraper|goat-scraper|goibibo-scraper|goodreads-scraper) target=$source ;;
+              google-flights-scraper|google-jobs-scraper|google-play-scraper|homegate-scraper|idealista-scraper) target=$source ;;
+              idealo-scraper|imdb-scraper|immobilienscout24-scraper|immoscout24-scraper|immowelt-scraper) target=$source ;;
+              imovelweb-scraper|indeed-scraper|instagram-scraper|kayak-scraper|leboncoin-scraper) target=$source ;;
+              linkedin-scraper|loopnet-scraper|lowes-scraper|maersk-scraper|marriott-scraper) target=$source ;;
+              mouser-scraper|naver-scraper|realestatecom-scraper|reddit-scraper|redfin-scraper) target=$source ;;
+              rightmove-scraper|rs-online-scraper|seloger-scraper|shopify-scraper|similarweb-scraper) target=$source ;;
+              skyscanner-scraper|stockx-scraper|target-scraper|threads-scraper|ticketmaster-scraper) target=$source ;;
+              tiktok-scraper|tripadvisor-scraper|trustpilot-scraper|vestiairecollective-scraper|walmart-scraper) target=$source ;;
+              wellfound-scraper|yellowpages-scraper|yelp-scraper|youtube-scraper|zillow-scraper) target=$source ;;
+              zoominfo-scraper|zoopla-scraper|zoro-scraper) target=$source ;;
+              *) continue ;;
+            esac
+            if [[ -z "$GH_TOKEN" ]]; then
+              echo "::warning::No dispatch token for $target. Scheduled sync remains enabled."
+              echo "gh workflow run scrapfly-scrapers-sync.yaml -R scrapfly/$target --ref main -f upstream_run=$RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            gh workflow run scrapfly-scrapers-sync.yaml -R "scrapfly/$target" --ref main -f upstream_run="$RUN_ID" || failed=1
+          done < "$RUNNER_TEMP/scrapers"
+          exit "$failed"
