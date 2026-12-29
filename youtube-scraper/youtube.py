@@ -371,7 +371,7 @@ async def scrape_channel(channel_ids: List[str]) -> List[Dict]:
                 },
                 {
                     "wait_for_selector": {
-                        "selector": "//ytd-about-channel-renderer",
+                        "selector": "//ytd-about-channel-renderer | //ytw-about-channel-renderer",
                         "timeout": 10000,
                     }
                 },
