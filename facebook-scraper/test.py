@@ -1,5 +1,9 @@
+import json
+from unittest.mock import AsyncMock
+
 from cerberus import Validator
 from parsel import Selector
+from scrapfly import ScrapflyError
 import pytest
 import facebook
 import pprint
@@ -148,6 +152,63 @@ def test_page_parsing_reads_both_shapes_of_the_page_data():
     )
     page = facebook.parse_page(Page(without_cover))
     assert (page["page_id"], page["category"], page["cover_photo_url"]) == ("228735667216", "Media/news company", None)
+
+
+class SearchPage:
+    def __init__(self, *events, heading=""):
+        data = json.dumps([{"__typename": "Event", "start_time_formatted": "Mon", **event} for event in events])
+        self.content = (
+            f'<html><div role="main"><h2>{heading}</h2></div><script type="application/json">{data}</script></html>'
+        )
+        self.selector = Selector(text=self.content)
+
+
+UNAVAILABLE = "This page isn't available right now"
+STUB, FULL = {"id": "1", "name": "stub"}, {"id": "2", "name": "full"}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "answers, titles, requests",
+    [
+        ([SearchPage(FULL)], ["full"], 1),
+        ([SearchPage()], [], 1),
+        ([SearchPage(STUB, heading=UNAVAILABLE), SearchPage(), SearchPage(FULL)], ["full"], 3),
+        ([SearchPage(STUB, heading=UNAVAILABLE), ScrapflyError("failed", "ERR", 500), SearchPage(FULL)], ["full"], 3),
+        ([SearchPage(STUB, heading=UNAVAILABLE)] + [ScrapflyError("failed", "ERR", 500)] * 2, ["stub"], 3),
+        ([SearchPage(STUB, heading="This page isn\u2019t available right now"), SearchPage(FULL)], ["full"], 2),
+        ([SearchPage(heading="We didn't find any results"), SearchPage(FULL)], ["full"], 2),
+    ],
+)
+async def test_events_search_retries_degraded_pages(monkeypatch, answers, titles, requests):
+    scrape = AsyncMock(side_effect=answers)
+    monkeypatch.setattr(facebook.SCRAPFLY, "async_scrape", scrape)
+    events = await facebook.scrape_facebook_events("concert")
+    assert [event["title"] for event in events] == titles
+    assert scrape.await_count == requests
+
+
+@pytest.mark.asyncio
+async def test_events_search_raises_when_no_events_are_held(monkeypatch):
+    monkeypatch.setattr(facebook.SCRAPFLY, "async_scrape", AsyncMock(side_effect=ScrapflyError("failed", "ERR", 500)))
+    with pytest.raises(ScrapflyError):
+        await facebook.scrape_facebook_events("concert")
+
+
+@pytest.mark.parametrize(
+    "event, location, name",
+    [
+        ({"is_online": True, "event_place": {"contextual_name": "", "name": "Online event"}}, "Online Event", None),
+        (
+            {"is_online": False, "event_place": {"contextual_name": " ", "name": "The Town Hall"}},
+            "The Town Hall",
+            "The Town Hall",
+        ),
+    ],
+)
+def test_event_location(event, location, name):
+    parsed = facebook.parse_event(SearchPage({"id": "1", "name": "event", **event}))[0]
+    assert (parsed["location"], parsed["location_details"]["name"]) == (location, name)
 
 
 @pytest.mark.asyncio
