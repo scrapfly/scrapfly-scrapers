@@ -216,12 +216,15 @@ def parse_event(response: ScrapeApiResponse) -> List[Dict]:
     parsed_events = []
     for event in events_by_id.values():
         event_place = event.get("event_place") or {}
+        place_name = (event_place.get("contextual_name") or "").strip() or (event_place.get("name") or "").strip() or None
         # online events have no place name (event pages give them an empty "Online event" place)
-        location = event_place.get("contextual_name") or ("Online Event" if event.get("is_online") else "")
+        location = place_name or ("Online Event" if event.get("is_online") else "")
+        raw_title = event.get("name")
+        title = raw_title.strip() if isinstance(raw_title, str) else raw_title
 
         parsed_event = {
             "id": event.get("id"),
-            "title": event.get("name"),
+            "title": title,
             # event pages keep the short date in start_time_formatted, search results in day_time_sentence
             "date": event.get("start_time_formatted") or event.get("day_time_sentence"),
             "location": location,
@@ -235,7 +238,7 @@ def parse_event(response: ScrapeApiResponse) -> List[Dict]:
         }
 
         if event_place:
-            parsed_event["location_details"] = {"name": event_place.get("contextual_name"), "id": event_place.get("id")}
+            parsed_event["location_details"] = {"name": place_name, "id": event_place.get("id")}
         cover = event.get("cover_photo") or (event.get("cover_media_renderer") or {}).get("cover_photo") or {}
         if photo := cover.get("photo"):
             parsed_event["cover_photo"] = {
@@ -259,6 +262,8 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
 
     # build events URL with location
     url = f"https://www.facebook.com/events/search?q={quote(event_name)}"
+    events = []
+    best_rank = (-1, -1)
     for attempt in range(attempts):
         result = await SCRAPFLY.async_scrape(
             ScrapeConfig(
@@ -268,12 +273,36 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
         )
 
         # Parse events from the response
-        events = parse_event(result)
-        # facebook sometimes answers a search with its "We didn't find any results" page, though the next load of the
-        # same search finds events
-        if events or "find any results" not in result.content or attempt + 1 == attempts:
+        candidate = parse_event(result)
+        # facebook sometimes answers a search with its "We didn't find any results" page or a degraded
+        # "This page isn't available right now" error view, though the next load finds the full list
+        is_unavailable = bool(
+            result.selector.xpath(
+                '//*[@role="main"]'
+                '[.//h2[normalize-space(.)="This page isn\'t available right now"]'
+                ' and .//*[@role="button"][@aria-label="Reload page"]]'
+            )
+        )
+        is_no_results = not candidate and "find any results" in result.content
+        is_degraded = is_unavailable or is_no_results
+        if not is_degraded and not candidate:
+            log.warning(
+                f"facebook event search returned 0 events without a retryable error marker (attempt {attempt + 1}), stopping"
+            )
             break
-        log.warning(f"facebook answered the search with its no-results page (attempt {attempt + 1}), retrying")
+        # rank healthy responses above degraded ones, then prefer more events within the same class
+        rank = (0 if is_degraded else 1, len(candidate))
+        if rank > best_rank:
+            events = candidate
+            best_rank = rank
+        if not is_degraded:
+            break
+        if attempt + 1 == attempts:
+            break
+        reason = "unavailable page" if is_unavailable else "no-results page"
+        log.warning(
+            f"facebook answered the search with its {reason} ({len(candidate)} events, attempt {attempt + 1}), retrying"
+        )
 
     # facebook does not always send the event details (date, place) with the search results,
     # in that case they are read from each event's own page
