@@ -1,6 +1,7 @@
 name: Synchronize scraper repositories
 
 on:
+  workflow_dispatch: {}
   workflow_run:
     workflows: ["Scraper Tests"]
     types: [completed]
@@ -10,8 +11,24 @@ permissions:
   actions: read
 
 jobs:
+  preview:
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'scrapfly/scrapfly-scrapers' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check dispatch access without publishing
+        env:
+          GH_TOKEN: ${{ secrets.SCRAPER_SYNC_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "$GH_TOKEN"
+          for target in facebook-scraper youtube-scraper; do
+            gh workflow run scrapfly-scrapers-sync.yaml -R "scrapfly/$target" --ref main -f upstream_run=
+          done
+
   dispatch:
     if: >-
+      github.event_name == 'workflow_run' &&
       github.repository == 'scrapfly/scrapfly-scrapers' &&
       github.event.workflow_run.head_repository.full_name == github.repository &&
       github.event.workflow_run.event == 'push' &&
