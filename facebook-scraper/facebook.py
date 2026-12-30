@@ -266,7 +266,9 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
     url = f"https://www.facebook.com/events/search?q={quote(event_name)}"
     events = []
     seen_degraded = False
-    for attempt in range(attempts):
+    for attempt in range(attempts + 3):
+        if attempt >= attempts and events:
+            break
         try:
             result = await SCRAPFLY.async_scrape(
                 ScrapeConfig(
@@ -290,7 +292,9 @@ async def scrape_facebook_events(event_name: str = "New York, NY", attempts: int
                 '[contains(., "available right now")]'
             )
         )
-        is_no_results = not candidate and "find any results" in result.content
+        is_no_results = not candidate and (
+            "find any results" in result.content or '"serpResponse":{"results":{"edges":[]' in result.content
+        )
         if candidate and not is_unavailable:
             events = candidate
             break
