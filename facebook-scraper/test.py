@@ -164,6 +164,7 @@ class SearchPage:
 
 
 UNAVAILABLE = "This page isn't available right now"
+EMPTY_RESPONSE = '{"serpResponse":{"results":{"edges":[]}}}'
 STUB, FULL = {"id": "1", "name": "stub"}, {"id": "2", "name": "full"}
 
 
@@ -178,6 +179,9 @@ STUB, FULL = {"id": "1", "name": "stub"}, {"id": "2", "name": "full"}
         ([SearchPage(STUB, heading=UNAVAILABLE)] + [ScrapflyError("failed", "ERR", 500)] * 2, ["stub"], 3),
         ([SearchPage(STUB, heading="This page isn\u2019t available right now"), SearchPage(FULL)], ["full"], 2),
         ([SearchPage(heading="We didn't find any results"), SearchPage(FULL)], ["full"], 2),
+        ([SearchPage(heading=EMPTY_RESPONSE), SearchPage(FULL)], ["full"], 2),
+        ([SearchPage(heading="We didn't find any results")] * 5 + [SearchPage(FULL)], ["full"], 6),
+        ([SearchPage(heading="We didn't find any results")] * 6, [], 6),
     ],
 )
 async def test_events_search_retries_degraded_pages(monkeypatch, answers, titles, requests):
