@@ -32,7 +32,7 @@ def search_api_url(url: str, page_number: int) -> str:
     """the search API URL of a G2 search page URL (https://www.g2.com/search?query=...)"""
     query = parse_qs(urlparse(url).query).get("query", [""])[0]
     offset = (page_number - 1) * _SEARCH_API_PAGE_SIZE
-    return f"https://search.apps.g2.com/api/search?{urlencode({'q': query, 'limit': _SEARCH_API_PAGE_SIZE, 'offset': offset, 'type': 'product'})}"
+    return f"https://site-search.g2.com/api/search?{urlencode({'q': query, 'limit': _SEARCH_API_PAGE_SIZE, 'offset': offset, 'type': 'product'})}"
 
 
 def parse_search_api(response: ScrapeApiResponse):
