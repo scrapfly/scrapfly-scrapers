@@ -323,6 +323,19 @@ poetry run pytest test.py                 # тесты скрапера
   </tr>
 
   <tr>
+    <td><a href="../g2-scraper/">G2.com</a></td>
+    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
+    <td>
+    <ul>
+        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
+        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
+        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
+    </ul>
+    </td>
+    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
+  </tr>
+
+  <tr>
     <td><a href="../glassdoor-scraper/">Glassdoor.com</a></td>
     <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-glassdoor">How to Scrape Glassdoor (2025 update)</a></td>
     <td>
@@ -1056,19 +1069,6 @@ poetry run pytest test.py                 # тесты скрапера
     </ul>
     </td>
     <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/zoro-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/zoro-scraper.svg" alt="zoro-scraper-status"></a></td>
-  </tr>
-
-  <tr>
-    <td><a href="../g2-scraper/">G2.com</a></td>
-    <td><a href="https://scrapfly.io/blog/posts/how-to-scrape-g2-company-data-and-reviews">How to Scrape G2 Company Data and Reviews</a></td>
-    <td>
-    <ul>
-        <li><a href="../g2-scraper/results/reviews.json">Review pages</a></li>
-        <li><a href="../g2-scraper/results/search.json">Search pages</a></li>
-        <li><a href="../g2-scraper/results/alternatives.json">Alternatives pages</a></li>
-    </ul>
-    </td>
-    <td><a href="https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/g2-scraper.md"><img src="https://github.com/scrapfly/scrapfly-scrapers/raw/ci-status/badges/g2-scraper.svg" alt="g2-scraper-status"></a></td>
   </tr>
 
   <tr>
